@@ -47,3 +47,9 @@ The separate application to Erdős 101 gives a stronger obstruction when all thr
 ## Reproducing the checks
 
 Use the project's pinned formal-conjectures checkout at `9097e2f90e66d2f6244209cb1c07f7120d17ec53` with Lean 4.33.1. From that checkout run `lake build 'FormalConjectures.GreensOpenProblems.«69»'`, then `lake env lean /absolute/path/to/Quadrangle.lean` and `lake env lean /absolute/path/to/CubicCosets.lean`. The files print the axiom dependencies. Run `python check_config.py` with SymPy for the independent exact examples.
+
+## Applying the implication in the input coordinates
+
+The theorem `ten_in_given_frame` accepts a full $3\times3$ real projective frame matrix $M$, a left inverse $N$, and the ambient marked set in its original axes. It returns ten distinct members of that set satisfying the exact predicate `Green69.OnCubic`. The inputs specify that the ten frame images are finite, distinct, marked, and that the three normalized connectors concur. The proof pulls the cubic back using the first two rows of $N$, bounds its total degree under linear substitution, and verifies that it remains nonzero. This closes the coordinate-transport step previously justified on paper. [Lean proof](FrameTransport.lean)
+
+The registered ten-point variant still has the two curve-support leaves, the proved high-density leaf, and the remaining low-density leaf. None supplies the concurrent quadrangle as a hypothesis. This implication stays on the fork. To reproduce, place `Quadrangle.lean` and `FrameTransport.lean` in one directory, compile the former as module `Quadrangle` with the pinned environment, and add that directory to the Lean search path when checking the latter. [Live ten-point target](https://lefttosolve.com/p/Green69.green_69.variants.elekes_szabo)
