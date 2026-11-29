@@ -1,0 +1,66 @@
+name: Audit original grid support at 34881c15
+on:
+  push:
+    branches: [research/pencil-transversals]
+    paths:
+      - '.github/workflows/grid-support-audit.yml'
+      - 'research/grid-linkage/audit_support.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FC: /mnt/oma/fc
+      ELAN_HOME: /mnt/oma/elan
+      PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      CHECKER: 57db9ac85b6fde6a862ebe2989c6d8664dd6571d
+      SOURCE: 34881c15ebeeb8d69c8a0e54cf7aaa950dd8da0f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/grid-linkage
+          persist-credentials: false
+      - name: Verify the original bytes and stage the pinned checker
+        run: |
+          set -euo pipefail
+          for file in PencilLinks GridCore; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SOURCE/research/grid-linkage/$file.lean" -o "$RUNNER_TEMP/$file.lean"
+            cmp "$RUNNER_TEMP/$file.lean" "research/grid-linkage/$file.lean"
+          done
+          mkdir -p "$RUNNER_TEMP/verifier/tools" "$RUNNER_TEMP/verifier/data"
+          for p in tools/check.sh tools/lint.py tools/oma_audit.lean data/catalog.json; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$CHECKER/$p" -o "$RUNNER_TEMP/verifier/$p"
+          done
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          git init -q "$FC"
+          git -C "$FC" fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$PIN"
+          git -C "$FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+      - name: Prepare Lean
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "${{ steps.cache.outputs.cache-hit }}" != true ]; then
+            cd "$FC"
+            lake exe cache get
+          fi
+      - name: Replay all six declarations and compare the axiom receipt
+        run: |
+          set -euo pipefail
+          cd research/grid-linkage
+          python3 audit_support.py "$FC" "$RUNNER_TEMP/verifier" "$RUNNER_TEMP/verification.json" PencilLinks GridCore
+          cat "$RUNNER_TEMP/verification.json"
+          cmp verification.json "$RUNNER_TEMP/verification.json"

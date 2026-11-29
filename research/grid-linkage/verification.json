@@ -1,0 +1,66 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "PencilLinks": {
+      "sha256": "252f047de91f2a501148d509c3b8f82bd771cb670c0cc602a9d4a3d991db64a6",
+      "kernel_replay": "pass",
+      "declarations": {
+        "PencilLinks.pencil_link": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilLinks.separator": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilLinks.shared_base": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilLinks.two_force_third": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilLinks.four_seeds": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    },
+    "GridCore": {
+      "sha256": "35f2437de01fdd7c55c4566c917cadb27c38568c1dadff5a343bac96f8eeceb8",
+      "kernel_replay": "pass",
+      "declarations": {
+        "GridCore.small_missing_has_leaf": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  }
+}
