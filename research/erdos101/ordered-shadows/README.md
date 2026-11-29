@@ -1,0 +1,45 @@
+# Ordered shadows remove the transversal branch
+
+The tripartite curve-capture step $\mathrm{R1.H1.R1.H1.R1.H2}$ in Left to Solve can be deduced from **the noncollinear-witness child alone** of [PR #47289](https://github.com/lefttosolve2/open-math-agents/pull/47289). The original reduction uses both the collinear- and noncollinear-witness children. A rank-strip restriction before graph removal eliminates collinear witnesses. For Erdős #101 the argument can preserve a fourth mark on every side, giving a narrower open capture statement.
+
+## The geometric sign
+
+Suppose $W_1,W_2,W_3$ are strictly ordered by a linear functional. Take a noncollinear triangle $a,b,c$, one vertex in each class, and witnesses $x\in W_1,\ y\in W_2,\ z\in W_3$ on $bc,ac,ab$, respectively. Then $x$ lies beyond $b$ as viewed from $c$, $y$ lies inside $ac$, and $z$ lies beyond $b$ as viewed from $a$. In affine coordinates write
+$$
+ x=(1+s)b-sc,\qquad y=(1-t)a+tc,\qquad z=-ra+(1+r)b
+$$
+with $r,s>0,\ 0<t<1$. Their oriented area satisfies
+$$
+ \det(x,y,z)
+ =-\bigl((1+s)rt+s(1-t)(1+r)\bigr)\det(a,b,c).
+$$
+Both terms in the factor are positive, so the witness triangle is noncollinear and has opposite orientation. This is the Menelaus sign obstruction to collinearity with exactly one interior witness. Lean checks the determinant identity, positivity and nonvanishing over an ordered field. [Lean certificate](ShadowSign.lean)
+
+## Retaining positive density in three strips
+
+Take the $\eta n^2$ distinct-carrier marked triples of the tripartite parent, with $n=|W_1\cup W_2\cup W_3|$. Choose a linear functional that is injective on all marks. Order them and partition the ranks into $B$ consecutive blocks of size at most $\lceil n/B\rceil$. For fixed $B$ and $n\ge B$, the number of pairs in a common block is at most $n^2/B$, by summing each block size times half the maximum block size. A discarded triple with two marks in the same block uses one such pair and no pair is used on two distinct carriers. Choose $B>2/\eta$. At least $\eta n^2/2$ triples remain, and pigeonholing the three block indices assigned to the three original colors retains at least $\eta n^2/(2B^3)$ triples with fixed block assignments. Restrict each color to its chosen block and relabel the three colors by their block order. This uses the rank-strip method already discussed in the project, in particular the stronger four-strip separation of note #261954 and the checked pair-charge argument in #266088. [Project discussion](https://lefttosolve.com/api/desk/board?problem=Erdos101.erdos_101&since=261953)
+
+On the tripartite shadow graph these triples are edge-disjoint triangles, since each pair determines its carrier. The graph triangle removal lemma yields at least $\rho(\eta)n^3$ triangles in the shadow for some positive $\rho$, allowing discarded vertices as isolates. A collinear shadow triangle must be one of the retained triples. All three pairs would determine the same line, and that line supplies just one retained triple. Therefore discarding those $O(n^2)$ triangles leaves at least $\rho(\eta)n^3/2$ noncollinear ones. The side witnesses given by the three shadow pairs lie in the ordered strips, so the geometric sign puts **all** the remaining triangles in the noncollinear-witness child. This is the same graph-removal input used in #47289, with the added strip restriction. [Merged source](https://github.com/lefttosolve2/open-math-agents/pull/47289)
+
+The restricted vertex union has size $m\le n$ and $m\gg_\eta n$, since it carries $\gg_\eta n^2$ distinct-carrier triples. The triangle density lower bound is also valid with $m^3$ in place of $n^3$. Applying exact $\mathrm{R2.H2}$ at the resulting fixed density would capture at least $c m\gg_\eta n$ marks of the original union. This is a paper implication to the exact tripartite parent. It does not need exact $\mathrm{R2.H1}$, the collinear-witness child. The latter remains open as a standalone question.
+
+## An even narrower open target for Erdős #101
+
+Consider the following capture statement. For each fixed $\delta>0$, there exist $d$, $c>0$ and $N_0$ such that the following inputs with $M\ge N_0$ admit a degree-at-most-$d$ nonzero polynomial capturing at least $cM$ marks in $V_1\cup V_2\cup V_3$.
+
+- There are four disjoint classes $V_1,\ldots,V_4$ of total size $M$ with no five collinear in their union. One linear functional places $V_1,V_2,V_3$ in strictly ordered strips. The strip $V_4$ lies in one of the four open gaps of this ordering, including either end.
+- There are at least $\delta M^3$ distinct outer triangles $a\in V_1,b\in V_2,c\in V_3$, each noncollinear. Each side carries an opposite-color mark from the first three classes and one extra mark from $V_4$.
+
+The ordered sign already gives the noncollinear-witness condition. Exact $\mathrm{R2.H2}$ implies this capture statement by restriction to $V_1\cup V_2\cup V_3$. The triangle count forces this three-class union to have size at least $\delta^{1/3}M$, so the fraction and size thresholds can be rescaled. The fourth-mark condition makes the new target narrower and excludes dense examples whose supports have only three marks per line.
+
+This statement would in particular prove the exact marked-line capture $\mathrm{R1.H1.R1.H1}$. Given its selected four-point lines, choose three marks in the specified subset $U$ on each and label the fourth separately. Rank-partition all of $S$ as above. Each discarded carrier is charged to a pair in a common block, so a fixed positive share survives. Pigeonhole the four block indices of the labeled marks. The three classes $V_1,V_2,V_3$ are in $U$; $V_4$ may contain any fourth marks, including marks in $U$. Graph removal on the first three classes gives a positive cubic density of accidental triangles. Every side is supported by a selected original four-point line, so its extra mark in $V_4$ survives. The four-class union has linear size by pair counting from the selected lines. The new target would give the required linear cluster in $U$.
+
+There is also a direct mathematical route from that marked-line capture statement to #101 using the [uniform bound for two marks in a curve cover](../fixed-density-cover/README.md). Prune an assumed dense four-line family to linear minimum point degree and apply capture with $U$ the whole core. Only $o(n^2)$ four-point lines have two or more points on the resulting curve, so there are quadratically many retained four-point lines with exactly one covered point. Prune those lines again to linear minimum point degree and apply capture with $U$ the outside marks. The second cluster then contributes quadratically many lines with two marks in the union of the two curves, contradicting the uniform bound. Both curve degrees are fixed before the size threshold. This argument leaves the four-strip capture statement open. With maximum occupancy four, the three-strip route applies to the triple-rich inputs of Green 69, which need not carry a fourth mark. The strip extraction and sign calculation also hold for higher fixed caps, while the exact registered child has the no-five assumption. Its conclusion is bounded-degree capture. The cubic conclusion still needs an additional argument such as retention of rich pairs.
+
+## What the nine marks alone force
+
+Each outer triangle of the four-strip input has nine distinct marks: its three vertices, three opposite-color witnesses and three fourth marks. Two extra marks on different sides cannot be the same, since the only common point of those sides is an outer vertex. The unique cubic up to scalar through the nine marks is the product of the three side equations. Indeed each side has four distinct zeros, so every degree-at-most-three polynomial through the marks has that side as a factor. Thus this template's forced cubic has only the three carrier lines, with at most nine marks of the full configuration on their union. The nine evaluations cannot by themselves give a cubic through a linear-sized cluster.
+
+In particular two distinct side-triples cannot propagate a common cubic by sharing all nine marks. Sharing eight already requires a common carrier. Without one, there are only nine intersections counted by the ordered pairs of carrier lines from the two templates. At least two of the first triangle's corners would be shared among eight marks. Each such corner uses at least two line pairs, so eight shared marks would use at least ten. Even eight marks need not force the ninth. If one removes a nonvertex mark from one side, the other two side equations times any line through the remaining nonvertex mark on the first side give cubics through the remaining eight points. Choosing this last line away from the omitted point gives a cubic missing the ninth. This is the obstruction to using this particular ordered template as an eight-of-nine Cayley–Bacharach rule.
+
+The determinant and its sign are checked in Lean 4.33.1. The strip selection, graph removal transfer, and exact-target implications above are paper proofs.
