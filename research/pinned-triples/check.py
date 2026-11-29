@@ -41,11 +41,16 @@ def overlaps():
                 pair = (b, ab)
             spokes.append(pair)
             triples.append((a, *pair))
+        elif b in side:
+            z, = (side - {b}).intersection(left + right)
+            private, = side - {b, z}
+            triples.append((b, z, private) if z in left else (b, private, z))
         elif not any(set(t) == side for t in triples):
             triples.append(tuple(sorted(side)))
     assert len(triples) == len(lines) == 33
     rim_edges = {(u,v) for _,u,v in rim(triples, a)}
-    assert opposite <= rim_edges
+    shared = set(rim(triples, a)) & set(rim(triples, b))
+    assert opposite <= rim_edges and {(u,v) for _,u,v in shared} == opposite
     # Use four anchor spokes and only test core endpoints outside the anchors.
     hist = Counter()
     tested = agreed = 0
@@ -63,6 +68,7 @@ def overlaps():
     print("12-mark cosets: all four chosen pins retain 16 original edges; cubic rank 9.")
     print(f"31-mark overlap: off-cubic pin has {len(spokes)} spokes, {len(rim_edges)} "
           f"original rim edges including all {len(opposite)} grid edges.")
+    print(f"Both off-cubic pins share exactly {len(shared)} original rim edges.")
     print(f"Four-spoke anchor ranks {dict(sorted(hist.items()))}; "
           f"{agreed}/{tested} disjoint base-pair tests extend to a cubic.")
 

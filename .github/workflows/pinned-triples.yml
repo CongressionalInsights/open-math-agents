@@ -43,10 +43,13 @@ jobs:
         run: |
           set -euo pipefail
           src="$GITHUB_WORKSPACE/research/pinned-triples"
-          for module in Rim Anchors Agreement PrivateMarks; do
-            lake env lean -DwarningAsError=true "$src/$module.lean"
+          build="$RUNNER_TEMP/pins"
+          mkdir -p "$build"
+          export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
+          for module in Rim TwoPins Anchors Agreement PrivateMarks; do
+            lean -DwarningAsError=true -R "$src" -o "$build/$module.olean" "$src/$module.lean"
           done | tee "$RUNNER_TEMP/pins.log"
-          for thm in PinnedTriples.many_pins PinnedTriples.Angular.four_spoke_rank PinnedTriples.linear_capture PinnedTriples.bounded_agreement PinnedTriples.PrivateMarks.triangular_unisolvence; do
+          for thm in PinnedTriples.two_pins PinnedTriples.many_pins PinnedTriples.Angular.four_spoke_rank PinnedTriples.linear_capture PinnedTriples.bounded_agreement PinnedTriples.PrivateMarks.triangular_unisolvence; do
             grep -F "'$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/pins.log"
           done
       - name: Verify weighted chart sparsity
