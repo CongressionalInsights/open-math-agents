@@ -2,11 +2,7 @@ name: Replay grid support with the pinned Lean checker
 on:
   push:
     branches: [research/pencil-transversals]
-    paths:
-      - '.github/workflows/grid-support-audit.yml'
-      - 'research/grid-linkage/audit_support.py'
-      - 'research/grid-linkage/*.lean'
-      - 'research/grid-linkage/*verification.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
