@@ -14,7 +14,9 @@ jobs:
           sparse-checkout: research/two-hit
           persist-credentials: false
       - name: Verify original carriers and evaluation ranks
-        run: python3 research/two-hit/check_rank.py
+        run: |
+          python3 research/two-hit/check_rank.py
+          python3 research/two-hit/check_partial.py
       - uses: actions/checkout@v4
         with:
           repository: leanprover-community/mathlib4
@@ -38,13 +40,13 @@ jobs:
           mkdir -p "$work"
           cp ../research/two-hit/*.lean "$work/"
           export LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
-          for mod in LocalCharts RankCharts TensorBudget OverlapWalks; do
+          for mod in LocalCharts RankCharts TensorBudget OverlapWalks TableStability; do
             lean -DwarningAsError=true -R "$work" -o "$work/$mod.olean" "$work/$mod.lean"
           done | tee "$RUNNER_TEMP/rank-check.log"
           python3 - "$RUNNER_TEMP/rank-check.log" <<'PY'
           import pathlib, re, sys
           text = pathlib.Path(sys.argv[1]).read_text()
-          for name in ('single_zero_set','rank_to_two_hits','cubic_tensor','overlap_walks'):
+          for name in ('single_zero_set','rank_to_two_hits','cubic_tensor','overlap_walks','table_stability'):
               m = re.search(r"'TwoHit\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
               assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
           PY
