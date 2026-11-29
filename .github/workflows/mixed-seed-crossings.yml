@@ -1,0 +1,49 @@
+name: Verify mixed crossings and opposite side marks
+on:
+  push:
+    branches: [verify/mixed-seed-crossings]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 95d4a2fe6d4cce91310dc07df4df07ece0454c68
+          sparse-checkout: |
+            erdos101/mixed-seed
+            green69/quadrangles
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the restricted H2, packing and square lift
+        working-directory: mathlib
+        run: |
+          set -eu
+          lake exe cache get Mathlib
+          lake env lean --version
+          for source in MixedPencils CrossingPacking SquareLift; do
+            lake env lean -DwarningAsError=true "../erdos101/mixed-seed/$source.lean"
+          done
+      - name: Check the pinned table, parallelism and cubic identities
+        working-directory: mathlib
+        run: |
+          set -eu
+          dir="$GITHUB_WORKSPACE/green69/quadrangles"
+          lake env lean -R "$dir" -DwarningAsError=true -o "$RUNNER_TEMP/OverlapPruning.olean" "$dir/OverlapPruning.lean"
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP:$LEAN_PATH"; lean -DwarningAsError=true "$GITHUB_WORKSPACE/green69/quadrangles/OppositeOwners.lean"'
+      - name: Exhaust both exact rational examples
+        run: |
+          python3 erdos101/mixed-seed/check_mixed.py
+          python3 green69/quadrangles/check_opposite.py
