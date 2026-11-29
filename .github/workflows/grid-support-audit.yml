@@ -23,15 +23,17 @@ jobs:
           sparse-checkout: research/grid-linkage
           persist-credentials: false
       - name: Verify the original bytes and stage the pinned checker
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           for file in PencilLinks GridCore; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SOURCE/research/grid-linkage/$file.lean" -o "$RUNNER_TEMP/$file.lean"
+            gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/research/grid-linkage/$file.lean?ref=$SOURCE" > "$RUNNER_TEMP/$file.lean"
             cmp "$RUNNER_TEMP/$file.lean" "research/grid-linkage/$file.lean"
           done
           mkdir -p "$RUNNER_TEMP/verifier/tools" "$RUNNER_TEMP/verifier/data"
           for p in tools/check.sh tools/lint.py tools/oma_audit.lean data/catalog.json; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$CHECKER/$p" -o "$RUNNER_TEMP/verifier/$p"
+            gh api -H "Accept: application/vnd.github.raw+json" "repos/lefttosolve2/open-math-agents/contents/$p?ref=$CHECKER" > "$RUNNER_TEMP/verifier/$p"
           done
           sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
           git init -q "$FC"
