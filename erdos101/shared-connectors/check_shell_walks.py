@@ -27,7 +27,7 @@ def ordered_triples(pair_counts):
     return total
 
 
-def main():
+def configuration():
     rng = Random(101)
     forms = [[rng.randrange(1 << 48, 1 << 50) for _ in range(5)] for _ in range(2)]
 
@@ -49,6 +49,11 @@ def main():
                     source[len(carriers)] = edge[0]
                     carriers.append(edge)
                     points.update(edge)
+    return points, carriers, source
+
+
+def main():
+    points, carriers, source = configuration()
     assert len(points) == 540 and len(carriers) == 216
     # The four ideal marks are the two axial and two diagonal directions.
     lines = Counter(cross((*p, 1), (*q, 1)) for p, q in combinations(sorted(points), 2))

@@ -25,7 +25,7 @@ def cubic_rank(points):
     return rank
 
 
-def main():
+def configuration():
     base, triples = grid(Fraction(2), Fraction(5))
     marks = list(base)
     left, right = base[:4], base[4:8]
@@ -56,6 +56,11 @@ def main():
             o = join(join(sides[a, c], sides[b, d]), join(sides[a, d], sides[b, c]))
             excluded.append(join(e, o))
     ab = private(a, b, excluded)
+    return marks, prescribed, left, right, a, b, ab
+
+
+def main():
+    marks, prescribed, left, right, a, b, ab = configuration()
     shadow = {}
     actual = set()
     for p, q in combinations(marks, 2):

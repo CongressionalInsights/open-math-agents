@@ -1,0 +1,75 @@
+name: Check pinned triple lines and cubic agreement
+on:
+  push:
+    branches: [verify/pinned-triples]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/pinned-triples
+            research/green-cubic-iteration
+            green69/quadrangles
+            erdos101/list-frequency
+            erdos101/shared-connectors
+          persist-credentials: false
+      - name: Enumerate original lines, cubic ranks and shell shape classes
+        run: |
+          python3 green69/quadrangles/check_overlap.py
+          python3 erdos101/shared-connectors/check_shell_walks.py
+          python3 research/pinned-triples/check.py
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: fc
+          persist-credentials: false
+      - name: Install Lean and restore Mathlib
+        working-directory: fc
+        run: |
+          curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake exe cache get Mathlib
+          lake build 'FormalConjectures.GreensOpenProblems.«69»'
+      - name: Verify original rim counts, pencil agreement and interpolation
+        working-directory: fc
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/research/pinned-triples"
+          for module in Rim Anchors Agreement PrivateMarks; do
+            lake env lean -DwarningAsError=true "$src/$module.lean"
+          done | tee "$RUNNER_TEMP/pins.log"
+          for thm in PinnedTriples.many_pins PinnedTriples.Angular.four_spoke_rank PinnedTriples.linear_capture PinnedTriples.bounded_agreement PinnedTriples.PrivateMarks.triangular_unisolvence; do
+            grep -F "'$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/pins.log"
+          done
+      - name: Verify weighted chart sparsity
+        working-directory: fc
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/atlas"
+          src="$GITHUB_WORKSPACE/research/green-cubic-iteration"
+          mkdir -p "$build"
+          cp "$src"/{Ratio,SegmentRatios,JointSparsity}.lean "$build"
+          cp "$GITHUB_WORKSPACE/research/pinned-triples/Atlas.lean" "$build"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/lefttosolve2/open-math-agents/ea1c4382a5d784f74fc6bab5b8c665466a18298b/proofs/Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R2.H1.R2.H2.lean -o "$build/Pasch.txt"
+          (cd "$build" && echo '678531d4783b844e639a8477d763835cddc1d8e3d1102f10430787dacd2d876f  Pasch.txt' | sha256sum -c -)
+          python3 - "$build" "$src" <<'PYTHON'
+          import pathlib, sys
+          build, src = map(pathlib.Path, sys.argv[1:])
+          pasch = (build / "Pasch.txt").read_text()
+          prefix = pasch[pasch.index("import Mathlib"):pasch.index("\nnamespace IntercalateLift")]
+          (build / "BoardRatios.lean").write_text(prefix + "\n" + (src / "AffineRatioNotes.lean.part").read_text())
+          PYTHON
+          export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
+          lean -R "$build" -o "$build/BoardRatios.olean" "$build/BoardRatios.lean"
+          for module in Ratio SegmentRatios JointSparsity Atlas; do
+            lean -DwarningAsError=true -R "$build" -o "$build/$module.olean" "$build/$module.lean"
+          done | tee "$RUNNER_TEMP/atlas.log"
+          grep -F "'PinnedTriples.Atlas.uniform_charts' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/atlas.log"
