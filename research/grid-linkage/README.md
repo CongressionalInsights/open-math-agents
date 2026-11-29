@@ -52,3 +52,7 @@ The open step is to force enough rank-three links on quadratically many *distinc
 ## Testing two marks on each original line
 
 For Green 69, a family of anchor pairs can capture a positive fraction of all marks even when the third mark on each tested line is left unchecked. The proof gives an explicit loss per anchor pair. The Pascal example realizes the conic case with two pencils sharing no cubic. [Two-mark theorem and controls](PairFibers.md) · [Lean verification and upstream target map](Verification.md)
+
+## Three skew anchors
+
+A triple in a common projective three-space gives a nonzero sextic through the transversal marks. Its two rulings account for at most 180 times the number of marks in distinct original grid lines. [Proof, cubic-capture criterion and exact Pappus control](SkewRuling.md)

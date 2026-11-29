@@ -35,3 +35,22 @@ The coordinate check uses SymPy and exact rational arithmetic. The modular repla
 At the check against main `0e386e2c06dfc7c3efde74615c6fba3ae4fb39f6`, both root problems had empty solution fields. The Green 69 desk record had zero registered steps. The Erdős 101 desk record had 1,332 descendant step entries. No exact statement matching any of the eleven declarations was identified. [Green 69 desk](https://lefttosolve.com/api/problems/Green69.green_69) · [Erdős 101 desk](https://lefttosolve.com/api/problems/Erdos101.erdos_101)
 
 The separate staged chart corresponds to `Erdos101.erdos_101.R7.H2.R2.H2.R2.H1.R2.H1`. Its fork checker accepted it with the proposed parent reduction present. The parent PR was still open, the child ID was absent from the desk, and an exact-child PR search found no submission. The staged child stays on its existing branch until its parent lands and the step becomes available. [Staged commit](https://github.com/CongressionalInsights/open-math-agents/commit/4ddf4bf1149ff94d1b4e86d69e396dc5f2bc37eb) · [Chart checker run](https://github.com/CongressionalInsights/open-math-agents/actions/runs/46308667020) · [Parent PR #102196](https://github.com/lefttosolve2/open-math-agents/pull/102196)
+
+## Skew anchor follow-up
+
+With the same pins and audit command, all four declarations below passed local kernel replay. Their transitive axiom sets are exactly `propext`, `Classical.choice`, and `Quot.sound`. [Exact per-declaration record](skew-verification.json) · [Source](SkewRuling.lean)
+
+| Lean theorem | File | Verification | Upstream slot |
+|---|---|---|---|
+| `SkewRuling.kernel_det` | SkewRuling.lean | Kernel and axiom audit passed | No exact match found |
+| `SkewRuling.proportional_of_dvd` | SkewRuling.lean | Kernel and axiom audit passed | No exact match found |
+| `SkewRuling.det_nonzero` | SkewRuling.lean | Kernel and axiom audit passed | No exact match found |
+| `SkewRuling.dual_component_budget` | SkewRuling.lean | Kernel and axiom audit passed | No exact match found |
+
+```sh
+python3 audit_support.py "$FC" "$CHECKER" /tmp/skew-replay.json SkewRuling
+cmp skew-verification.json /tmp/skew-replay.json
+python3 check_skew_ruling.py
+```
+
+At the follow-up check main was `c51e4920f3bc7c128a56c79ef3eb9e949a95e5da`. Both canonical desk solution fields were empty. Green 69 had zero registered children, and the Erdős 101 record listed 1,332 descendants. The finite-pivot parent PR was open, and the exact staged child was absent from the desk and the PR title search. The official checker separately rejected the research path at its target-name lint. No official proof receipt was issued. The classification of transversals, projective degree estimates, application of the orchard theorems and the global carrier count are paper arguments. [Skew anchor results](SkewRuling.md)
