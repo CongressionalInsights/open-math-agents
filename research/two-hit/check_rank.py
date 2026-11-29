@@ -85,6 +85,8 @@ def cusp_union(m=20):
     print(f'{len(all_marks)} integer marks, {len(all_edges)} distinct original exact-three lines, '
           f'minimum degree {m+1}. All three role-pair ranks are 100; each piece has rank 81.')
 
+    return pieces
+
 
 def local_windows(A,B,C,adjacent):
     """Check actual pairs on two local charts sharing each side block."""

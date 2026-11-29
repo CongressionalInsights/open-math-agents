@@ -1,7 +1,7 @@
 name: Check two-endpoint rank and overlap bounds
 on:
   push:
-    branches: [verify/two-hit-rank]
+    branches: [verify/two-hit-rank, verify/dense-group-windows]
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,7 @@ jobs:
         run: |
           python3 research/two-hit/check_rank.py
           python3 research/two-hit/check_partial.py
+          python3 research/two-hit/check_dense_windows.py
       - uses: actions/checkout@v4
         with:
           repository: leanprover-community/mathlib4
@@ -40,7 +41,7 @@ jobs:
           mkdir -p "$work"
           cp ../research/two-hit/*.lean "$work/"
           export LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
-          for mod in LocalCharts RankCharts TensorBudget OverlapWalks TableStability; do
+          for mod in LocalCharts RankCharts TensorBudget OverlapWalks TableStability DenseWindows; do
             lean -DwarningAsError=true -R "$work" -o "$work/$mod.olean" "$work/$mod.lean"
           done | tee "$RUNNER_TEMP/rank-check.log"
           python3 - "$RUNNER_TEMP/rank-check.log" <<'PY'
@@ -48,5 +49,8 @@ jobs:
           text = pathlib.Path(sys.argv[1]).read_text()
           for name in ('single_zero_set','rank_to_two_hits','cubic_tensor','overlap_walks','table_stability'):
               m = re.search(r"'TwoHit\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
+              assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
+          for name in ('popular_increment','shared_endpoint','alternating_return','walk_sum_bound','glued_steps'):
+              m = re.search(r"'DenseWindows\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
               assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
           PY
