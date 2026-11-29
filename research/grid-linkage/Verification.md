@@ -54,3 +54,20 @@ python3 check_skew_ruling.py
 ```
 
 At the follow-up check main was `c51e4920f3bc7c128a56c79ef3eb9e949a95e5da`. Both canonical desk solution fields were empty. Green 69 had zero registered children, and the Erdős 101 record listed 1,332 descendants. The finite-pivot parent PR was open, and the exact staged child was absent from the desk and the PR title search. The official checker separately rejected the research path at its target-name lint. No official proof receipt was issued. The classification of transversals, projective degree estimates, application of the orchard theorems and the global carrier count are paper arguments. [Skew anchor results](SkewRuling.md)
+
+## Combining degree-six loci
+
+| Lean theorem | Source | Kernel and axiom record | Exact upstream slot |
+|---|---|---|---|
+| `LocusCompression.repeated_component_pool` | [LocusCompression.lean](LocusCompression.lean) | [Passed](compression-verification.json) | No match found |
+| `LocusCompression.ranked_completion_pool` | [LocusCompression.lean](LocusCompression.lean) | [Passed](compression-verification.json) | No match found |
+
+Both finite pooling inequalities passed the same pinned audit with exactly the three permitted axioms. They take the geometric incidence bounds as hypotheses. The geometric and asymptotic deductions, including the earlier off-curve secant input for the four-line result, are paper arguments. The finite class example has an exact integer enumeration. [Compression proofs](LocusCompression.md)
+
+```sh
+python3 audit_support.py "$FC" "$CHECKER" /tmp/compression-replay.json LocusCompression
+cmp compression-verification.json /tmp/compression-replay.json
+python3 check_component_counts.py
+```
+
+The status check at main `ff451ca77b7a1ae59d3a491bdf49584a9507fed7` found empty solution fields on both canonical problems, zero Green 69 children and 1,332 Erdős 101 descendant steps. The chart child was absent from the direct lookup and the parent PR remained unmerged. The project submission checker rejected the research file at its target-name lint. Neither counting lemma has an upstream submission receipt.

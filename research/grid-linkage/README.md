@@ -56,3 +56,7 @@ For Green 69, a family of anchor pairs can capture a positive fraction of all ma
 ## Three skew anchors
 
 A triple in a common projective three-space gives a nonzero sextic through the transversal marks. Its two rulings account for at most 180 times the number of marks in distinct original grid lines. [Proof, cubic-capture criterion and exact Pappus control](SkewRuling.md)
+
+## Combining sextic witnesses
+
+At cap four, a sublinear number of sextics supports only a subquadratic number of complete original four-mark lines. For Green 69 the unresolved contribution comes from triples on three distinct conics with many possible completions of the same conic pair. Shared anchor pencils give a separate compression theorem. [Proofs and counting obstruction](LocusCompression.md)
