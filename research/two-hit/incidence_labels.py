@@ -17,17 +17,24 @@ def subtract_multiple(row, pivot, factor):
             row.pop(col, None)
 
 
-def role_labels(triples):
-    """Return a dictionary of canonical quotient labels for each of three roles."""
+def _presentation(triples, track_edges=False):
+    triples = list(triples)
     columns = {}
-    pivots = {}
     for triple in triples:
         if len(triple) != 3:
             raise ValueError('Expected triples with one mark in each role')
-        row = {columns.setdefault((side, mark), len(columns)): sign
+        for side, mark in enumerate(triple):
+            columns.setdefault((side, mark), len(columns))
+    pivots = {}
+    for edge, triple in enumerate(triples):
+        row = {columns[side, mark]: sign
                for side, (mark, sign) in enumerate(zip(triple, (1, 1, -1)))}
+        if track_edges:
+            row[len(columns) + edge] = 1
         while row:
             col = min(row)
+            if col >= len(columns):
+                break  # An integral dependency with zero vertex boundary.
             if row[col] < 0:
                 row = {j: -v for j, v in row.items()}
             if col not in pivots:
@@ -41,12 +48,38 @@ def role_labels(triples):
                 pivot = pivots[col]
             subtract_multiple(row, pivot, row[col] // pivot[col])
 
-    ordered = sorted(pivots)
+    return columns, pivots
+
+
+def _reduce(row, ordered_pivots):
+    for col, pivot in ordered_pivots:
+        subtract_multiple(row, pivot, row.get(col, 0) // pivot[col])
+
+
+def role_labels(triples):
+    """Return a dictionary of canonical quotient labels for each of three roles."""
+    columns, pivots = _presentation(triples)
+    ordered = sorted(pivots.items())
     labels = [{}, {}, {}]
     for (side, mark), index in columns.items():
         row = {index: 1}
-        for col in ordered:
-            pivot = pivots[col]
-            subtract_multiple(row, pivot, row.get(col, 0) // pivot[col])
+        _reduce(row, ordered)
         labels[side][mark] = tuple(sorted(row.items()))
     return labels
+
+
+def collision_certificate(triples, side, x, y):
+    """Return integer edge coefficients with boundary x-y, or None if separated.
+
+    The keys are zero-based positions in the original iterable. Both requested
+    marks must occur in the specified role. The witness need not be shortest.
+    """
+    columns, pivots = _presentation(triples, track_edges=True)
+    src, dst = columns[side, x], columns[side, y]
+    if src == dst:
+        return {}
+    row = {src: 1, dst: -1}
+    _reduce(row, sorted(pivots.items()))
+    if any(col < len(columns) for col in row):
+        return None
+    return {col - len(columns): -value for col, value in row.items()}
