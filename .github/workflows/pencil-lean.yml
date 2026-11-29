@@ -1,0 +1,40 @@
+name: Four-pencil Lean verification
+on:
+  push:
+    branches: [verify/erdos101-pencil-coordinates]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            erdos101/pencil-coordinates
+            erdos101/pinned-carriers
+            erdos101/list-frequency
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          set -eu
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify both files with pinned Lean and Mathlib
+        working-directory: mathlib
+        run: |
+          set -eu
+          lake exe cache get Mathlib
+          lake env lean --version
+          lake env lean -DwarningAsError=true ../erdos101/pencil-coordinates/PencilCoordinates.lean
+          lake env lean -DwarningAsError=true ../erdos101/pencil-coordinates/CurveSampling.lean
+      - name: Run exact rational and counting fixtures
+        run: python3 erdos101/pencil-coordinates/check_examples.py
