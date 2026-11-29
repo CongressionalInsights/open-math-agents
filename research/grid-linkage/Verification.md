@@ -89,3 +89,15 @@ python3 check_carrier_witness.py
 ```
 
 At main `991ce46c5f24214e16dab723a8a9133d83dd575e`, both canonical solution fields were empty. The Green 69 root listed no children and Erdős 101 listed 1,332 descendants. The staged chart's parent was open and its child was absent from the direct lookup. The three supporting declarations have no upstream submission receipt.
+
+## Common returning pivots
+
+The exact double count and its consequence for a fixed pair of pivots passed the pinned Lean compiler, kernel replay and axiom audit. Graph removal, geometric extraction and the incidence estimate are paper arguments. The finite planar controls use exact integers. [Two declarations](OccupiedCells.lean) · [Kernel and axiom record](cell-verification.json) · [Proof and scope](OccupiedCells.md)
+
+```sh
+python3 audit_support.py "$FC" "$CHECKER" /tmp/cell-replay.json OccupiedCells
+cmp cell-verification.json /tmp/cell-replay.json
+python3 check_occupied_cells.py
+```
+
+The project checker rejects the research filename at its submission-target check. Both root solution fields were empty, Erdős 101 listed 1,336 descendant steps, Green 69 listed none, and the staged chart child returned HTTP 404. These two declarations are fork research results.

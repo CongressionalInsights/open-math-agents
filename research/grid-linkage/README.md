@@ -64,3 +64,5 @@ At cap four, a sublinear number of sextics supports only a subquadratic number o
 ## Starting with the original four-mark lines
 
 Fixed quadratic density forces repeated marked rectangles even after removing the lines that use two points on a rich curve. A real cap-four construction reaches the nearly quadratic scale with every four-line in a proper grid and no external double visibility. [Proof, sharp-scale obstruction and conic pinning](CarrierWitness.md)
+
+The other two marks of the same four-point lines can both be reconstructed from occupied cells with a shared first pivot and rich companion joins. A real planar construction tests synchronization of the second pivot. The same note gives a conditional cubic-capture bound for two fixed cubic pencils with one shared projective value. [Proofs and controls](OccupiedCells.md)
