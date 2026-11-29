@@ -1,6 +1,6 @@
 # Both marking poles on a curve of fixed degree
 
-**Theorem.** Let $X$ be a set of $n$ real planar points, with at most four on each line. Fix a projective algebraic plane curve $C$ of degree at most $d$. Count four-point lines admitting a marking involution that swaps their marks in pairs and has both distinct fixed points on $C$. There are $O_d(n^{47/24})$ such lines. The fixed points may be considered in the complex projective plane, and the cross-ratios can vary with the line. For a nonsingular conic the sharper bound is $n$. [Conic proof](FixedPoles.md)
+**Theorem.** Let $X$ be a set of $n$ real planar points, with at most four on each line. Fix a projective algebraic plane curve $C$ of degree at most $d$. Count four-point lines admitting a marking involution that swaps their marks in pairs and has both distinct fixed points on $C$. There are $O_d(n^{25/13})$ such lines. The fixed points may be considered in the complex projective plane, and the cross-ratios can vary with the line. For a nonsingular conic the sharper bound is $n$. [Conic proof](FixedPoles.md)
 
 ## A curve of potential partners for each point
 
@@ -14,18 +14,18 @@ Here the degree bound is uniform in $p$ and the coefficients of $C$. In affine c
 
 The following counting argument applies to any assignment $p\mapsto H_p$ of plane curves of degree at most $D$ to the marks. Assume that for every mark $q$ on a counted carrier there is a different mark $p$ on that same carrier with $q\in H_p$. Harmonic partners satisfy this condition.
 
-Set $M=n^{23/24}$. Call an irreducible complex component of any $H_p$ heavy if it contains at least $M$ marks. For sufficiently large $n$ there are at most $O(n/M)$ distinct heavy components. Otherwise select $m=\lceil2n/M\rceil$ of them. Their union contains at least $mM-D^2\binom m2>n$ marks by Bézout and inclusion–exclusion. No heavy component is a line, by the four-point cap. A nonreal complex line contains at most one real affine point.
+Set $M=n^{12/13}$. Call an irreducible complex component of any $H_p$ heavy if it contains at least $M$ marks. For sufficiently large $n$ there are at most $O(n/M)$ distinct heavy components. Otherwise select $m=\lceil2n/M\rceil$ of them. Their union contains at least $mM-D^2\binom m2>n$ marks by Bézout and inclusion–exclusion. No heavy component is a line, by the four-point cap. A nonreal complex line contains at most one real affine point.
 
 For each $p$, fewer than or equal to $DM$ possible partners are outside the union of all heavy components, since $H_p$ has at most $D$ components. A carrier with any such mark is determined by one ordered pair $(p,q)$ of this kind. At most $DnM$ carriers are lost by retaining only those with all four marks on heavy components.
 
 For a remaining carrier, assign each of its marks to one heavy component containing it. Some three marks have assigned components whose union is neither a line nor a cubic. In fact, if there are two different assigned components, choose a triple using both. Each component has degree at least two. If all four have the same component, a line intersects that component in four distinct points, so its degree is at least four. This also handles marks lying on multiple components.
 
-For any fixed ordered triple of eligible components, Theorem 6.1 of Raz, Sharir and de Zeeuw bounds the number of proper collinear triples of their marked points by $O_D(n^{11/6})$. Each such triple determines its line. There are $O((n/M)^3)$ choices of components, giving in total
+Assign each marked point in the heavy union to just one containing heavy component, so the assigned sets are disjoint. Split each assigned set into blocks of at most $\lceil M\rceil$ points. There are at most $n/\lceil M\rceil$ full blocks and at most one additional block per heavy component, hence $O(n/M)$ blocks in all. For each ordered triple of blocks on eligible components, Theorem 6.1 of Raz, Sharir and de Zeeuw bounds the number of proper collinear triples by $O_D(M^{11/6})$. Each such triple determines its line. Summing over block triples gives
 $$
- O_D\!\left(nM+(n/M)^3n^{11/6}\right)=O_D(n^{47/24}).
+ O_D\!\left(nM+(n/M)^3M^{11/6}\right)=O_D(n^{25/13}).
 $$
 Smaller $n$ can be absorbed in the constant. Applying this with the harmonic partner curves proves the theorem. The proof uses the published incidence theorem and the argument above on paper. [Raz, Sharir and de Zeeuw, Theorem 6.1 and Corollary 6.3](https://arxiv.org/abs/1504.05012)
 
 Consequently, if $\delta n^2$ four-point lines existed for fixed $\delta>0$ along an unbounded sequence, every fixed-degree curve would miss at least one pole of all but $o(n^2)$ of those carriers, for any choice of marking on each line. This gives a restriction on the location of both poles. The unrestricted R7 configuration has no assumption placing them on a curve.
 
-This restriction is already visible in concrete examples. Fix $r$, $d$, and $0<\varepsilon<1/24$. The prescribed-shape construction gives at least $n^{2-\varepsilon}$ lines of shape $r$. The fraction of these lines whose two poles can both lie on any one degree-$d$ curve is $O_d(n^{\varepsilon-1/24})$, tending to zero even when the curve is chosen after seeing the configuration. [Construction](PrescribedShapes.md)
+This restriction is already visible in concrete examples. Fix $r$, $d$, and $0<\varepsilon<1/13$. The prescribed-shape construction gives at least $n^{2-\varepsilon}$ lines of shape $r$. The fraction of these lines whose two poles can both lie on any one degree-$d$ curve is $O_d(n^{\varepsilon-1/13})$, tending to zero even when the curve is chosen after seeing the configuration. [Construction](PrescribedShapes.md)
