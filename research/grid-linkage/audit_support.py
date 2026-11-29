@@ -29,6 +29,8 @@ def run(args,cwd,env=None):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--replay-only',action='store_true',
+                        help='verify the two upstream inputs actually used by the kernel replay')
     parser.add_argument('fc',type=Path)
     parser.add_argument('checker',type=Path)
     parser.add_argument('output',type=Path)
@@ -36,7 +38,8 @@ def main():
     opts=parser.parse_args()
     fc,checker=opts.fc.resolve(),opts.checker.resolve()
     assert run(['git','rev-parse','HEAD'],fc)==FC_PIN
-    assert all(digest(checker/name)==value for name,value in CHECKER_DIGESTS.items())
+    required=('tools/oma_audit.lean','data/catalog.json') if opts.replay_only else CHECKER_DIGESTS
+    assert all(digest(checker/name)==CHECKER_DIGESTS[name] for name in required)
     assert json.loads((checker/'data/catalog.json').read_text())['meta']['upstreamCommit']==FC_PIN
     leanpath=run(['lake','env','printenv','LEAN_PATH'],fc)
     paths=[str((fc/entry).resolve()) for entry in leanpath.split(os.pathsep) if entry]

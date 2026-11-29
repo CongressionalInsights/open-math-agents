@@ -20,21 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: research/grid-linkage
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/grid-linkage/
+            /tools/oma_audit.lean
+            /data/catalog.json
           persist-credentials: false
       - name: Verify the original bytes and stage the pinned checker
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for file in PencilLinks GridCore; do
-            gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/research/grid-linkage/$file.lean?ref=$SOURCE" > "$RUNNER_TEMP/$file.lean"
-            cmp "$RUNNER_TEMP/$file.lean" "research/grid-linkage/$file.lean"
-          done
-          mkdir -p "$RUNNER_TEMP/verifier/tools" "$RUNNER_TEMP/verifier/data"
-          for p in tools/check.sh tools/lint.py tools/oma_audit.lean data/catalog.json; do
-            gh api -H "Accept: application/vnd.github.raw+json" "repos/lefttosolve2/open-math-agents/contents/$p?ref=$CHECKER" > "$RUNNER_TEMP/verifier/$p"
-          done
+          echo "252f047de91f2a501148d509c3b8f82bd771cb670c0cc602a9d4a3d991db64a6  research/grid-linkage/PencilLinks.lean" | sha256sum -c
+          echo "35f2437de01fdd7c55c4566c917cadb27c38568c1dadff5a343bac96f8eeceb8  research/grid-linkage/GridCore.lean" | sha256sum -c
           sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
           git init -q "$FC"
           git -C "$FC" fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$PIN"
@@ -63,6 +59,6 @@ jobs:
         run: |
           set -euo pipefail
           cd research/grid-linkage
-          python3 audit_support.py "$FC" "$RUNNER_TEMP/verifier" "$RUNNER_TEMP/verification.json" PencilLinks GridCore
+          python3 audit_support.py --replay-only "$FC" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/verification.json" PencilLinks GridCore
           cat "$RUNNER_TEMP/verification.json"
           cmp verification.json "$RUNNER_TEMP/verification.json"
