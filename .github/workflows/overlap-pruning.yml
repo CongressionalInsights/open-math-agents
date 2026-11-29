@@ -1,0 +1,42 @@
+name: Verify quadrangle pruning and pinned witnesses
+on:
+  push:
+    branches: [verify/overlap-pruning]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 44c41d1a207ab8a6736c68989844400010198c38
+          sparse-checkout: |
+            green69/quadrangles
+            erdos101/shared-connectors
+            erdos101/list-frequency
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check simultaneous pruning and geometric identities
+        working-directory: mathlib
+        run: |
+          lake exe cache get Mathlib
+          lake env lean --version
+          lake env lean -DwarningAsError=true ../green69/quadrangles/OverlapPruning.lean
+          lake env lean -DwarningAsError=true ../green69/quadrangles/SharedSide.lean
+          lake env lean -DwarningAsError=true ../erdos101/shared-connectors/ConnectorCounts.lean
+      - name: Enumerate all original walks and all clean quadrangles
+        run: |
+          python3 erdos101/shared-connectors/check_shell_walks.py
+          python3 green69/quadrangles/check_overlap.py
