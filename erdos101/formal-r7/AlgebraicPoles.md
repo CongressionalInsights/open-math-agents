@@ -2,6 +2,8 @@
 
 **Theorem.** Let $X$ be a set of $n$ real planar points, with at most four on each line. Fix a projective algebraic plane curve $C$ of degree at most $d$. Count four-point lines admitting a marking involution that swaps their marks in pairs and has both distinct fixed points on $C$. There are $O_d(n^{25/13})$ such lines. The fixed points may be considered in the complex projective plane, and the cross-ratios can vary with the line. For a nonsingular conic the sharper bound is $n$. [Conic proof](FixedPoles.md)
 
+A separate argument gives the stronger $O_d(n^{4/3})$ bound for the pole problem. The proof below applies to arbitrary bounded-degree partner curves assigned to marks. [Stronger bound for the cross-ratio relation](TwoCurveMarks.md)
+
 ## A curve of potential partners for each point
 
 Fix one mark $p$. For a partner $q$, write $u,v$ for the two distinct fixed points of the marking involution. On the line $pq$ the points $p,q$ are harmonic conjugates with respect to $u,v$. Indeed, in the basis $u,v$ the involution acts as $(x:y)\mapsto(x:-y)$. Conversely, for a given line through $p$ and a given pair $u,v$ distinct from $p$, there is just one such $q$.
