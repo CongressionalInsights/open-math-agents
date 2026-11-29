@@ -1,0 +1,26 @@
+# An incidence bound for repairing additive labels across cubic curves
+
+Let N be the number of real marks. Specify distinct original carriers with one designated triple per line in disjoint roles. Suppose T distinct geometrically irreducible real plane cubics collectively cover the three designated marks on each of a family F of these lines: each individual triple must lie entirely on a single member. Marks elsewhere on the carrier are allowed. Write τ(F) for the minimum number of its original lines to delete so that injective labels within each role in a single abelian group satisfy a+b=c.
+
+For every fixed η>0 and N,T≥2,
+$$
+\tau(F) \ll_\eta \log(2N)\left(N^{36/41}T^{37/41+2\eta}
+                 +N^{4/3}T^{1/3}+N^{3/2}+T\right).
+$$
+More precisely, the deletions leave all retained marks on pairwise mark-disjoint portions of the large cubics. If T=O(N^(46/37−κ)) for a fixed κ>0, choose η sufficiently small in terms of κ. Then τ(F)=o(N²). If F has positive density, **one of the given cubics contains linearly many original marks**. In particular at T=N the deletion bound is Oε(N^(73/41+ε)). If U original carriers lie outside this cover, adding U to the estimate bounds the repair cost for the full family. A density conclusion for Green 69 only needs the covered family itself to have positive density.
+
+**Large cubics.** Assign each line of F to one supporting cubic. For a subset of curves write nᵢ for its numbers of ambient marks and S=Σnᵢ. If there are b curves in the subset and rₚ of them contain mark p, Bézout gives Σₚ rₚ(rₚ−1) ≤ 9b(b−1). Therefore S ≤ N+3b√N, by Cauchy–Schwarz applied to max(rₚ−1,0). For the b curves with nᵢ>6√N this implies b≤√N/3 and S≤2N. Each such curve has at most 9(b−1) marks shared with any other large curve in total. Through one specified mark in curve i pass at most (nᵢ−1)/2 assigned carriers, since the two additional designated marks on each are distinct over those lines. Delete every assigned large-curve line using a shared designated mark. This costs O(bS)=O(N^(3/2)) and separates the surviving used marks across the large charts. In particular the sum of the surviving per-chart mark counts is at most N. [Lean finite excess-membership bound](CubicBudget.lean)
+
+**Other cubics.** Discard their assigned lines and bound their number. Group by dyadic mark count s ≤ nᵢ < 2s with s ≤ 6√N. A group of M such curves accounts for at most 2Ms² original lines by pair uniqueness. The coefficient space of plane cubics is projective 9-space, and the chosen curves share no components. Apply Sharir and Zahl's Theorem 1.3 to these M curves and the original N marks:
+$$
+ sM \le I \ll_\eta N^{18/41}M^{39/41+\eta}+N^{2/3}M^{2/3}+N+M .
+$$
+One term bounds a fixed fraction of sM. Squaring and dividing by M in the first case gives Ms² ≪η N^(36/41)T^(37/41+2η). In the second case Ms² ≪ N²/s. It also satisfies Ms² ≤ Ts², and the minimum of these bounds is O(N^(4/3)T^(1/3)), by splitting at s=(N²/T)^(1/3). The N term gives Ms² ≪ Ns ≪ N^(3/2). The M term gives s=Oη(1) and hence Ms²=Oη(T). Summing over at most O(log(2N)) nonempty levels proves the deletion estimate. [Sharir and Zahl, *Cutting Algebraic Curves into Pseudo-segments and Applications*, Theorem 1.3](https://arxiv.org/abs/1604.07877)
+
+**One label system and one large cubic.** A retained triple on an irreducible cubic uses only smooth points, as a singular intersection and two further distinct points exceed the degree. Relative to a smooth real origin the cubic group law makes collinear triples sum to a fixed element, so a change of sign and translation on the third role gives a+b=c. Place the per-curve groups in distinct coordinates of a direct product and append an integer tag i on the first two roles and 2i on the third for curve i. This gives a global injective-within-role labelling of the retained marks. Unused marks may receive private extra coordinates. If e ≥ δN² lines survive, and vᵢ marks occur in component i, then e ≤ Σvᵢ² ≤ N max vᵢ. Hence at least one supporting cubic has at least δN original marks. This direct capture proof uses no inverse theorem for group labels. [Cubic group coordinates](../two-hit/CyclicAgreement.md)
+
+An elementary weaker estimate avoids point–curve incidences. Every small curve has at most 6√N marks, so deleting all small-curve lines costs O(TN). Together with the large-curve argument this already gives subquadratic repair for T=o(N).
+
+**Unresolved hypothesis.** The bound concerns the number of distinct irreducible cubic supports needed to cover positive-density *designated triples*. The existence of many grids gives no such bound. A grid has a pencil of cubics through its nine marks, including the two reducible unions of its rows and columns. Arbitrarily choosing one per grid may use too many different curves. The single-cubic control and the separated translated controls distinguish common support across grids from support within a grid. [Geometric experiments](README.md)
+
+These are paper deductions from Bézout, the cubic group law and the cited incidence theorem. The Lean files check the finite counting and algebraic lemmas indicated in the notes. They do not formalize the point–curve incidence theorem or either open problem.
