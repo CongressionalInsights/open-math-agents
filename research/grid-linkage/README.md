@@ -60,3 +60,7 @@ A triple in a common projective three-space gives a nonzero sextic through the t
 ## Combining sextic witnesses
 
 At cap four, a sublinear number of sextics supports only a subquadratic number of complete original four-mark lines. For Green 69 the unresolved contribution comes from triples on three distinct conics with many possible completions of the same conic pair. Shared anchor pencils give a separate compression theorem. [Proofs and counting obstruction](LocusCompression.md)
+
+## Starting with the original four-mark lines
+
+Fixed quadratic density forces repeated marked rectangles even after removing the lines that use two points on a rich curve. A real cap-four construction reaches the nearly quadratic scale with every four-line in a proper grid and no external double visibility. [Proof, sharp-scale obstruction and conic pinning](CarrierWitness.md)

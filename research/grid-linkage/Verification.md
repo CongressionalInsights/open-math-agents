@@ -71,3 +71,21 @@ python3 check_component_counts.py
 ```
 
 The status check at main `ff451ca77b7a1ae59d3a491bdf49584a9507fed7` found empty solution fields on both canonical problems, zero Green 69 children and 1,332 Erdős 101 descendant steps. The chart child was absent from the direct lookup and the parent PR remained unmerged. The project submission checker rejected the research file at its target-name lint. Neither counting lemma has an upstream submission receipt.
+
+## Original carriers and repeated anchor witnesses
+
+| Lean theorem | File | Verification | Exact upstream slot |
+|---|---|---|---|
+| `CarrierWitness.equal_speed_triangle` | [CarrierWitness.lean](CarrierWitness.lean) | [Kernel and axiom record](witness-verification.json) | No match found |
+| `CarrierWitness.simultaneous_core` | [CarrierWitness.lean](CarrierWitness.lean) | [Kernel and axiom record](witness-verification.json) | No match found |
+| `CarrierWitness.shared_mark_second_factor` | [CarrierWitness.lean](CarrierWitness.lean) | [Kernel and axiom record](witness-verification.json) | No match found |
+
+The same pinned compiler, kernel replay and project axiom audit were used with zero skipped declarations. The geometry, graph removal, sampling and asymptotic extraction are paper arguments. The finite real examples and the 24 tag-matrix determinants are checked separately with exact arithmetic. [Proof and scope](CarrierWitness.md)
+
+```sh
+python3 audit_support.py "$FC" "$CHECKER" /tmp/witness-replay.json CarrierWitness
+cmp witness-verification.json /tmp/witness-replay.json
+python3 check_carrier_witness.py
+```
+
+At main `991ce46c5f24214e16dab723a8a9133d83dd575e`, both canonical solution fields were empty. The Green 69 root listed no children and Erdős 101 listed 1,332 descendants. The staged chart's parent was open and its child was absent from the direct lookup. The three supporting declarations have no upstream submission receipt.
