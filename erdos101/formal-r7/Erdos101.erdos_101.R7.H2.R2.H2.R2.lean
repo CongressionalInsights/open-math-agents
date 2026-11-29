@@ -7,7 +7,7 @@ for local lists in a dense canonical four-direction configuration. At least
 two marks on each counted carrier must list the same ratio realized there.
 The total number of list entries is linear. The lists may vary by mark.
 -/
-namespace OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R1
+namespace OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R2
 
 open EuclideanGeometry
 open scoped Classical BigOperators
@@ -138,4 +138,4 @@ theorem main : H1 → H2 → OMA.R_Erdos101_erdos_101_R7_H2_R2.H2 := by
     (fun L h => ⟨(hL L (hsub h)).1,(hdata L h).2⟩)
   exact (Nat.not_lt_of_ge hf) hmany
 
-end OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R1
+end OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R2

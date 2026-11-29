@@ -1,0 +1,13 @@
+{
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "target": "OMA.R_Erdos101_erdos_101_R7_H2_R2.H2",
+  "theorem": "OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R2.main",
+  "imports": "OMAReductions.R_Erdos101_erdos_101_R7_H2_R2",
+  "errors": [],
+  "log": "'OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "projectCommit": "4ef8a913fa03b911418e82c040f01d6956d630db",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "submissionCommit": "f8839a2c3f564de4c1c33bb1316e26d7f9131e42",
+  "leanVersion": "4.33.1"
+}
