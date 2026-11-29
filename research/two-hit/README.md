@@ -84,3 +84,5 @@ For each fixed positive starting density, it would suffice to force some fixed d
 A positive-density family whose integer incidence relations separate the marks within each role forces one irreducible cubic through all three marks on a quadratic subfamily. There is also a connected family in which every first-role label collapses. [Proof, obstruction and sharp pin thresholds](DenseWindows.md)
 
 Integer collision witnesses can require arbitrarily many real triple lines and exponentially large coefficients. A dense subfamily with all three projections robust to deletion always exists. [Certificates, extraction and abstract counterexamples](CollisionCertificates.md)
+
+For real configurations the fixed-density extraction question reduces to agreement with the cyclic table modulo the original number of marks. The minimum repair of the two glued interval panels is exactly $2m-2$ for sufficiently large $m$. [Reduction and repair proof](CyclicAgreement.md)

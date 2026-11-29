@@ -19,6 +19,7 @@ jobs:
           python3 research/two-hit/check_partial.py
           python3 research/two-hit/check_dense_windows.py
           python3 research/two-hit/check_certificates.py
+          python3 research/two-hit/check_cyclic_agreement.py
       - uses: actions/checkout@v4
         with:
           repository: leanprover-community/mathlib4
@@ -42,7 +43,7 @@ jobs:
           mkdir -p "$work"
           cp ../research/two-hit/*.lean "$work/"
           export LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
-          for mod in LocalCharts RankCharts TensorBudget OverlapWalks TableStability DenseWindows CollisionCertificates; do
+          for mod in LocalCharts RankCharts TensorBudget OverlapWalks TableStability DenseWindows CollisionCertificates CyclicAgreement; do
             lean -DwarningAsError=true -R "$work" -o "$work/$mod.olean" "$work/$mod.lean"
           done | tee "$RUNNER_TEMP/rank-check.log"
           python3 - "$RUNNER_TEMP/rank-check.log" <<'PY'
@@ -57,5 +58,8 @@ jobs:
           for name in ('collision_iff','boundary_forces','path_collision','separate_by_cut','four_cycle_no_unit',
                        'retained_edges','cut_mass','fault_budget','extend_polygon'):
               m = re.search(r"'CollisionCertificates\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
+              assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
+          for name in ('bin_survival','bucket_carry','diagonal_savings'):
+              m = re.search(r"'CyclicAgreement\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
               assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
           PY
