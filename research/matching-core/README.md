@@ -56,6 +56,10 @@ For any nonzero shift $h$, $\sum_x\chi(x)\chi(x+h)=-1$. Indeed $x/(x+h)$ takes e
 
 Dirichlet's theorem supplies infinitely many primes in the indicated progression. Quadratic reciprocity gives $1,2,3,4,5,-1\in Q$. The cyclic and reverse cyclic offsets on indices $1,2,3$ therefore give two triples of original lines through the same nine marks, since the three required negative sums are $-3,-4,-5$. The ambient cubic is a member of the resulting pencil by the eight-of-nine argument. This example separates the missing fixed-density implication from the stricter demand for a large complete incidence table. The pencil can succeed even when every complete rectangle has only $O(n)$ original pairs. The character correlation, rectangle area bound and exact degree identity are kernel checked over arbitrary finite fields of odd characteristic, with the indicated sign condition for the degree. [Lean proofs](ResidueRectangles.lean) · [Exact checks for three primes](check_residues.py)
 
+## A limitation of nine-mark propagation at fixed positive density
+
+There are also fixed-density real examples where **every** nine-mark chord closure reaches a vanishing fraction of each role. A single construction can have both this property and a subquadratic upper bound on every complete rectangle. Local cubics sharing ten marks can be joined to prove quadratic agreement in a single core-chosen pencil throughout a dense component of small interval tables. This recovers a cubic in every cap-bounded realization of the constructed incidence pattern. [Construction, quantifiers and local-to-global proof](SeedClosure.md)
+
 ## A high-minimum-degree obstruction
 
 For each growing integer $j$ take the projected two-shell configuration with $n$ marks, cap four and $L=n^{2-o(1)}$ four-point lines in which *every* nonzero plane polynomial of degree at most $j$ hits at most $g(n)=\log\log(n+3)$ marks. This is a constructive diagonal sequence using finite choices of shell, distance and integer projection. The source gives the precise parameter choices and the upper bound $L=o(n^2)$. [Construction](../erdos101/curve-extraction/CurveAvoidance.md)

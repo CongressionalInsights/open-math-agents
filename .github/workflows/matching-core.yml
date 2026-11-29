@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 research/matching-core/check_pencils.py
           python3 research/matching-core/check_residues.py
+          python3 research/matching-core/check_seed_box.py
       - uses: actions/checkout@v4
         with:
           repository: lefttosolve2/open-math-agents
@@ -70,10 +71,11 @@ jobs:
           set -euo pipefail
           lake env lean -DwarningAsError=true ../research/matching-core/PencilFibers.lean | tee "$RUNNER_TEMP/pencil.log"
           lake env lean -DwarningAsError=true ../research/matching-core/ResidueRectangles.lean | tee -a "$RUNNER_TEMP/pencil.log"
+          lake env lean -DwarningAsError=true ../research/matching-core/SeedClosure.lean | tee -a "$RUNNER_TEMP/pencil.log"
           python3 - "$RUNNER_TEMP/pencil.log" <<'PY'
           import pathlib, re, sys
           text = pathlib.Path(sys.argv[1]).read_text()
-          for name in ('heavy_fiber', 'residue_rectangle', 'residue_degree'):
+          for name in ('heavy_fiber', 'residue_rectangle', 'residue_degree', 'seed_budget'):
               m = re.search(r"'MatchingCore\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
               assert m and set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
           PY
