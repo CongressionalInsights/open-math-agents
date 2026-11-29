@@ -1,0 +1,68 @@
+name: Check seed separation and shared connectors
+on:
+  push:
+    branches: [verify/shared-connectors]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bf272c84f468f4a159207eda85a2f26d6ef580ed
+          sparse-checkout: |
+            proofs/Erdos101.erdos_101.R19.H2.R1.H3.R1.H1.lean
+            erdos101/shared-connectors
+            erdos101/list-frequency
+            green69/quadrangles
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: bennybuoy/open-math-agents
+          ref: efb9ce4640faf11ee8143116d52e1c69407454b0
+          path: parent
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos101.erdos_101.R19.lean
+            /reductions/Erdos101.erdos_101.R19.H2.R1.lean
+            /reductions/Erdos101.erdos_101.R19.H2.R1.H3.R1.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: fc
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Lean and Mathlib cache
+        working-directory: fc
+        run: |
+          lake env lean --version
+          lake exe cache get Mathlib
+      - name: Check the exact H1 with the parent project's checker and axiom audit
+        working-directory: parent
+        env:
+          OMA_FC: ${{ github.workspace }}/fc
+        run: |
+          set -eu
+          file=proofs/Erdos101.erdos_101.R19.H2.R1.H3.R1.H1.lean
+          mkdir -p proofs
+          cp "../$file" "$file"
+          tools/check.sh "$file" "$RUNNER_TEMP/verdict.json" || { cat "$RUNNER_TEMP/verdict.json"; exit 1; }
+          cat "$RUNNER_TEMP/verdict.json"
+      - name: Check connector and concurrence lemmas
+        working-directory: fc
+        run: |
+          lake env lean -DwarningAsError=true ../erdos101/shared-connectors/ConnectorCounts.lean
+          lake env lean -DwarningAsError=true ../green69/quadrangles/SharedSide.lean
+      - name: Enumerate every marked frame and cubic rank over the rationals
+        run: python3 green69/quadrangles/check_overlap.py
