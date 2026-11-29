@@ -41,6 +41,26 @@ def rectangular_lift():
     print('144 finite marks, 2 ideal pivots, 72 distinct copied ratio graphs, full bilateral reuse at all 144.')
 
 
+def keep_horizontal_pivot():
+    offsets = (0,-1,3)
+    base = [(x+10*y,y,1) for x,y in product(offsets,range(4))]
+    h,v = (1,0,0),(0,1,0)
+    old_counts = Counter(line(p,q) for p,q in combinations(base+[h],2))
+    assert max(old_counts.values()) == 6
+    points = {(x,y+1009*t,1) for x,y,_ in base for t in offsets}
+    counts = Counter(line(p,q) for p,q in combinations(points|{h,v},2))
+    graphs = {line((x,1009*t,1),(x+10,1009*t+1,1)) for x,t in product(offsets,repeat=2)}
+    assert len(points)==36 and len(graphs)==9 and max(counts.values())==6
+    assert all(counts[g]==6 for g in graphs)
+    for p in points:
+        assert counts[line(h,p)]==counts[line(v,p)]==6
+        assert sum(a*p[0]+b*p[1]+c==0 for a,b,c in graphs)==1
+        for i in (0,1):
+            a,b,c = sorted(q[i] for q in points if q[1-i]==p[1-i])
+            assert 3*(b-a)==c-b
+    print('13 original marks to 38: retained original horizontal pivot, all 36 finite marks fully reused.')
+
+
 def original_panel(m=20):
     # A_i, B_j and C_s are distinct real points P(t)=(t,t^3).
     def mark(t):
@@ -66,4 +86,5 @@ def original_panel(m=20):
 
 if __name__=='__main__':
     rectangular_lift()
+    keep_horizontal_pivot()
     original_panel()
