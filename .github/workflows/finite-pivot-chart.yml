@@ -1,0 +1,69 @@
+name: Verify the finite pivot chart against PR 102196
+on:
+  push:
+    branches: [verify/finite-pivot-chart]
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PARENT: Erdos101.erdos_101.R7.H2.R2.H2.R2.H1.R2
+      VERIFIER: e7f09cb20250e94a4c90ff5ab148136db1ffb4b2
+      PARENT_COMMIT: e4bf9b467d03dceff788c17e0a85f8fe112796ab
+      OMA_FC: /mnt/oma/fc
+      ELAN_HOME: /mnt/oma/elan
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos101.erdos_101.R7.H2.R2.H2.R2.H1.R2.H1.lean
+            /research/pivot-chart/
+          persist-credentials: false
+      - name: Check the new and original bilateral fixtures
+        run: python3 research/pivot-chart/check_bilateral.py
+      - name: Stage the immutable parent and verifier
+        run: |
+          set -euo pipefail
+          mkdir -p tools data reductions
+          base="https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$VERIFIER"
+          for p in tools/check.sh tools/lint.py tools/oma_audit.lean data/catalog.json; do
+            curl -fsSL --retry 3 "$base/$p" -o "$p"
+          done
+          for id in Erdos101.erdos_101.R7 Erdos101.erdos_101.R7.H2.R2 Erdos101.erdos_101.R7.H2.R2.H2.R2; do
+            curl -fsSL --retry 3 "$base/reductions/$id.lean" -o "reductions/$id.lean"
+          done
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/sabinad2016/open-math-agents/$PARENT_COMMIT/reductions/$PARENT.lean" -o "reductions/$PARENT.lean"
+          echo "06afb58e363700db92c88714a62b99d4b04861dc1360fc88d668a1297cd53fc0  reductions/$PARENT.lean" | sha256sum -c
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          pin=$(python3 -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$pin"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          key: lean-mnt-v1-9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+      - name: Prepare Lean
+        run: |
+          set -euo pipefail
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            curl -fsSL --retry 3 https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          if [ "${{ steps.cache.outputs.cache-hit }}" != true ]; then
+            cd "$OMA_FC"
+            "$ELAN_HOME/bin/lake" exe cache get
+          fi
+      - name: Run upstream target guard and kernel axiom audit
+        run: |
+          rc=0
+          bash tools/check.sh "proofs/$PARENT.H1.lean" "$RUNNER_TEMP/verdict.json" || rc=$?
+          cat "$RUNNER_TEMP/verdict.json"
+          exit "$rc"
