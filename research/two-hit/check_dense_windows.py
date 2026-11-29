@@ -15,8 +15,25 @@ def pinned_blocks():
     pieces = cusp_union(m)
     offsets = (0, 1, -1, 2, -2, 3, -3, 4)
     ranks = []
+    cycle_count = 0
+    cycle_offsets = ((0,2), (1,2), (1,0), (2,0), (2,1), (0,1))
     for roles, edges in pieces:
         stars = [[e for e in edges if e[2] == roles[2][m+k]] for k in offsets]
+        by_pair = {(a,b):c for a,b,c in edges}
+        covered, central = set(), set()
+        central_pairs = {(a,b) for star in stars[:3] for a,b,_ in star}
+        for i,j in product(range(2*m-1), repeat=2):
+            cycle = [(roles[0][i+u], roles[1][j+v]) for u,v in cycle_offsets]
+            if not all(pair in by_pair for pair in cycle):
+                continue
+            colors = [by_pair[pair] for pair in cycle]
+            assert colors[:3] == colors[3:] and len(set(colors)) == 3
+            covered.update(cycle)
+            cycle_count += 1
+            if all(pair in central_pairs for pair in cycle):
+                central.update(cycle)
+        assert central == central_pairs and len(central) == 121
+        assert covered == set(by_pair)
         for first, second in combinations(stars, 2):
             assert not has_cycle(first + second)
         first, second = stars[:2]
@@ -34,6 +51,7 @@ def pinned_blocks():
         assert {e[0] for e in a} & {e[0] for e in b} == {(0, 0)}
         assert not {e[1] for e in a} & {e[1] for e in b}
         assert not has_cycle(a+b)
+    print(f'All 3783 original edges occur in {cycle_count} explicit three-pin six-cycles.')
     sizes = [len(x) for x in ranks[0]]
     print('Modular ranks within one cusp piece for 0 through 8 pins:', sizes)
     for allocation in ((2,2,2),(3,2,2),(3,3,2),(8,8,8)):
