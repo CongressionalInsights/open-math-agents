@@ -64,7 +64,7 @@ jobs:
           cp "$src"/*.lean "$build/"
           cp "$GITHUB_WORKSPACE/proofs/Green69.green_69.R1.H1.lean" "$build/Sampling.lean"
           export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
-          for module in Iteration OfficialBridge Sampling ExactThree Ratio; do
+          for module in Iteration OfficialBridge Sampling ExactThree Ratio SegmentRatios; do
             lean -DwarningAsError=true -R "$build" -o "$build/$module.olean" "$build/$module.lean"
           done | tee "$RUNNER_TEMP/bridge.log"
           python3 - "$RUNNER_TEMP/bridge.log" <<'PY'
@@ -75,3 +75,23 @@ jobs:
               match = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^]]*)\]", log)
               assert match and set(match[1].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, name
           PY
+
+      - name: Check joint cross-ratio and segment-ratio sparsity
+        working-directory: fc
+        run: |
+          set -euo pipefail
+          build="$RUNNER_TEMP/iteration"
+          src="$GITHUB_WORKSPACE/research/green-cubic-iteration"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/lefttosolve2/open-math-agents/ea1c4382a5d784f74fc6bab5b8c665466a18298b/proofs/Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R2.H1.R2.H2.lean -o "$build/Pasch.txt"
+          (cd "$build" && echo '678531d4783b844e639a8477d763835cddc1d8e3d1102f10430787dacd2d876f  Pasch.txt' | sha256sum -c -)
+          python3 - "$build" "$src" <<'PYTHON'
+          import pathlib, sys
+          build, src = map(pathlib.Path, sys.argv[1:])
+          pasch = (build / "Pasch.txt").read_text()
+          prefix = pasch[pasch.index("import Mathlib"):pasch.index("\nnamespace IntercalateLift")]
+          (build / "BoardRatios.lean").write_text(prefix + "\n" + (src / "AffineRatioNotes.lean.part").read_text())
+          PYTHON
+          export LEAN_PATH="$build:$(lake env printenv LEAN_PATH)"
+          lean -R "$build" -o "$build/BoardRatios.olean" "$build/BoardRatios.lean"
+          lean -DwarningAsError=true -R "$build" "$build/JointSparsity.lean" | tee "$RUNNER_TEMP/joint.log"
+          grep -F "'GreenIteration.Ratio.joint_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/joint.log"

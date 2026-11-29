@@ -1,0 +1,218 @@
+/-! The following Lean code is by @kumagi. Source: Erdős 101 desk notes
+350887, 350888, 351233 and 351234. The compiler appends this fragment to
+the required part of the pinned Pasch proof so its private AP lemma is in scope. -/
+
+open Finset
+open scoped Pointwise
+
+namespace OMA101AffineRatioEnergy
+
+variable {V : Type*} [AddCommGroup V] [DecidableEq V]
+
+private def diffFiber (A : Finset V) (x : V) : Finset (V × V) :=
+  (A ×ˢ A).filter (fun p => p.1-p.2=x)
+
+private theorem energy_sum_diff (A B D : Finset V) (hD : A-A ⊆ D) :
+    A.addEnergy B = ∑ x ∈ D, (diffFiber A x).card * (diffFiber B x).card := by
+  let Q := ((A ×ˢ A) ×ˢ (B ×ˢ B)).filter (fun p => p.1.1-p.1.2=p.2.1-p.2.2)
+  have hcard : A.addEnergy B = Q.card := by
+    unfold addEnergy
+    refine card_equiv ((Equiv.refl (V × V)).prodCongr (Equiv.prodComm V V)) ?_
+    rintro ⟨⟨a,b⟩,⟨c,d⟩⟩
+    simp [Q,sub_eq_sub_iff_add_eq_add,add_comm,and_comm,and_assoc]
+  have hsupport : Q.filter (fun p => p.1.1-p.1.2 ∈ D) = Q := by
+    apply filter_eq_self.mpr
+    intro z hz
+    have h := mem_product.mp (mem_filter.mp hz).1
+    obtain ⟨a,b⟩ := mem_product.mp h.1
+    exact hD (Finset.sub_mem_sub a b)
+  rw [hcard,←hsupport,←sum_card_fiberwise_eq_card_filter Q D (fun p => p.1.1-p.1.2)]
+  apply sum_congr rfl
+  intro x _
+  rw [←card_product]
+  congr 1
+  ext z
+  simp only [Q,diffFiber,mem_filter,mem_product]
+  aesop
+
+/-- Mixed additive energy is bounded by the geometric mean of the two self energies. -/
+theorem mixed_energy_sq (A B : Finset V) :
+    (A.addEnergy B)^2 ≤ A.addEnergy A * B.addEnergy B := by
+  let D := (A-A) ∪ (B-B)
+  rw [energy_sum_diff A B D subset_union_left, energy_sum_diff A A D subset_union_left,
+      energy_sum_diff B B D subset_union_right]
+  simpa only [pow_two] using sum_mul_sq_le_sq_mul_sq (R:=ℕ) D
+    (fun x => (diffFiber A x).card) (fun x => (diffFiber B x).card)
+
+private theorem map_self_energy (A : Finset V) (e : V ≃+ V) :
+    (A.map e.toEmbedding).addEnergy (A.map e.toEmbedding) = A.addEnergy A := by
+  unfold addEnergy
+  symm
+  let f := e.toEquiv.prodCongr e.toEquiv
+  refine card_equiv (f.prodCongr f) ?_
+  rintro ⟨⟨a,b⟩,⟨c,d⟩⟩
+  simp [f, ← map_add, e.injective.eq_iff]
+
+variable [Module ℝ V]
+
+private noncomputable def scale (a : ℝ) (ha : a ≠ 0) : V ≃+ V where
+  toFun := (a • ·)
+  invFun := (a⁻¹ • ·)
+  left_inv x := by simp [smul_smul,ha]
+  right_inv x := by simp [smul_smul,ha]
+  map_add' := smul_add a
+
+/-- A uniform bound for the count at any single pair of nonzero affine coefficients. -/
+theorem affine_count_sq (S : Finset V) {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    ((S ×ˢ S).filter (fun p => a•p.1+b•p.2 ∈ S)).card^2 ≤ S.card * S.addEnergy S := by
+  let e := scale (V:=V) a ha
+  let f := scale (V:=V) b hb
+  let A := S.map e.toEmbedding
+  let B := S.map f.toEmbedding
+  have counts : ((S ×ˢ S).filter (fun p => a•p.1+b•p.2 ∈ S)).card =
+      ((A ×ˢ B).filter (fun p => p.1+p.2 ∈ S)).card := by
+    refine card_equiv (e.toEquiv.prodCongr f.toEquiv) ?_
+    rintro ⟨x,y⟩
+    simp [A,B,e,f,scale,smul_smul,ha,hb]
+  have hE := mixed_energy_sq A B
+  rw [show A.addEnergy A = S.addEnergy S from map_self_energy S e,
+      show B.addEnergy B = S.addEnergy S from map_self_energy S f, ←sq] at hE
+  rw [counts]
+  have hle : A.addEnergy B ≤ S.addEnergy S := by
+    by_contra! hn
+    exact (not_lt_of_ge hE) (Nat.pow_lt_pow_left hn (by decide))
+  exact (card_sq_le_card_mul_addEnergy A B S).trans (Nat.mul_le_mul_left _ hle)
+
+/-- A family of triples using at most K nontrivial affine ratios. -/
+theorem finite_ratios_sq (S : Finset V) (T : Finset (V × V × V)) (K : Finset ℝ)
+    (support : ∀ t ∈ T, t.1 ∈ S ∧ t.2.1 ∈ S ∧ t.2.2 ∈ S)
+    (nontrivial : ∀ a ∈ K, a ≠ 0 ∧ a ≠ 1)
+
+    (ratios : ∀ t ∈ T, ∃ a ∈ K, a•t.1+(1-a)•t.2.1=t.2.2) :
+    T.card^2 ≤ K.card^2*(S.card*S.addEnergy S) := by
+  classical
+  let F := fun a : ℝ => T.filter (fun t => a•t.1+(1-a)•t.2.1=t.2.2)
+  have cover : T ⊆ K.biUnion F := by
+    intro t ht
+    obtain ⟨a,ha,he⟩ := ratios t ht
+    exact mem_biUnion.mpr ⟨a,ha,mem_filter.mpr ⟨ht,he⟩⟩
+  have each (a : ℝ) (ha : a ∈ K) : (F a).card^2 ≤ S.card * S.addEnergy S := by
+    have assign : (F a).card ≤ ((S ×ˢ S).filter
+        (fun p => a•p.1+(1-a)•p.2 ∈ S)).card := by
+      refine card_le_card_of_injOn (fun t => (t.1,t.2.1)) ?_ ?_
+      · intro t ht
+        obtain ⟨hT,he⟩ := mem_filter.mp ht
+        obtain ⟨ha,hb,hc⟩ := support t hT
+        exact mem_filter.mpr ⟨mem_product.mpr ⟨ha,hb⟩,he ▸ hc⟩
+      · rintro ⟨x,y,z⟩ h1 ⟨x',y',z'⟩ h2 eq
+        obtain ⟨ex,ey⟩ := Prod.mk.inj eq
+        change x=x' at ex
+        change y=y' at ey
+        subst x' y'
+        have ez := (mem_filter.mp h1).2.symm.trans (mem_filter.mp h2).2
+        change z=z' at ez
+        subst z'
+        rfl
+    exact (Nat.pow_le_pow_left assign 2).trans
+      (affine_count_sq S (nontrivial a ha).1 (sub_ne_zero.mpr (nontrivial a ha).2.symm))
+  calc
+    _ ≤ (∑ a ∈ K, (F a).card)^2 :=
+      Nat.pow_le_pow_left ((card_le_card cover).trans card_biUnion_le) _
+    _ ≤ K.card * ∑ a ∈ K, (F a).card^2 := by
+      simpa only [mul_one,one_mul,one_pow,sum_const,smul_eq_mul,mul_comm] using
+        sum_mul_sq_le_sq_mul_sq (R:=ℕ) K (fun a => (F a).card) (fun _ => 1)
+    _ ≤ K.card * ∑ _a ∈ K, (S.card*S.addEnergy S) :=
+      Nat.mul_le_mul_left _ (sum_le_sum each)
+    _ = _ := by simp [pow_two,mul_assoc]
+
+end OMA101AffineRatioEnergy
+
+namespace TranslationEnergy
+
+open Finset
+open scoped Classical
+
+/-- Quantitative thresholds for absence of normalized additive energy. -/
+theorem energy_sparse_of_line_cap {V : Type*} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+    (c : ℝ) (hc : 0<c) : ∃ N : ℕ, ∀ S : Finset V, N≤S.card →
+      (∀ p q : V, (S.filter (fun x => x∈line[ℝ,p,q])).card≤4) →
+      (S.addEnergy S : ℝ) < c*(S.card:ℝ)^3 := by
+  classical
+  obtain ⟨N,force⟩ := RichIntegerAP.rich_energy_forces_AP5 c hc
+  refine ⟨N,?_⟩
+  intro S hN cap
+  by_contra! energy
+  obtain ⟨f,_,inj,iso⟩ := HomothetyProjection.integer_model S 2
+  have sums {a b u v : V} (ha : a∈S) (hb : b∈S) (hu : u∈S) (hv : v∈S) :
+      f a+f b=f u+f v ↔ a+b=u+v := by
+    have h := iso ![a,b] ![u,v] (by intro i; fin_cases i <;> simp_all)
+      (by intro i; fin_cases i <;> simp_all)
+    simpa only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_succ, Matrix.head_cons] using h
+  let M := S.image f
+  have same : M.card=S.card := card_image_of_injOn inj
+  have en : S.addEnergy S = M.addEnergy M := by
+    unfold Finset.addEnergy
+    apply card_bij (fun p _ => ((f p.1.1,f p.1.2),f p.2.1,f p.2.2))
+    · rintro ⟨⟨a,b⟩,⟨u,v⟩⟩ hp
+      simp only [mem_filter,mem_product] at hp ⊢
+      exact ⟨⟨⟨mem_image_of_mem f hp.1.1.1,mem_image_of_mem f hp.1.1.2⟩,
+          ⟨mem_image_of_mem f hp.1.2.1,mem_image_of_mem f hp.1.2.2⟩⟩,
+        (sums hp.1.1.1 hp.1.2.1 hp.1.1.2 hp.1.2.2).mpr hp.2⟩
+    · rintro ⟨⟨a,b⟩,⟨u,v⟩⟩ h ⟨⟨a',b'⟩,⟨u',v'⟩⟩ h' eq
+      simp only [mem_filter,mem_product] at h h'
+      simp only [Prod.mk.injEq] at eq ⊢
+      exact ⟨⟨inj h.1.1.1 h'.1.1.1 eq.1.1,inj h.1.1.2 h'.1.1.2 eq.1.2⟩,
+        ⟨inj h.1.2.1 h'.1.2.1 eq.2.1,inj h.1.2.2 h'.1.2.2 eq.2.2⟩⟩
+    · rintro ⟨⟨a,b⟩,⟨u,v⟩⟩ h
+      simp only [mem_filter,mem_product] at h
+      obtain ⟨a',ha,rfl⟩ := mem_image.mp h.1.1.1
+      obtain ⟨b',hb,rfl⟩ := mem_image.mp h.1.1.2
+      obtain ⟨u',hu,rfl⟩ := mem_image.mp h.1.2.1
+      obtain ⟨v',hv,rfl⟩ := mem_image.mp h.1.2.2
+      exact ⟨((a',b'),u',v'),mem_filter.mpr
+        ⟨mem_product.mpr ⟨mem_product.mpr ⟨ha,hb⟩,mem_product.mpr ⟨hu,hv⟩⟩,
+          (sums ha hu hb hv).mp h.2⟩,rfl⟩
+  obtain ⟨z,d,nz,hit⟩ := force M (same ▸ hN) (by rwa [same,←en])
+  exact ap5_contradiction cap (fun _ ha _ hb _ hu _ hv => (sums ha hb hu hv).mp) nz hit
+
+end TranslationEnergy
+
+namespace OMA101AffineRatioEnergy
+
+open Finset
+open scoped Classical
+
+/-- Subquadratic size is uniform over all real ratio sets of bounded size. -/
+theorem bounded_ratios_sparse {V : Type*} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+    (k : ℕ) {δ : ℝ} (hδ : 0<δ) :
+    ∃ N : ℕ, ∀ S : Finset V, N≤S.card →
+      (∀ p q : V, (S.filter (fun x => x∈line[ℝ,p,q])).card≤4) →
+      ∀ T : Finset (V × V × V), ∀ K : Finset ℝ, K.card≤k →
+      (∀ t∈T, t.1∈S ∧ t.2.1∈S ∧ t.2.2∈S) →
+      (∀ a∈K, a≠0 ∧ a≠1) →
+      (∀ t∈T, ∃ a∈K, a•t.1+(1-a)•t.2.1=t.2.2) →
+      (T.card:ℝ)<δ*(S.card:ℝ)^2 := by
+  classical
+  let c := δ^2 / ((k:ℝ)+1)^2
+  have hc : 0<c := by dsimp [c]; positivity
+  obtain ⟨N,energy⟩ := TranslationEnergy.energy_sparse_of_line_cap (V:=V) c hc
+  refine ⟨N+1,?_⟩
+  intro S hN cap T K hk sup nontriv ratios
+  have E := energy S (by omega) cap
+  have bound := finite_ratios_sq S T K sup nontriv ratios
+  have hs : 0 < (S.card:ℝ) := by exact_mod_cast (show 0<S.card by omega)
+  have scaled : (T.card:ℝ)^2 ≤ ((k:ℝ)+1)^2*((S.card:ℝ)*(S.addEnergy S:ℝ)) := by
+    apply (show (T.card:ℝ)^2 ≤ (K.card:ℝ)^2*((S.card:ℝ)*(S.addEnergy S:ℝ)) by
+      exact_mod_cast bound).trans
+    gcongr
+    exact_mod_cast (show K.card ≤ k+1 by omega)
+  have under : ((k:ℝ)+1)^2*((S.card:ℝ)*(S.addEnergy S:ℝ)) <
+      (δ*(S.card:ℝ)^2)^2 := by
+    calc
+      _ < ((k:ℝ)+1)^2*((S.card:ℝ)*(c*(S.card:ℝ)^3)) :=
+        mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left E hs) (by positivity)
+      _ = _ := by dsimp [c]; field_simp
+  exact lt_of_pow_lt_pow_left₀ 2 (by positivity) (scaled.trans_lt under)
+
+end OMA101AffineRatioEnergy
