@@ -48,3 +48,7 @@ different representative carriers. Thus M=Ω(N²) and a positive fraction of lin
 For **Green 69**, this is sufficient for the requested linear mark count. A cover by a subcritical number of certified irreducible cubics is also sufficient by the previous cover estimate. For **Erdős 101**, the target is instead an upper bound o(N²) for all four-point lines with no five collinear. The three-mark linkage result supplies neither unconditional cubic support for three chosen marks on those lines nor the required unconditional fourth-mark bound. The upstream chart remains a staged child.
 
 The open step is to force enough rank-three links on quadratically many *distinct representative original lines*, or otherwise produce the required global cover from bare density. The high-dimensional example rules out counting small marked overlaps as a general way to do this. The asymptotic theorems and geometric pencil arguments here are paper proofs. Lean verifies the indicated linear-algebra and finite-grid lemmas, and the coordinate experiments use exact arithmetic.
+
+## Testing two marks on each original line
+
+For Green 69, a family of anchor pairs can capture a positive fraction of all marks even when the third mark on each tested line is left unchecked. The proof gives an explicit loss per anchor pair. The Pascal example realizes the conic case with two pencils sharing no cubic. [Two-mark theorem and controls](PairFibers.md) · [Lean verification and upstream target map](Verification.md)
