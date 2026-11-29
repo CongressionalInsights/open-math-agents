@@ -1,0 +1,18 @@
+Local kernel and fixture verification
+Command for each Lean file: lake env lean -DwarningAsError=true <file>
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib4 0df444a360eaa60ab8c11dca51a86af692955474
+5b59c41a9cb84f04409fcc4ffb1420095f4725e41fe806417f21047aac9004e2  PencilCoordinates.lean
+'FourPencilCoordinates.carrier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourPencilCoordinates.mixed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeShell.recover_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeShell.ratio_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeShell.affine_alphabet_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeShell.negative_orbit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+712292042370717e995d7d4fbfc6a42d9f552e6e7a9f5f05b5196441e0eb710a  CurveSampling.lean
+'FourPencilSampling.cover_whole_carriers' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b26adcf46569214c55e34abdd11fdca67224dc604ba832df81ae4581f3cd1fb  check_examples.py
+116-point frame: rational mixed-chart identities hold on all 16 original carriers.
+Two directions: 60 points, exactly 24 four-point lines, 12 per shape; each binary endpoint has two incident lines of each shape.
+Two direction anchors and both diagonal anchors: 216 old-shape lines, 480 lines through one anchor and one line containing all four ideal marks.
