@@ -74,3 +74,7 @@ A real cap-four family with nearly quadratic line count achieves the optimal two
 Disjoint original seed pools can recover the same positive-minimum-degree core and each other's seeds. Their exact point agreements can survive the loss of a nearly quadratic family of target lines. Testing the joins of the original mates gives a quantitative rank bound at the actual coordinates and many separate carrier tests with the same pins. [Disjoint recovery and rank](DisjointPools.md) · [Real deformation and sharp seed size](RedundantLayers.md)
 
 For Green 69, disjoint optimal-size pools can recover every mark at fixed positive density while an independent translation of the three parameter classes destroys two-thirds of the original triple lines. [Fixed-density construction](CubicPools.md)
+
+## Motions of the full original-line system
+
+A dense bounded-cap family retains almost all its lines in a subfamily where the number of failed linearized incidences, counted by line, controls the fewest point velocities needed for correction. A single connecting line shows why the choice of subfamily matters. Exact Jacobians distinguish intact and translated cubic classes. A small augmentation makes cross-ratios detect every nonprojective flex while extending every old incidence motion. [Repair bound and obstruction](MotionRepair.md) · [Full matrices, periods and augmentation](FullLineMotions.md)

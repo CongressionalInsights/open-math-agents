@@ -134,3 +134,14 @@ python3 check_redundant_layers.py
 ```
 
 The Green 69 example uses exact integer label sums on the real cusp, including distinctness of the witnesses at both rounds. [Fixed-density proof](CubicPools.md) · [Reconstruction check](check_cubic_pools.py)
+
+## Full original-line motions
+
+Three Lean declarations replay under the pinned kernel with the recorded axioms. They cover the affine multiplier identity, two cusp normal-velocity identities, and strict dimension gain under restriction. The global repair bound, period description, and augmentation are paper proofs. Exact rational and modular ranks and exhaustive finite line counts check the examples. [Lean source](FullLineMotions.lean) · [Axiom record](motion-verification.json) · [Results](FullLineMotions.md) · [Repair proof](MotionRepair.md)
+
+~~~sh
+python3 audit_support.py --replay-only "$FC" "$CHECKER" /tmp/motion-replay.json FullLineMotions
+cmp motion-verification.json /tmp/motion-replay.json
+python3 check_full_line_rank.py
+python3 check_motion_ladder.py
+~~~
