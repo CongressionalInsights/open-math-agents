@@ -157,3 +157,15 @@ python3 check_expanding_shapes.py
 ~~~
 
 At the status check both root solutions were empty, registered Erdős 101 child R3.H2 was open, and the chart child proposed in PR #102196 returned HTTP 404. PR #34206 was merged and #102196 was open. These four Lean lemmas have no registered submission slot.
+
+## Independent witnesses and dual incidence rules
+
+Four research declarations passed the pinned kernel and axiom check. They concern the residual-root equation, descent to an original mark after the coordinate change, the polar derivative quotient, and the second-moment bound for two different mates. The witness extraction, conic geometry, dual resultant bound, and asymptotic conclusions are paper proofs. The finite program enumerates all four-point carriers of its examples and checks true triple-line completions on the cusp. [Lean source](WitnessElimination.lean) · [Receipt](witness-fiber-verification.json) · [Witness note](IndependentWitnesses.md) · [Dual incidence note](CarrierSelectors.md)
+
+~~~sh
+python3 audit_support.py --replay-only "$FC" "$CHECKER" /tmp/witness-fiber-replay.json WitnessElimination
+cmp witness-fiber-verification.json /tmp/witness-fiber-replay.json
+python3 check_witness_fibers.py
+~~~
+
+Both root solution fields were empty at the upstream check. The registered R3.H2 geometric child was open, and the unmerged chart parent PR #102196's proposed child returned HTTP 404. These are fork research results.

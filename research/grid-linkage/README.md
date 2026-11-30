@@ -82,3 +82,7 @@ A dense bounded-cap family retains almost all its lines in a subfamily where the
 ## Beyond infinitesimal repair on an expanding block
 
 Fixed density yields a large block with both cut expansion and point-edit repair. At nearly quadratic growth there are expanding cap-three and cap-four examples where *every* bounded-degree equation beyond collinearity misses all but a vanishing fraction of the original carrier tuples. This holds with charts chosen after seeing the data and with short constructions inside the repaired block. [Whole-carrier cuts](ExpandingBlocks.md) · [Construction and algebraic proof](ExpandingCharts.md)
+
+## Two independent witnesses for the same original mark
+
+Density supplies two separately anchored witnesses on the same original carrier. Their private parameters allow the last point to move. Imposing two projective calibrations using different observed mates serves at most twice the three-halves power of the mark count. A separate point–line duality argument characterizes finite-valued rules of sublinear degree that predict original marks on quadratically many carriers. [Witness extraction and compatibility bound](IndependentWitnesses.md) · [Dual incidence theorem and Green 69 formulation](CarrierSelectors.md)
