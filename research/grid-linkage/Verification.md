@@ -101,3 +101,16 @@ python3 check_occupied_cells.py
 ```
 
 The project checker rejects the research filename at its submission-target check. Both root solution fields were empty, Erdős 101 listed 1,336 descendant steps, Green 69 listed none, and the staged chart child returned HTTP 404. These two declarations are fork research results.
+
+## Shared leaves in trees of original rich lines
+
+The arbitrary-depth overlap charge passed the pinned Lean kernel and axiom audit with no skipped declarations. The tree count, second moment, geometric padding and asymptotic statements are paper arguments. Independent exact programs check the finite controls. [Formal overlap inequality](WitnessTrees.lean) · [Kernel receipt](tree-verification.json) · [Counting proof](WitnessTrees.md) · [Elimination test](SplitPivotTest.md)
+
+```sh
+python3 audit_support.py "$FC" "$CHECKER" /tmp/tree-replay.json WitnessTrees
+cmp tree-verification.json /tmp/tree-replay.json
+python3 check_witness_trees.py
+python3 check_split_pivots.py
+```
+
+Both canonical root solution fields remained empty. The merged small-seed reduction's first child is solved and its geometric child is open. The separate staged chart parent (#102196) was open and its proposed child returned HTTP 404. The project checker rejected the research file at its submission-target filename check; its pinned research replay passed.

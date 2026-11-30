@@ -91,3 +91,9 @@ jobs:
           cd research/grid-linkage
           python3 audit_support.py --replay-only "$FC" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/cell-verification.json" OccupiedCells
           cmp cell-verification.json "$RUNNER_TEMP/cell-verification.json"
+      - name: Replay the witness-tree overlap charge and compare its axiom record
+        run: |
+          set -euo pipefail
+          cd research/grid-linkage
+          python3 audit_support.py --replay-only "$FC" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/tree-verification.json" WitnessTrees
+          cmp tree-verification.json "$RUNNER_TEMP/tree-verification.json"
