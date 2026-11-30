@@ -1,0 +1,21 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "GridTradeControl": {
+      "sha256": "3cbeff52dd651ed0c141ef2b7f19a389836581a74b9dcc7455c797c627d21160",
+      "kernel_replay": "pass",
+      "declarations": {
+        "GridTradeControl.repeated_first_label": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  }
+}
