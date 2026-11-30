@@ -181,3 +181,15 @@ python3 check_jet_trace.py
 ~~~
 
 The two root solution fields were empty, R3.H2 was open, and the unmerged chart parent's proposed child had no registered record at the status check. The four declarations are research lemmas on the fork.
+
+## Changing the denominator and pairing original carriers
+
+The four Lean declarations prove the four-root implication, the nodal chord transformation, its curvature identity and the residual assignment inequality. The exact rational diagnostic tests a graph denominator on 60 true triple carriers, then compares all 41 triple carriers of two 19-mark configurations. The asymptotic subfamily obstruction, the rational and surface correspondence theorems, and their consequences have written proofs. [Lean source](PairedCarriers.lean) · [Axiom receipt](paired-carrier-verification.json) · [Denominator proof](DenominatorTrial.md) · [Correspondence proof](PairedCarriers.md)
+
+~~~sh
+python3 audit_support.py --replay-only "$FC" "$CHECKER" /tmp/paired-transfer-replay.json PairedCarriers
+cmp paired-carrier-verification.json /tmp/paired-transfer-replay.json
+python3 check_paired_carriers.py
+~~~
+
+Both root solution fields were empty at the registry check. Registered child R3.H2 was open. The proposed child of PR #102196 returned HTTP 404 and its parent PR was open. These supporting declarations have no matching registered submission here.

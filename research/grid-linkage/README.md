@@ -90,3 +90,7 @@ Density supplies two separately anchored witnesses on the same original carrier.
 ## Local Taylor forms and a generic pole
 
 At a rich dual vertex the first nonzero Taylor form gives exactly the incident marked positions. The raw normalized trace has linear dual degree, even after global cancellation. A different rational fit at a single generic pole forces a common degree-\(j\) plane curve through all assigned marks once its number of fitted lines exceeds the explicit degree budget. This includes a two-mark test on the same original four-line. [Exact jet degree](LocalTaylorForms.md) · [Resultant and incidence theorem](GenericPoleTrace.md)
+
+## Paired realizations of the same incidences
+
+A polynomial graph through assigned marks cancels all required poles. On every dense subfamily of an explicit cubic configuration, the numerator for this denominator still requires degree proportional to the mark count. For two realizations of a line arrangement, four shared labels per carrier instead force a low-degree algebraic correspondence to be projective above an explicit count. Three shared labels allow a quadratic map at fixed positive density. A nonprojective rational transfer of sublinear degree on quadratically many triples would imply Green's cubic conclusion for that configuration. [Denominator and subfamily test](DenominatorTrial.md) · [Paired-line proof and sharp example](PairedCarriers.md)

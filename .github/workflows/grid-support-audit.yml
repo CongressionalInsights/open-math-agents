@@ -139,3 +139,10 @@ jobs:
           python3 audit_support.py --replay-only "$FC" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/jet-verification.json" JetTrace
           cmp jet-verification.json "$RUNNER_TEMP/jet-verification.json"
           python3 check_jet_trace.py
+      - name: Replay paired-carrier lemmas and check the two triple configurations
+        run: |
+          set -euo pipefail
+          cd research/grid-linkage
+          python3 audit_support.py --replay-only "$FC" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/paired-carrier-verification.json" PairedCarriers
+          cmp paired-carrier-verification.json "$RUNNER_TEMP/paired-carrier-verification.json"
+          python3 check_paired_carriers.py
