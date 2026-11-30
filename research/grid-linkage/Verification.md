@@ -114,3 +114,12 @@ python3 check_split_pivots.py
 ```
 
 Both canonical root solution fields remained empty. The merged small-seed reduction's first child is solved and its geometric child is open. The separate staged chart parent (#102196) was open and its proposed child returned HTTP 404. The project checker rejected the research file at its submission-target filename check; its pinned research replay passed.
+
+## Real two-round layers and seed-coordinate dependence
+
+The new results are paper proofs. The finite tag projection and six-seed specialization are independently reproducible with integer arithmetic. No new Lean declaration or upstream proof is claimed. [Construction](TwoRoundLayers.md) · [Dependence argument](SeedDependence.md)
+
+```sh
+python3 check_two_round_layers.py
+python3 check_six_seed_crossings.py
+```
