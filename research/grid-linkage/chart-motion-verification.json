@@ -1,0 +1,44 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "ChartRestrictions": {
+      "sha256": "243872979a925d1a1793284c7b8635acc6f10760b8d52f88e8ceec863df3e983",
+      "kernel_replay": "pass",
+      "declarations": {
+        "ChartRestrictions.realize_cubic_on_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "ChartRestrictions.double_line_discriminant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "ChartRestrictions.carrier_norm_coordinate": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "ChartRestrictions.spacing_exponents": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  }
+}

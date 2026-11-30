@@ -118,3 +118,10 @@ jobs:
           cmp motion-verification.json "$RUNNER_TEMP/motion-verification.json"
           python3 check_full_line_rank.py
           python3 check_motion_ladder.py
+      - name: Replay spacing identities and verify both expanding-ray controls
+        run: |
+          set -euo pipefail
+          cd research/grid-linkage
+          python3 audit_support.py --replay-only "$FC" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/chart-motion-verification.json" ChartRestrictions
+          cmp chart-motion-verification.json "$RUNNER_TEMP/chart-motion-verification.json"
+          python3 check_expanding_shapes.py

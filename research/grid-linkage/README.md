@@ -78,3 +78,7 @@ For Green 69, disjoint optimal-size pools can recover every mark at fixed positi
 ## Motions of the full original-line system
 
 A dense bounded-cap family retains almost all its lines in a subfamily where the number of failed linearized incidences, counted by line, controls the fewest point velocities needed for correction. A single connecting line shows why the choice of subfamily matters. Exact Jacobians distinguish intact and translated cubic classes. A small augmentation makes cross-ratios detect every nonprojective flex while extending every old incidence motion. [Repair bound and obstruction](MotionRepair.md) · [Full matrices, periods and augmentation](FullLineMotions.md)
+
+## Beyond infinitesimal repair on an expanding block
+
+Fixed density yields a large block with both cut expansion and point-edit repair. At nearly quadratic growth there are expanding cap-three and cap-four examples where *every* bounded-degree equation beyond collinearity misses all but a vanishing fraction of the original carrier tuples. This holds with charts chosen after seeing the data and with short constructions inside the repaired block. [Whole-carrier cuts](ExpandingBlocks.md) · [Construction and algebraic proof](ExpandingCharts.md)

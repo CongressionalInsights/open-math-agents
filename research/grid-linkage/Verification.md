@@ -145,3 +145,15 @@ cmp motion-verification.json /tmp/motion-replay.json
 python3 check_full_line_rank.py
 python3 check_motion_ladder.py
 ~~~
+
+## Expansion and varying carrier spacings
+
+The cut and pruning estimates, expanding construction, uniform polynomial bound and chart interpretation are written proofs. The pinned Lean kernel checked four identities concerning cubics on a parametrized line, a repeated-factor discriminant, the interpolated squared norm and distinct spacing exponents. The finite diagnostic counts all original carriers in a three-ray example in each cap, computes the base cut constant exactly, and checks the effect of changing the scalar chart. [Proof](ExpandingCharts.md) · [Cut estimates](ExpandingBlocks.md) · [Lean](ChartRestrictions.lean) · [Axiom record](chart-motion-verification.json)
+
+~~~sh
+python3 audit_support.py --replay-only "$FC" "$CHECKER" /tmp/chart-motion-replay.json ChartRestrictions
+cmp chart-motion-verification.json /tmp/chart-motion-replay.json
+python3 check_expanding_shapes.py
+~~~
+
+At the status check both root solutions were empty, registered Erdős 101 child R3.H2 was open, and the chart child proposed in PR #102196 returned HTTP 404. PR #34206 was merged and #102196 was open. These four Lean lemmas have no registered submission slot.
