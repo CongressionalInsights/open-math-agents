@@ -34,3 +34,5 @@ Assume at least \(\beta n^2\) selected typed lines and a **common** menu of at m
 The conclusion uses actual repeated apexes at a positive fraction of bases. It does not put the recovered set on the original conic, or any one bounded-degree curve. Its points do not inherit the original line cap automatically. Unconditional positive-density extraction of a bounded off-witness menu and the proposed \(n^{4/5}\) capture are both unresolved.
 
 Lean checks the affine witness reconstruction, unit-ratio equivalence, free vertex, four-cycle cancellation and two-apex elimination. The generic construction and the global counting are written proofs. [Lean source](OffWitnessFiber.lean) · [Kernel and axiom receipt](off-witness-fiber-verification.json)
+
+A common finite menu also forces a positive-density subfamily with gain one on every shadow triangle. Its three lines joining each vertex to the opposite marked witness are concurrent. [Thinning proof and density bounds](GainThinning.md)

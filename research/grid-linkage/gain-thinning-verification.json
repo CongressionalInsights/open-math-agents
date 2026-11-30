@@ -1,0 +1,85 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "da9812d82419e832f9c46a318d738ffd2f53bf7b",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "GainThinning": {
+      "sha256": "0327c4134e8d231f6574e333f17dbb2b9024fc2a807706f7f95715db612a3614",
+      "kernel_replay": "pass",
+      "declarations": {
+        "GainThinning.near_period": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.gain_in_bin": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.large_fiber": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.side_color_fiber": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.menu_scales": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.thin_separated": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.thin_finite_menu": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.concurrent_witnesses": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  },
+  "project_checks": {
+    "reductions/Erdos101.erdos_101.R2.H1.R3.H2.R2.H2.R3.H3.R3.H4.R1.lean": {
+      "theorem": "OMA.R_Erdos101_erdos_101_R2_H1_R3_H2_R2_H2_R3_H3_R3_H4_R1.main",
+      "prerequisite": "reductions/Erdos101.erdos_101.R2.H1.R3.H2.R2.H2.R3.H3.R3.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "5f7cd4eb121f3831e35a9dfec08ca1de882154cb554358a9755dfb54cd278f15"
+    },
+    "proofs/Erdos101.erdos_101.R2.H1.R3.H2.R2.H2.R3.H3.R3.H4.R1.H2.lean": {
+      "theorem": "OMA.solution",
+      "prerequisite": "reductions/Erdos101.erdos_101.R2.H1.R3.H2.R2.H2.R3.H3.R3.H4.R1.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "df9290e5701973e53a7149f87048d68eb448f5eef165a266bdb7cd1ba8696be0"
+    }
+  }
+}
