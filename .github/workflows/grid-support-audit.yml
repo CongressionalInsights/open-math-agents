@@ -103,3 +103,10 @@ jobs:
           cd research/grid-linkage
           python3 check_two_round_layers.py
           python3 check_six_seed_crossings.py
+      - name: Check disjoint seed pool ranks and real deformations
+        run: |
+          set -euo pipefail
+          cd research/grid-linkage
+          python3 check_pool_rank.py
+          python3 check_redundant_layers.py
+          python3 check_cubic_pools.py

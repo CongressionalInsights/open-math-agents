@@ -123,3 +123,14 @@ The new results are paper proofs. The finite tag projection and six-seed special
 python3 check_two_round_layers.py
 python3 check_six_seed_crossings.py
 ```
+
+## Redundant real seed pools
+
+The disjoint-pool extraction, rank argument and asymptotic controls are paper results. The exact programs check the point and join Jacobian ranks, enumerate the two tower projections before and after the deformation, and verify the two-color seed gadget. No new Lean declaration is claimed. [Rank proof](DisjointPools.md) · [Construction](RedundantLayers.md)
+
+```sh
+python3 check_pool_rank.py
+python3 check_redundant_layers.py
+```
+
+The Green 69 example uses exact integer label sums on the real cusp, including distinctness of the witnesses at both rounds. [Fixed-density proof](CubicPools.md) · [Reconstruction check](check_cubic_pools.py)
