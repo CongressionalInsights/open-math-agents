@@ -4,7 +4,7 @@
   "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "modules": {
     "GainThinning": {
-      "sha256": "0327c4134e8d231f6574e333f17dbb2b9024fc2a807706f7f95715db612a3614",
+      "sha256": "9dff93679be7111123c88d1aa176a517a83f2e18f40f061e8191f3b71abc5473",
       "kernel_replay": "pass",
       "declarations": {
         "GainThinning.near_period": {
@@ -57,6 +57,13 @@
           ]
         },
         "GainThinning.concurrent_witnesses": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "GainThinning.near_unit_shadow": {
           "axioms": [
             "propext",
             "Classical.choice",

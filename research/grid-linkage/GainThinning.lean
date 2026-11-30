@@ -168,4 +168,26 @@ theorem concurrent_witnesses {E : Type*} [AddCommGroup E] [Module ℝ E]
   · abel
   · abel
 
+/-- If every flat subfamily is too small, each prescribed list of scales has
+one positive non-unit shadow gain close to a period at every scale at once. -/
+theorem near_unit_shadow {V : Type} (m : ℕ) (U : Finset (V × V × V)) (a b d : V → V → ℝˣ)
+    (balanced : ∀ e ∈ U, a e.1 e.2.2 * d e.1 e.2.1 = b e.2.1 e.2.2)
+    (small : ∀ T ⊆ U, (∀ x y z, (∃ w, (x,y,w) ∈ T) → (∃ w, (x,w,z) ∈ T) →
+      (∃ w, (w,y,z) ∈ T) → a x z * d x y / b y z = 1) →
+        T.card * (2 * 8 ^ m) ^ 2 < U.card) (s : Fin m → ℝ) :
+    ∃ x y z, (∃ w, (x,y,w) ∈ U) ∧ (∃ w, (x,w,z) ∈ U) ∧ (∃ w, (w,y,z) ∈ U) ∧
+      let g := a x z * d x y / b y z
+      0 < (g : ℝ) ∧ g ≠ 1 ∧ ∀ i, ∃ j : ℤ, |s i * Real.log (g : ℝ) - 8 * (j : ℝ)| < 2 := by
+  classical
+  by_contra missing
+  have gap : ∀ x y z, (∃ w, (x,y,w) ∈ U) → (∃ w, (x,w,z) ∈ U) → (∃ w, (w,y,z) ∈ U) →
+      let g := a x z * d x y / b y z
+      0 < (g : ℝ) → g ≠ 1 → ∃ i, ∀ j : ℤ, 2 ≤ |s i * Real.log (g : ℝ) - 8 * (j : ℝ)| := by
+    intro x y z hxy hxz hyz g hp hn
+    by_contra! h
+    exact missing ⟨x, y, z, hxy, hxz, hyz, hp, hn, h⟩
+  obtain ⟨T, hT, hcard, hone⟩ :=
+    thin_separated (fun _ _ _ _ => side_color_fiber) m s U a b d balanced gap
+  exact (not_lt_of_ge hcard) (small T hT hone)
+
 end GainThinning

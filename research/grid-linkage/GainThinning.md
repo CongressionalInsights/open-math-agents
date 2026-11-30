@@ -36,4 +36,13 @@ For a noncollinear shadow triangle in the retained family, choose homogeneous re
 \]
 lies on each line joining a vertex to its opposite marked witness. Noncollinearity makes \(P\ne0\). This includes parallel cevians in the original affine chart. The vector identity and nonvanishing are checked in Lean. [Lean proof](GainThinning.lean)
 
+## What a hypothetical dense configuration must contain
+
+Fix a carrier density \(\eta>0\) and a number \(m\) of scales. For all sufficiently large \(n\), a configuration of the kind in the upstream reduction with at least \(\eta n^2\) pairwise edge-disjoint carrier triples and no five collinear would have the following property. For **every** list of \(m\) real scales there would be **one** shadow triangle of positive gain \(g\ne1\) satisfying
+\[
+  \operatorname{dist}\big(s_i\log g,8\mathbb Z\big)<2
+  \qquad\text{for every }i.
+\]
+Indeed, put \(M=(2\cdot8^m)^2\). The upstream sparsity theorem applied with the singleton menu and density \(\eta/M\) bounds every subfamily whose shadow gains are all one by strictly fewer than \(\eta n^2/M\) carriers. The thinning theorem would exceed that bound if the chosen scales separated every positive non-unit gain. The Lean lemma `near_unit_shadow` proves the finite implication from this bound, with the same triangle working for all scales. [Finite implication](GainThinning.lean) · [Upstream sparsity theorem](https://github.com/lefttosolve2/open-math-agents/blob/da9812d82419e832f9c46a318d738ffd2f53bf7b/proofs/Erdos101.erdos_101.R2.H2.lean)
+
 The geometric question still open is whether quadratic density of four-point lines with no five collinear supplies such a subfamily and scales. The upstream tree already proves sparsity once a bounded gain menu is available. [Upstream sparsity proof](https://github.com/lefttosolve2/open-math-agents/blob/da9812d82419e832f9c46a318d738ffd2f53bf7b/proofs/Erdos101.erdos_101.R2.H2.lean) · [Erdős problem 101](https://www.erdosproblems.com/101)
