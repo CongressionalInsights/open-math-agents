@@ -169,3 +169,15 @@ python3 check_witness_fibers.py
 ~~~
 
 Both root solution fields were empty at the upstream check. The registered R3.H2 geometric child was open, and the unmerged chart parent PR #102196's proposed child returned HTTP 404. These are fork research results.
+
+## Rich-node Taylor forms and the generic-pole test
+
+Four supporting declarations cover the local Taylor coefficient, determinant divisibility after extracting column factors, the degree-loss threshold, and the cusp reciprocal identity. The generic-pole rigidity theorem, squarefreeness and menu bounds are written proofs. The exact finite diagnostic checks a cubic, a four-point control and a resultant with a three-degree specialization loss. [Lean](JetTrace.lean) · [Axiom receipt](jet-verification.json) · [Jet proof](LocalTaylorForms.md) · [Incidence proof](GenericPoleTrace.md)
+
+~~~sh
+python3 audit_support.py --replay-only "$FC" "$CHECKER" /tmp/jet-replay.json JetTrace
+cmp jet-verification.json /tmp/jet-replay.json
+python3 check_jet_trace.py
+~~~
+
+The two root solution fields were empty, R3.H2 was open, and the unmerged chart parent's proposed child had no registered record at the status check. The four declarations are research lemmas on the fork.

@@ -86,3 +86,7 @@ Fixed density yields a large block with both cut expansion and point-edit repair
 ## Two independent witnesses for the same original mark
 
 Density supplies two separately anchored witnesses on the same original carrier. Their private parameters allow the last point to move. Imposing two projective calibrations using different observed mates serves at most twice the three-halves power of the mark count. A separate point–line duality argument characterizes finite-valued rules of sublinear degree that predict original marks on quadratically many carriers. [Witness extraction and compatibility bound](IndependentWitnesses.md) · [Dual incidence theorem and Green 69 formulation](CarrierSelectors.md)
+
+## Local Taylor forms and a generic pole
+
+At a rich dual vertex the first nonzero Taylor form gives exactly the incident marked positions. The raw normalized trace has linear dual degree, even after global cancellation. A different rational fit at a single generic pole forces a common degree-\(j\) plane curve through all assigned marks once its number of fitted lines exceeds the explicit degree budget. This includes a two-mark test on the same original four-line. [Exact jet degree](LocalTaylorForms.md) · [Resultant and incidence theorem](GenericPoleTrace.md)
