@@ -193,3 +193,15 @@ python3 check_paired_carriers.py
 ~~~
 
 Both root solution fields were empty at the registry check. Registered child R3.H2 was open. The proposed child of PR #102196 returned HTTP 404 and its parent PR was open. These supporting declarations have no matching registered submission here.
+
+## A forbidden chronological order on original wires
+
+The normalized straight-line crossing equations, their signed comparison, the implication excluding a strict three-cycle, and the line identities forcing the third reciprocal joining wire through the intersection of the first two are Lean theorems. The projective-chart construction for all sizes and the count of four-cycles under positive density are written proofs. The exact finite checker tests all pairs, contiguity and full reversal in each sweep. It also checks that the straight control and its forbidden reordering have identical unordered incidence sets. A second positive-density allowable construction is checked for an incidence-only obstruction at occupied fourfold vertices. [Order proof](SweepOrder.md) · [Lean source](SweepOrder.lean) · [Axiom receipt](sweep-order-verification.json)
+
+~~~sh
+python3 audit_support.py --replay-only "$FC" "$CHECKER" /tmp/sweep-order-replay.json SweepOrder
+cmp sweep-order-verification.json /tmp/sweep-order-replay.json
+python3 check_sweep_order.py
+~~~
+
+At verification, neither root had a recorded solution, R3.H2 remained open and the chart child proposed in PR #102196 returned HTTP 404. The sweep theorem uses its own declarations on the research fork.
