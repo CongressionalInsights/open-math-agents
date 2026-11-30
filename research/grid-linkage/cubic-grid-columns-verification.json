@@ -1,0 +1,89 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "CubicExchange": {
+      "sha256": "c9d5b8724c6ed9f23c74d3dd34a5a86840bc583e2106479fda4d938453fa79c6",
+      "kernel_replay": "pass",
+      "declarations": {
+        "CubicExchange.binary_three_roots": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicExchange.glue_rows": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicExchange.ninth_point": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    },
+    "CubicGridColumns": {
+      "sha256": "f877e6746d4b1a1b79d6f427cb1e8d87e7e582ebbc76029efa2241c190ad8d89",
+      "kernel_replay": "pass",
+      "declarations": {
+        "CubicGridColumns.row_chart": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicGridColumns.eval_product": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicGridColumns.column_chart": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicGridColumns.x_roots_distinct": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicGridColumns.y_roots_distinct": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CubicGridColumns.columns_ninth": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  }
+}
