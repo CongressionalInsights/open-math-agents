@@ -1,0 +1,131 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "CarrierCycleCalibration": {
+      "sha256": "36c3d5b626e302b131193fe367d838bcb42e461e07ee3a98c5cc5aa931035f27",
+      "kernel_replay": "pass",
+      "declarations": {
+        "CarrierCycleCalibration.row_det": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.observed_transfer": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.same_parameter": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.reciprocal_product": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.compose_commute_iff": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.exceptional_det_sum": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.exceptional_not_both_positive": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.three_cycle": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.shifted_indices": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.two_station_difference": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.intact_short_cycle": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CarrierCycleCalibration.fitted_involution_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "exact_checks": {
+    "file": "check_carrier_cycles.py",
+    "sha256": "e53302f2b9adf4665ee7ab4ba38e034459e6a5b0234d2d8ee1a0efadd538156f",
+    "python": "3.12.14",
+    "output": [
+      "960 branch and input intervals: 670 separated, 288 nonzero height differences, 2 impossible root returns. Largest error ratio 225; construction uses N=1000m.",
+      "Real table m=12, q=0: 1 fixed frames, 36 edges on 3-cycles, 0 on paths, 0 reciprocals. Checked 2738 distinct selected four-point carriers on the used columns.",
+      "Real table m=24, q=2: 27 fixed frames, 1446 edges on 3-cycles, 552 on paths, 0 reciprocals. Checked 27450 distinct selected four-point carriers on the used columns.",
+      "Cap-four order-three projectivity: (43, 20) points and four-point lines.",
+      "Cap-four order example: (55, 26) points and lines; 12 positive triples.",
+      "Positive cap-four sample: 79 points and 38 four-point lines, 2 calibration failures and 8 reciprocal edges. The finite lower bound gives 6.",
+      "Checked the short-cycle / cross-ratio bound on every permutation of six directions.",
+      "Three rational 47-point cap-four completions of the same two-cycle: commuting, noncommuting and incompatible with a single formula on the second row.",
+      "Checked both commutation branches, including the pair of projective involutions."
+    ]
+  },
+  "written_proofs": [
+    "Realization of the dense real example, all-column branch exclusion using the finite rational certificate, and its asymptotic density.",
+    "Realization of any fixed-point-free graph permutation with the global cap in a sparse real family.",
+    "The orientation and cross-ratio short-cycle criteria, and their geometric application to pinned counts.",
+    "The physical map-calibration test and the consequence for two independently verified component formulas."
+  ],
+  "scope": "Supporting research. The positive-density construction exceeds the four-point cap on its support lines. The sparse capped constructions and conditional exchange bounds leave Erdős 101 open."
+}
