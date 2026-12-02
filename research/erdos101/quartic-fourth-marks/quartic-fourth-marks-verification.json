@@ -1,0 +1,317 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "QuarticFourthMarks": {
+      "sha256": "56cf66e153ed1c96b134e3b70e5e61e1dad578ab37c3007b52b080b5d51b6868",
+      "kernel_replay": "pass",
+      "declarations": {
+        "QuarticFourthMarks.area_factor": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.chord_of_marks": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.fourth_on_chord": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.actual_fourth": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.fourth_moments": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.grid_completion_parameter": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.grid_completion_hits_both": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.chord_quadratic": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.residual_chord_coefficients": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.norm_factor": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.norm_hit": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.two_step_hit": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.reduce_four": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.endpoint_hit": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.endpoint_certificate": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.no_shared_endpoint": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.map_endpoint": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.endpoint_degree": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.evaluate_path": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.specialize_path": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.fixture_test_nonzero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.shared_start_root": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.shared_start_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.residual_interpolation": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.residual_on_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.sixteenth_on_quartic": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.fourth_off_cubic": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "QuarticFourthMarks.split_nodal_paths": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "files": {
+    "FourthMarksAndRowPaths.md": "1aafb849a6818f7bc28e4157b455561545d87e0d6b715350656ab3414659c4df",
+    "SmoothQuarticEndpointBound.md": "32eb13a1c93de3f6f072eb4295cfbfc760cc8621e08fe68c166871ddc60263ba",
+    "QuarticFourthMarks.lean": "56cf66e153ed1c96b134e3b70e5e61e1dad578ab37c3007b52b080b5d51b6868",
+    "check_quartic_fourth_marks.py": "58885bd67dedd052932398b0ca5af1f0a3c8d45d667693255e7742d05078e656",
+    "audit_support.py": "37d638a85297baca553313423836799a0839056e5f0a47a1546ac864413a3d18"
+  },
+  "replay": {
+    "command": "python3 audit_support.py --replay-only /path/to/formal-conjectures /path/to/open-math-agents replay.json QuarticFourthMarks",
+    "kernel_receipt_sha256": "bb1ae7d287c9417ca45c0baaeb9f8c0a9b07555c766b71ba89ecac60e9a195dd",
+    "theorems": 28,
+    "checks": [
+      "Lean compilation",
+      "leanchecker replay",
+      "per-theorem OMA axiom audit",
+      "placeholder scan"
+    ],
+    "checker_inputs": [
+      "tools/oma_audit.lean",
+      "data/catalog.json"
+    ],
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "exact_examples": {
+    "command": "python3 -B check_quartic_fourth_marks.py",
+    "python": "3.12.14",
+    "sympy": "1.14.0",
+    "stdout": [
+      "The two octics at start 4 are coprime over the rationals; their resultant is 11 modulo 101.",
+      "Off the diagonal the resultant factors into the root-anchor factor to power 8, the shared-carrier quadratic to power 4 and a squarefree degree-16 factor.",
+      "All 16 candidate columns realize clean six-line equalities over the reals. Each grid completes at a distinct sixteenth mark. Exactly 13 admit the true root input and exactly 12 admit all nine four-mark anchor-column joins.",
+      "One actual quartic grid has 22 distinct real marks and nine four-point lines. The two positive-branch paths land in (4.370548620070, 4.370548620072) and (4.370536337765, 4.370536337768).",
+      "The smooth projective quartic at epsilon=101/10^50 has the same separated real endpoint intervals, 22 distinct marks, and nine certified four-point lines.",
+      "Split-nodal control: 21 rational marks, exactly nine four-point lines, and the same actual endpoint of parameter 2/105 in both orders.",
+      "Two rational 15-mark grids have the same nine central marks and six prescribed full lines. Their spaces of quartic equations have dimensions 2 and 0."
+    ]
+  },
+  "bounds": {
+    "quartic_graph": {
+      "L": 100,
+      "anchors": [
+        1,
+        2,
+        3
+      ],
+      "separating_start": 4,
+      "separating_resultant_mod_101": 11,
+      "separating_bezout_constant": "13248648208501213896000",
+      "conditional_common_pairs": 64,
+      "candidate_factor_degree": 16,
+      "actual_clean_six_line_starting_columns": 16,
+      "actual_seven_carrier_starting_columns": 13,
+      "actual_nine_carrier_starting_columns": 12,
+      "interpretation": "Individual existence at each start with all companion choices available."
+    },
+    "smooth_quartic": {
+      "condition": "No shared complex component of the two endpoint cycles for one fixed triple. Disjoint full endpoint sets at one column suffice.",
+      "intersection_multiplicity_total": 122,
+      "minimum_multiplicity_on_diagonal": 22,
+      "off_diagonal_pairs_at_most": 100,
+      "smooth_separating_example_epsilon": "101/10^50",
+      "marked_quadruples": "O_{C,u0}(n^3) for a fixed smooth C with one separating anchor triple and column u0, by a written projective-closedness and three-slice argument."
+    },
+    "scope": "The surface intersection bound, projective grid decomposition and good-reduction argument are written proofs. The original arbitrary-plane-point-set asymptotic remains open.",
+    "cubic_coverage": {
+      "geometric_input": "One irreducible cubic through three distinct original marks on each of m distinct original four-point lines.",
+      "external_written_estimate": "m <= K n^(77/39) with absolute K under the cap of four; allows reuse of outsider marks.",
+      "kernel_checked_interface": "QuarticFourthMarks.fourth_off_cubic",
+      "source_commit": "3dc54e4f9a5ae683ed5a18fbcd92d988af1ecb33",
+      "missing_input": "Derivation of dense labeled triples or cubic coverage from the original density assumption."
+    }
+  },
+  "upstream_overlap": {
+    "path": "proofs/Erdos101.erdos_101.R7.H2.R2.H2.R2.H2.R1.H1.R1.H2.lean",
+    "signature": "theorem OMA.solution : OMA.R_Erdos101_erdos_101_R7_H2_R2_H2_R2_H2_R1_H1_R1.H2",
+    "accepted_pr": 172010,
+    "other_pr": 175626,
+    "other_pr_state_observed": "open",
+    "checked_files": {
+      "accepted": {
+        "commit": "fdff15ad383e41cba2be8d6bfde58d6f0630434c",
+        "blob": "ddd3ca4bd0dc4e7460f35c2e63b5e20685435cd7",
+        "html": "https://github.com/lefttosolve2/open-math-agents/blob/fdff15ad383e41cba2be8d6bfde58d6f0630434c/proofs/Erdos101.erdos_101.R7.H2.R2.H2.R2.H2.R1.H1.R1.H2.lean"
+      },
+      "175626": {
+        "commit": "22024ded33157f6c52d42fe230793f139de952bd",
+        "blob": "cc9f68d17a345e2579dd9d6d544b401887bc7f4b",
+        "html": "https://github.com/lefttosolve2/open-math-agents/blob/22024ded33157f6c52d42fe230793f139de952bd/proofs/Erdos101.erdos_101.R7.H2.R2.H2.R2.H2.R1.H1.R1.H2.lean"
+      }
+    },
+    "overlap": "Both PRs contain the same registered cross-ratio theorem. This research has no registered slot."
+  }
+}

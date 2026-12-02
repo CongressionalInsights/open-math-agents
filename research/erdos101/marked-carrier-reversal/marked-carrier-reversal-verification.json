@@ -1,0 +1,228 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "MarkedCarrierReversal": {
+      "sha256": "7b164f4b200954cfa45aaf2f2f8802e319486a4779d2523457877f75487e4407",
+      "kernel_replay": "pass",
+      "declarations": {
+        "MarkedCarrierReversal.pencil_brackets": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.pencil_incidence_iff": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.marked_swap_factor": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.swap_from_scores": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.involution_scale": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.swapped_iff_same_involution": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.marked_class_iff": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.exchanged_directions": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.involution_fixed": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.terminal_difference": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.pivot_determinant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.two_supports_iff": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.fixed_point_product": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.translation_product": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.fixed_point_injective": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.spectrum_factor": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.spectrum_injective": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.spare_pivots": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.eligible_frame_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.eligible_frame_moment": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.small_weight_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.rich_frame_pin_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.involution_overlap": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.split_rails_ne": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedCarrierReversal.homogeneous_rail": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "exact_checks": {
+    "file": "check_marked_carrier_reversal.py",
+    "sha256": "ae9ec8a70622c6519638047f3282566ef145b8e81fdbdbeb85282a59be71c641",
+    "python": "3.12.14",
+    "sympy": "1.14.0",
+    "output": [
+      "All 48 split-support branch formulas: 24 nonzero slopes (|u| ≤ 6N) and 24 nonzero differences of same-support pivot heights.",
+      "At one fixed root frame all 9 partners are eligible, with 5 distinct opposite-support involutions and zero reversed pairs.",
+      "Real five-support control at m=5: 298039 points, 648010 selected four-point lines.",
+      "41 core starts: 4920 same-support cases closed and 24600 split-support cases missed for every physical output choice.",
+      "Cap-four family at four copies: 71 rational points, 34 selected four-point lines, 8 distinct scores and 4 involutions at one fixed (root, start, end).",
+      "Quartic: start 4 has disjoint octic endpoint sets (resultant 11 mod 101).",
+      "All 16 real embeddings of the degree-16 branch have reciprocal scores and six noncollinear transversals."
+    ]
+  },
+  "written_proofs": [
+    "The use of graph triangle removal to obtain the required root overlaps and the resulting density theorem.",
+    "The projective interpretation of the pencil and involutions, the 6n incidence bound and its application to genuine tagged joins.",
+    "The asymptotic point and line density, general-position construction and full geometric verification of the two families."
+  ],
+  "scope": "Supporting research on Erdős problem 101. The implication from arbitrary real four-point density to quadratic pinned reversal mass and the original little-o bound remain open."
+}

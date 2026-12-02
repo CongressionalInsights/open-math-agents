@@ -1,0 +1,180 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "CrossPivotEndpointMatchings": {
+      "sha256": "a729cb3adf42aec92b6f50fb8ae0f417e943762ae24a93f31d83a303a01d7fea",
+      "kernel_replay": "pass",
+      "declarations": {
+        "CrossPivotEndpointMatchings.route_right_unique": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.route_left_unique": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.route_end_unique": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.endpoint_card_le": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.paired_endpoint_unique": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.terminal_rectangle_moment": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.heavy_endpoint_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.route_value": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.same_endpoint_sum": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.chain_forces_tie": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.chain_reverses_of_injective": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.pivot_on_carrier": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.row_collision": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.path_numerator": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.equality_hits_test": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.test_difference": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.same_station": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.different_last": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.different_first": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.different_second": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CrossPivotEndpointMatchings.at_most_one_start": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "files": {
+    "CrossPivotEndpointMatchings.md": "3adb4407f2cd8f7c7e25df3a1d72f91f6469f4c34a19517e381ba6f652a29f84",
+    "CrossPivotEndpointMatchings.lean": "a729cb3adf42aec92b6f50fb8ae0f417e943762ae24a93f31d83a303a01d7fea",
+    "check_cross_pivot_endpoint_matchings.py": "aec29026231e2ab3b27d5a7e762d3dd679120916181d2af911e5378ca123e9c4",
+    "audit_support.py": "37d638a85297baca553313423836799a0839056e5f0a47a1546ac864413a3d18"
+  },
+  "replay": {
+    "command": "python3 audit_support.py --replay-only /path/to/formal-conjectures /path/to/open-math-agents replay.json CrossPivotEndpointMatchings",
+    "declarations": 21,
+    "receipt_sha256": "6135bbcd5053b06f823843e23c37aa434ad93671b8b8899660e89e57ae75527f",
+    "checks": [
+      "Lean compilation",
+      "independent leanchecker replay",
+      "per-declaration OMA axiom audit",
+      "placeholder scan"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exact_examples": {
+    "command": "python3 -B check_cross_pivot_endpoint_matchings.py",
+    "python": "3.12.14",
+    "sympy": "1.14.0",
+    "stdout": [
+      "Real control: 20 rational marks, eight actual four-point lines, no five collinear. Exactly 4/256 global output choices force the b,e row tie and witness the nonreversing b,c / c,e chain.",
+      "F_97 control: 280 marks, 888 selected four-point lines, three long support lines. At fixed a=2, b=3, the minimum joint domain across partners and first choices is 41; 26 coincident branch/start records across all 10 other partners.",
+      "F_257 control: 740 marks, 6208 selected four-point lines, three long support lines. At fixed a=2, b=3, the minimum joint domain across partners and first choices is 104; 77 coincident branch/start records across all 30 other partners.",
+      "Fixed first output role at this root: {'endpoint_cells': 47197, 'endpoint_cells_with_alternatives': 39400, 'largest_forced_tie_class': 31, 'nonreciprocal_chains': 11934, 'reciprocal': 0, 'rectangles_with_eight_pivots': 1038, 'routes': 136860, 'terminal_rectangles': 1914}"
+    ]
+  },
+  "written_proofs": [
+    "Triangle removal gives many rich root columns and quadratically many pinned records with linearly many original alternative routes to the same endpoint.",
+    "The paired-terminal graph is simple and dense at each good start. Its C4 supersaturation and the cost of removing repeated pivots give many four-terminal rectangles with eight distinct partners.",
+    "A quadratic count of adjacent reversed pivot labels is equivalent up to constant thinning to a quadratic family of genuine reciprocals at a pinned root and partner. No lower bound on that count is proved.",
+    "The modular row-fiber and carry argument reduces the cubic contradiction to a genuinely rich frozen system with O(n) forced row ties. The physical two-arc chain graph gives lower bounds on those ties only.",
+    "Arbitrarily large translated rational gadgets give quadratically many induced row ties at a root of linear degree and only linearly many carriers.",
+    "The finite-field affine construction has three overfull support lines and does not satisfy the original real-plane hypotheses. For its prescribed pivot class it permits at most six marked starting columns per triple even with both output branches."
+  ],
+  "scope": "Unregistered supporting research. The original Erdős 101 asymptotic and the density-to-reversed-pivot implication remain open."
+}
