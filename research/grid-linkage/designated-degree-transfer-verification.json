@@ -1,0 +1,20 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "da9812d82419e832f9c46a318d738ffd2f53bf7b",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "DesignatedDegreeTransfer": {
+      "sha256": "49b0fb8be8c6a5e77be35b6428a0c09854371f3f7cbbc66d95de14c00bc25198",
+      "kernel_replay": "pass",
+      "declarations": {
+        "DesignatedDegreeTransfer.evaluation_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  }
+}
