@@ -1,0 +1,48 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "da9812d82419e832f9c46a318d738ffd2f53bf7b",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "LocalCurveCapture": {
+      "sha256": "e55f84554f04295f5673d484c2d333b7d37b18d29770f611b68c75db96d4c10b",
+      "kernel_replay": "pass",
+      "declarations": {
+        "LocalCurveCapture.marked_join_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "LocalCurveCapture.four_pin_average": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "LocalCurveCapture.local_to_four": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "LocalCurveCapture.inward_cut_near_cover": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "LocalCurveCapture.four_curve_capture": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  }
+}
