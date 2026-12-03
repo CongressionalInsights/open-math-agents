@@ -1,0 +1,179 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "MultibaseRankFive": {
+      "sha256": "2ed8593fb30fbfac30b4953c76f91f3f25dc2ab34ce73c26704840ba65cb39ff",
+      "kernel_replay": "pass",
+      "declarations": {
+        "MultibaseRankFive.three_views_repeat": {
+          "axioms": [],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.complete_tangent_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.slope_choices": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.secant_mate": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.common_form_contact": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.mate_polars": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.mate_twice": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.involution_on_three_has_fixed": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.cusp_chord_determinant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.cusp_polar_zero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.cusp_exterior_mate": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MultibaseRankFive.two_mate_coefficient": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_multibase_rank_five.py",
+    "sha256": "a084e089d7187597a6b310c3de05ba3de95693a44075f0274670cfd7d0ba49c9",
+    "python": "Python 3 standard library",
+    "pinned_base": "c1c42185a25be4cfe7312aa62b98f412bdef411e",
+    "helpers": {
+      "check_second_base_rows.py": "63309d047889ce5a728808e455e17254b2c7a1d4a14ce0a3a2629df89f2b90ac",
+      "check_carrier_cycles.py": "e53302f2b9adf4665ee7ab4ba38e034459e6a5b0234d2d8ee1a0efadd538156f",
+      "check_digit_relocation.py": "954f5773b887babd985d4106a38a39988c6a1814d12ea4c82cea9cb462842d10",
+      "check_rail_cap_and_rebase.py": "b45ed578dd035f3a44813b00e9a9007128040116376748ff39120732610df494"
+    },
+    "results": {
+      "two_carriers": {
+        "marks": 16,
+        "cap": 4,
+        "complete_carriers": 2,
+        "marked_common_bases": 8
+      },
+      "fixed_baseline": {
+        "marks": 52,
+        "cap": 4,
+        "shared_carriers": 12,
+        "marked_bases": 4,
+        "different_physical_pairings": 2
+      },
+      "changing_pairings": {
+        "marks": 14,
+        "cap": 4,
+        "shared_carriers": 1,
+        "red_bases": 5,
+        "blue_bases": 5,
+        "distinct_nonsingular_dual_conics": 25
+      },
+      "rank_five": {
+        "marks": 49,
+        "cap": 3,
+        "cubic_marks": 24,
+        "cubic_triples": 60,
+        "total_triples": 84,
+        "full_rank_five_pivots": 25,
+        "retained_rank_four_pivots": 24,
+        "core_row_sizes": [
+          5,
+          10
+        ],
+        "robust_row_size": 24,
+        "upper_bound_on_rank_four_subrow": 4,
+        "rank_bound_prime": 1000003,
+        "distinct_projective_witnesses": 25
+      },
+      "prior_controls": {
+        "pencil_79": {
+          "carriers": 38,
+          "marked_points": 79,
+          "best_carriers_at_one_map": 1,
+          "pairs_with_a_shared_base": 0,
+          "max_shared_bases_on_two_carriers": 0
+        },
+        "digit_96": {
+          "carriers": 48,
+          "marked_points": 96,
+          "best_carriers_at_one_map": 1,
+          "pairs_with_a_shared_base": 0,
+          "max_shared_bases_on_two_carriers": 0
+        },
+        "named_digit_carriers": 48
+      },
+      "projection": {
+        "distinct_quartics": 3,
+        "smooth_common_tangents": 6,
+        "physical_mates": 12
+      }
+    }
+  }
+}
