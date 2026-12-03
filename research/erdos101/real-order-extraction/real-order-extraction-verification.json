@@ -1,0 +1,195 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "RealOrderExtraction": {
+      "sha256": "bca6e4230f2890c4d4c1e546aa8325834db1b72da9d0326da43e6860bd67c026",
+      "kernel_replay": "pass",
+      "declarations": {
+        "RealOrderExtraction.mixed_segre_minor": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.mixed_segre_ne_zero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.cusp_opposite_pair": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.four_cusp_evaluations": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.light_packet": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.cut_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.crossing_side": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.ordered_cell_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.ordered_band_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.tangent_packet_coefficients": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.split_turn": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RealOrderExtraction.no_split_pentagon": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_real_order_extraction.py",
+    "sha256": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+    "helpers": {
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "cubic_product": {
+        "marks": 1485,
+        "cap": 3,
+        "true_triples": 11082,
+        "rainbow_triples": 9672,
+        "min_rainbow_degree": 14,
+        "full_rank_six": 1485,
+        "rank_six_after_any_one_template_ray_erased": true,
+        "second_pencil_block_size": 15,
+        "heavy_block_triples": 33,
+        "kept": 5577,
+        "deleted": 4095,
+        "retained_rows_of_rank_four": 1485,
+        "derivative_macaulay_rank": 15,
+        "distinct_template_meets_checked": 3093
+      },
+      "order_masks": [
+        {
+          "carriers": 2,
+          "realized_side_graphs": 2,
+          "forbidden": 0
+        },
+        {
+          "carriers": 3,
+          "realized_side_graphs": 8,
+          "forbidden": 0
+        },
+        {
+          "carriers": 4,
+          "realized_side_graphs": 64,
+          "forbidden": 0
+        },
+        {
+          "carriers": 5,
+          "realized_side_graphs": 1012,
+          "forbidden": 12
+        }
+      ],
+      "pentagon": {
+        "original_marks": 10,
+        "four_point_lines": 5,
+        "strict_balanced_separators": 0
+      },
+      "four_stations": {
+        "marks": 184,
+        "carriers": 361,
+        "station_occupancies": [
+          55,
+          37,
+          37,
+          55
+        ],
+        "best_rank_predictors": {
+          "1": {
+            "increasing": 37,
+            "decreasing": 19
+          },
+          "4": {
+            "increasing": 37,
+            "decreasing": 19
+          },
+          "9": {
+            "increasing": 55,
+            "decreasing": 19
+          }
+        },
+        "strict_comparisons": 58482,
+        "transverse_middle_crossing_pairs": 27132
+      },
+      "tangent_cubic": {
+        "marks": 93,
+        "triple_lines": 496,
+        "sum_blocks": 61,
+        "longest_increasing": 16,
+        "longest_decreasing": 61,
+        "max_reverse_rank_error": 15,
+        "reverse_predictions_passing": 496
+      }
+    }
+  }
+}
