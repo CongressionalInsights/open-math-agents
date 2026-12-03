@@ -53,3 +53,10 @@ The argument also gives a criterion for arbitrary sequences of real point sets. 
 For 93 marks the sample has 1,058 triple lines. In the ordinary frame all cross the separator. With the checker's fixed order for ties, at tolerance 15 the optimal increasing predictor matches 262 lines and the optimal decreasing predictor matches 252. On the clustered 93-mark sample, the reverse-order predictor matches all 496 lines at the same tolerance. To test collapse directly, take the horizon and separator at $x=-1/(2m)$ and $x=1/(2m)$ in the original plane. Their narrow bank contains only $P(0)$. Exactly $m$ triples survive, and a monotone predictor fits all of them exactly. The checker enumerates the actual lines by pairs and optimizes over all monotone integer predictors in the stated finite frames. [Exact checker](check_diffuse_cubic_orders.py) · [Replay receipt](diffuse-cubic-orders-verification.json)
 
 For Green #69, even perfect concentration on a cubic permits an area-distributed plot of line orders in every balanced frame at positive density. Angular methods seeking the cubic must also accommodate this behavior. For Erdős #101, the diffuse example has three points per counted line. A proof via a monotone prediction on four-point lines must derive it from an additional consequence of the fourth mark and the global cap. The example supplies no four-point counterexample. The compactness and measure arguments above are written proofs. Four supporting Lean declarations verify the secant factorization, its Jacobian and nonvanishing, and the absolute continuity step for separate marginal maps. [Lean lemmas](DiffuseCubicOrders.lean)
+
+From this directory, the exact examples and the independent Lean replay can be run with the pinned inputs recorded in the receipt.
+
+```sh
+python3 -B check_diffuse_cubic_orders.py
+python3 -B audit_support.py --replay-only /path/to/formal-conjectures /path/to/checker /tmp/diffuse-cubic-replay.json DiffuseCubicOrders
+```
