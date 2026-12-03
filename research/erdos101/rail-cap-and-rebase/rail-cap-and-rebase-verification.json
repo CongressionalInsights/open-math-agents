@@ -1,0 +1,192 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "RailCapAndRebase": {
+      "sha256": "510772040a68482dbdc96044389dc496227116b64a9b1b2e9af08a88bc119a83",
+      "kernel_replay": "pass",
+      "declarations": {
+        "RailCapAndRebase.four_station_sums": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.station_sum": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.first_strip": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.second_strip": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.force_strip": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.acnodal_secant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.pencil_identity": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.translated_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.translated_pair": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.rebased_square": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.rank_one_center_kernel": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "RailCapAndRebase.affine_commutation": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "file": "check_rail_cap_and_rebase.py",
+    "sha256": "b45ed578dd035f3a44813b00e9a9007128040116376748ff39120732610df494",
+    "results": {
+      "abstract_affine_table": {
+        "centralizers_of_nonidentity_pins": {
+          "10": 99,
+          "11": 10
+        },
+        "group_order": 110
+      },
+      "center_recovery": {
+        "columns": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "cross_ratio_equations": 45,
+        "explicit_kernel_dimension": 2,
+        "partners": [
+          3,
+          4,
+          5
+        ],
+        "prime": 1009,
+        "rank_over_Q": 34,
+        "reference": 2,
+        "variables": 36
+      },
+      "deletion": {
+        "designated_lines": 6,
+        "m": 3,
+        "retained_marks": 15
+      },
+      "rational_acnodal": {
+        "designated_lines": 80,
+        "external_best_fit_histogram": {
+          "3": 56
+        },
+        "maximum_on_line": 3,
+        "node_best_fit_histogram": {
+          "10": 56
+        },
+        "ordered_physical_compositions_by_base": {
+          "2": 160,
+          "3": 164,
+          "4": 164,
+          "44": 0,
+          "5": 160,
+          "6": 164,
+          "7": 164,
+          "8": 160
+        },
+        "points": 44
+      },
+      "thinned_cyclic": {
+        "cells": 140,
+        "least_patterns_at_a_base": 244,
+        "order": 13,
+        "ordered_nine_cell_patterns": 3896
+      },
+      "two_strips": {
+        "-1": {
+          "designated_lines": 81,
+          "marks_on_each_forced_cubic": 25,
+          "shared_marks": 10
+        },
+        "1": {
+          "designated_lines": 81,
+          "marks_on_each_forced_cubic": 25,
+          "shared_marks": 10
+        },
+        "1/2": {
+          "designated_lines": 72,
+          "marks_on_each_forced_cubic": 25,
+          "shared_marks": 11
+        },
+        "2": {
+          "designated_lines": 81,
+          "marks_on_each_forced_cubic": 25,
+          "shared_marks": 10
+        }
+      }
+    }
+  }
+}
