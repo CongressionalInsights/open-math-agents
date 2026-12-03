@@ -1,0 +1,184 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "CorridorInterpolation": {
+      "sha256": "d1abdcc4945078c6eda649608072b5cbcfabb53c5dec9d29286d107c42404e6d",
+      "kernel_replay": "pass",
+      "declarations": {
+        "CorridorInterpolation.chain_scale": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.third_direction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.three_intercepts": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.projected_concurrency": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.scalar_baseline": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.two_endpoint_interpolation": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.four_spoke_affine_test": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.top_coefficients_from_roots": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.nonflex_nine": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.cusp_transfer_pole": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CorridorInterpolation.oriented_sources": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_corridor_interpolation.py",
+    "sha256": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+    "helpers": {
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "stations": {
+        "marks": 124,
+        "specified_complete_lines": 169,
+        "overfull_stations": 4,
+        "two_carrier_fits": 377,
+        "three_carrier_fits": 505
+      },
+      "capped_star": {
+        "marks": 46,
+        "complete_rays": 15,
+        "global_cap": 4,
+        "unique_two_ray_maps": 105,
+        "three_ray_maps": 0
+      },
+      "sparse_triple_star": {
+        "marks": 23,
+        "global_cap": 3,
+        "observed_spokes": 11,
+        "unique_four_spoke_fits": 330,
+        "unused_spoke_validations": 0
+      },
+      "mixed_orientations": {
+        "pivot": 1,
+        "sources": [
+          -10,
+          -7,
+          7,
+          8
+        ],
+        "axis_coefficients": [
+          "-32/15",
+          "43/400",
+          "-1/1200"
+        ]
+      },
+      "small_cusp": {
+        "marks": 21,
+        "triple_lines": 50,
+        "four_spoke_trainings": 1092,
+        "ambiguous_flex_trainings": 210,
+        "passing_nonflex_trainings_with_one_unused_spoke": 3350,
+        "pivots_recovered_by_four": 20,
+        "pivots_recovered_with_five_fallback": 21
+      },
+      "uniform_cusp": {
+        "marks": 93,
+        "triple_lines": 1058,
+        "four_spoke_trainings": 5381409,
+        "ambiguous_flex_trainings": 163185,
+        "passing_nonflex_trainings_with_one_unused_spoke": 178328480,
+        "pivots_recovered_by_four": 92,
+        "pivots_recovered_with_five_fallback": 93
+      },
+      "mixed_cubic_fibers": {
+        "marks": 1485,
+        "true_triples": 11082,
+        "pivot_index": 371,
+        "observed_spokes": 19,
+        "four_spoke_trainings": 3876,
+        "distinct_modular_signatures": 3478,
+        "candidates_with_more_than_six_spokes": [
+          {
+            "covered_marks": 45,
+            "spokes": 11,
+            "training_votes": 330
+          },
+          {
+            "covered_marks": 33,
+            "spokes": 8,
+            "training_votes": 70
+          }
+        ]
+      }
+    }
+  }
+}
