@@ -1,0 +1,155 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "FitCoverageExtraction": {
+      "sha256": "05b1dd7e1caa689ae44b3599d9cf51064d27c38ff3b1224e4d1c9b4cf969dc39",
+      "kernel_replay": "pass",
+      "declarations": {
+        "FitCoverageExtraction.two_carrier_energy": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.incidence_cauchy": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.paired_ray_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.coverage_threshold": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.mate_jet": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.diagonal_at_anchor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.vanishing_diagonal_jet": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.linear_factor_zero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.cusp_polar_diagonal": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.two_triples_shared_polar": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FitCoverageExtraction.line_cubic_derivative": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_fit_coverage_extraction.py",
+    "sha256": "d351fde399ca43ae87cae3e64b2f72749aebc755f6386946659a1cdbf5fd0bdc",
+    "python": "Python 3 standard library",
+    "pinned_base": "0e220b7328064cfbcc205afed6c34b04c7f6b5fe",
+    "helpers": {
+      "check_multibase_rank_five.py": "a084e089d7187597a6b310c3de05ba3de95693a44075f0274670cfd7d0ba49c9",
+      "check_second_base_rows.py": "63309d047889ce5a728808e455e17254b2c7a1d4a14ce0a3a2629df89f2b90ac",
+      "check_carrier_cycles.py": "e53302f2b9adf4665ee7ab4ba38e034459e6a5b0234d2d8ee1a0efadd538156f",
+      "check_digit_relocation.py": "954f5773b887babd985d4106a38a39988c6a1814d12ea4c82cea9cb462842d10",
+      "check_rail_cap_and_rebase.py": "b45ed578dd035f3a44813b00e9a9007128040116376748ff39120732610df494"
+    },
+    "results": {
+      "erdos": {
+        "marks": 275,
+        "station_sizes": [
+          15,
+          20,
+          60,
+          180
+        ],
+        "cap": 4,
+        "named_lines": 180,
+        "all_four_mark_lines": 180,
+        "distinct_fitted_base_maps": 97560,
+        "max_carriers_at_one_map": 1,
+        "map_carrier_pair_collisions": 0
+      },
+      "green": {
+        "marks": 72,
+        "cap": 3,
+        "actual_triples": 204,
+        "min_full_degree": 6,
+        "max_full_degree": 11,
+        "full_rank_five_pivots": 72,
+        "self_polar_full_pivots": 0,
+        "common_symmetric_tensor_nullity": 0,
+        "unique_maximum_rank_four_rows": 72,
+        "triples_recovered_at_all_three_pivots": 180,
+        "crossing_triples": 24,
+        "finite_field_prime": 1000003,
+        "symbolic_detector_rank_at_probe": 6,
+        "common_actual_neighbors": 8,
+        "distinct_cusp_identity_tests": 37,
+        "clean_symbolic_rank_at_probe": 5
+      },
+      "shared_polar": {
+        "off_cubic_marks_on_one_line": 4,
+        "certified_triples_on_line": 2,
+        "recovered_cubic_contractions": 3,
+        "companion_rank": 5
+      }
+    }
+  }
+}
