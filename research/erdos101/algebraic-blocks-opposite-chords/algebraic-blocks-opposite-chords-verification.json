@@ -1,0 +1,189 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "AlgebraicBlocksOppositeChords": {
+      "sha256": "ce11aa78c7651c5205f29015b1175f30b78c97e986e993f83b1d2e165ac3e96d",
+      "kernel_replay": "pass",
+      "declarations": {
+        "AlgebraicBlocksOppositeChords.segre_coordinate": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.mate_fraction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.cusp_secant_value": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.translation_quadratic": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.cusp_shift_agreement": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.chord_group_shift": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.residual_group_point": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.six_linear_remainder": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.reciprocal_fraction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.template_fraction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.opposite_intersection": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.fourth_secant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.fourth_concurrence": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.negative_fractions_miss": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.chord_list_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AlgebraicBlocksOppositeChords.two_neighbor_sets": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_algebraic_blocks_opposite_chords.py",
+    "sha256": "7c854c8444651fb2997f7b97b725601e54d6925ba28f3de8350c9dedce4d1b95",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e",
+      "check_pencil_agreement_faces.py": "53a6e110d5b8652ae802b1cb8f559973fec19b688f4aee1015d6138d9895b491",
+      "check_ordered_grids_gains.py": "bb28db28b82904c2a7d0e4a7459f6244242496db60defc92e26f7e9bbcbc0151",
+      "check_pinned_grids_carrier_spectra.py": "51c46e2649a5ed55a301b2e3930863db3d6c74d8b045a2d7b3b695b00b945cfd",
+      "check_grid_incidences_reciprocal_partners.py": "61f3e23eab4289f60f29b567b5c797d870c33728434c0991838906529e00c4ee",
+      "check_marked_ray_planes_partner_growth.py": "d50b435ca8ac6be296dcb7e5b938b75dcc090e43f89c9e459ae6fef630673c47"
+    },
+    "results": {
+      "blocks": {
+        "fixed_links": 30,
+        "grids_per_link": 8,
+        "verified_ordered_hits": 1680
+      },
+      "third_pairs": {
+        "retained_records": 58,
+        "faulty_single_record_mates": 3,
+        "mates_recovered_from_two_true_secants": 11,
+        "proper_cubic_grids": 210
+      },
+      "six": {
+        "real_proper_preimages": 6,
+        "first_primary_pairs": 6,
+        "second_primary_pairs": 3,
+        "fixed_point": [
+          -1,
+          -2
+        ],
+        "shifts": [
+          1,
+          2
+        ]
+      },
+      "mates": {
+        "mate_rows": 3,
+        "mate_columns": 4,
+        "partners": 3,
+        "marks": 157,
+        "four_lines": 72,
+        "ordinary_secants": 11814,
+        "ordinary_common_chords": 12,
+        "different_true_bases_per_chord": 3,
+        "measured_sites_on_exactly_two_secants": 36,
+        "checked_directed_nonconcurrences": 72
+      }
+    }
+  }
+}
