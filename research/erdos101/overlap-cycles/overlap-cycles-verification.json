@@ -1,0 +1,208 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "OverlapAndCycles": {
+      "sha256": "83ad09fd1ccee12b2eca026dc5d656d6967d5213ab53bc550aa596a7fe1e34d9",
+      "kernel_replay": "pass",
+      "declarations": {
+        "OverlapAndCycles.overlap_direction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.exceptional_factor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.pair_charge": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.trim_high_degrees": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.cubic_threshold": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.transverse_sum": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.first_transfer": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.second_transfer": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.cycle_gauge": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.synchronize_edge": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OverlapAndCycles.flat_square_trace": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_overlap_cycles.py",
+    "sha256": "942d7dc17f21c014aebabf5a04788583ee6fc6785371d0957f3bf9854c89cf8c",
+    "helpers": {
+      "check_neighboring_pivots.py": "0d06c313a0732909d95489f91196853eba1980d63db00f62e6f0f4afb7268742",
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "bipartite": {
+        "complete_lines": 16,
+        "distinct_word_invariants": 36,
+        "flat_cycles": 36,
+        "four_pivot_cycles": 36,
+        "global_cap": 4,
+        "marked_transfers": 0,
+        "marks": 40,
+        "original_point_tests": 11520,
+        "synchronized_root_edges": 16
+      },
+      "frame_overlap": {
+        "anchor_marks": 7,
+        "exceptional_common_extra": 11,
+        "exceptional_direction": 5,
+        "exceptional_global_cap": 14,
+        "ordinary_common_extra": 2,
+        "ordinary_direction": 1
+      },
+      "linked_squares": {
+        "complete_lines": 7,
+        "cross_bank_commutators": 64,
+        "cycle_words": 16,
+        "distinct_commutator_invariants": 64,
+        "global_cap": 4,
+        "marked_transfers": 0,
+        "marks": 20,
+        "shared_carriers": 1
+      },
+      "square_fixtures": {
+        "changed_cycle_product": "8/9",
+        "changed_reverse_characteristic_polynomials_equal": false,
+        "common_edge_ratio": "3/4",
+        "flat_reverse_characteristic_polynomials_equal": true,
+        "flat_word_invariants": [
+          "9017238077356229531/4913329605230592",
+          "999100269973/559872000",
+          "38272753/20736"
+        ]
+      },
+      "subset_test": {
+        "after_removing_shared_point": {
+          "max_pair_charge": 2,
+          "points": 160,
+          "rich": 6816,
+          "sampled": 6816,
+          "small": 0,
+          "unique_charged_pairs": 3408
+        },
+        "before": {
+          "max_pair_charge": 2,
+          "points": 161,
+          "rich": 6993,
+          "sampled": 7296,
+          "small": 303,
+          "unique_charged_pairs": 3505
+        },
+        "cap": 3,
+        "mixed_frame": {
+          "max_off_anchor_support": 4,
+          "pair_tails": {
+            "16": {
+              "covered_pairs": 0,
+              "forms": 0
+            },
+            "4": {
+              "covered_pairs": 381,
+              "forms": 76
+            },
+            "8": {
+              "covered_pairs": 0,
+              "forms": 0
+            }
+          },
+          "trimmed_marks": 154
+        },
+        "one_curve_frame": {
+          "max_off_anchor_support": 74,
+          "pair_tails": {
+            "16": {
+              "covered_pairs": 2701,
+              "forms": 1
+            },
+            "4": {
+              "covered_pairs": 2901,
+              "forms": 41
+            },
+            "8": {
+              "covered_pairs": 2701,
+              "forms": 1
+            }
+          },
+          "trimmed_marks": 154
+        }
+      }
+    }
+  }
+}
