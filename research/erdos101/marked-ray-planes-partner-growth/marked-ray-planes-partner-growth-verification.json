@@ -1,0 +1,168 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "MarkedRayPlanesPartnerGrowth": {
+      "sha256": "de615e2cecd43e6d04587ad8eff2efafd426474b7aa7402f8a40dbb975e2ab4f",
+      "kernel_replay": "pass",
+      "declarations": {
+        "MarkedRayPlanesPartnerGrowth.ray_plane": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.unordered_pair": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.recover_product": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.recover_sum": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.recover_unordered": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.anchor_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.mate_pullback": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.mate_cubic_nonzero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.cusp_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.connector_ratio": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.sparse_array_size": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.remaining_choices": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "MarkedRayPlanesPartnerGrowth.maximal_selection": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_marked_ray_planes_partner_growth.py",
+    "sha256": "d50b435ca8ac6be296dcb7e5b938b75dcc090e43f89c9e459ae6fef630673c47",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e",
+      "check_pencil_agreement_faces.py": "53a6e110d5b8652ae802b1cb8f559973fec19b688f4aee1015d6138d9895b491",
+      "check_ordered_grids_gains.py": "bb28db28b82904c2a7d0e4a7459f6244242496db60defc92e26f7e9bbcbc0151",
+      "check_pinned_grids_carrier_spectra.py": "51c46e2649a5ed55a301b2e3930863db3d6c74d8b045a2d7b3b695b00b945cfd",
+      "check_grid_incidences_reciprocal_partners.py": "61f3e23eab4289f60f29b567b5c797d870c33728434c0991838906529e00c4ee"
+    },
+    "results": {
+      "cusp": {
+        "grids": 8,
+        "marks": 197,
+        "cubic_core": 181,
+        "cap": 4,
+        "ordered_rich_pairs": 24498,
+        "regular_observed_planes": 101,
+        "plane_incidences": 16,
+        "regular_ordered_witnesses": 8,
+        "all_ordered_witnesses": 40,
+        "determinants_mod_1009": [
+          535,
+          744,
+          804
+        ]
+      },
+      "blocks": {
+        "parameter_count": 8,
+        "records": 97,
+        "used_physical_lines": 291,
+        "chosen_link": 8,
+        "fixed_pair_degrees": [
+          17,
+          17
+        ],
+        "third_pair_degree": 10
+      },
+      "arrays": {
+        "bases": 3,
+        "partners": 4,
+        "marks": 316,
+        "four_lines": 151,
+        "ordinary_lines": 48864,
+        "distinct_per_base": 48,
+        "distinct_per_partner": 36,
+        "chord_identities": 288,
+        "common_labelled_cross_ratio": "4/3"
+      }
+    }
+  }
+}
