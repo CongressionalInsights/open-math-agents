@@ -1,0 +1,149 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "PencilAgreementFaces": {
+      "sha256": "19b9f22774e9bf9ff77e13734b070b4bb7505ba7b84ee11c8dd5f53cb4de5708",
+      "kernel_replay": "pass",
+      "declarations": {
+        "PencilAgreementFaces.pencil_minors": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.union_onCubic": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.transversal_in_span": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.concurrency_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.tetrahedron": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.realize_faces": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.switched_face": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.injective_menu_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.template_menu": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilAgreementFaces.degree_variance": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_pencil_agreement_faces.py",
+    "sha256": "53a6e110d5b8652ae802b1cb8f559973fec19b688f4aee1015d6138d9895b491",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "pencils": {
+        "four_dimensional_system": {
+          "distinct_two_mark_certificates": 6,
+          "marks": 54,
+          "pencils": 6,
+          "three_pairwise_compatible_with_no_common_cubic": true
+        },
+        "two_cubics": {
+          "compatible_pairs": 20,
+          "incompatible_pairs": 25,
+          "marks": 90,
+          "pencils": 10,
+          "pencils_through_each_of_the_two_cubics": 5
+        }
+      },
+      "shell": {
+        "all_complete_lines_same_labeled_cross_ratio": true,
+        "full_four_point_lines": 288,
+        "gram_class": 24,
+        "marks": 608,
+        "maximum_collinear": 4,
+        "private_base_tests_with_only_unit_ratios": 2880,
+        "private_test_observations": 2880,
+        "projection_preserves_every_noncollinear_triple": true,
+        "shell_fibers": 56,
+        "synchronized_quartets_on_six_distinct_carriers": 384
+      },
+      "template": {
+        "all_complete_lines": 96,
+        "base_fibers_checked": 192,
+        "common_labeled_cross_ratio": "3/2",
+        "different_ratios_in_every_base_fiber": 4,
+        "marks": 208,
+        "maximum_collinear": 4,
+        "quartets_escaping_all_twelve_chosen_nonempty_menus": 161,
+        "synchronized_quartets": 256
+      },
+      "variable_laws": {
+        "complete_lines": 6,
+        "different_labeled_cross_ratios": 6,
+        "marks": 16,
+        "normalized_alternating_product": 1,
+        "raw_alternating_product": "243/245",
+        "witness_switches_checked": 32
+      }
+    }
+  }
+}
