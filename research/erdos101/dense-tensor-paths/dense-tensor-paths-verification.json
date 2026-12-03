@@ -1,0 +1,140 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "DenseTensorPaths": {
+      "sha256": "172e831c8e31bf9f22345f3d4e08112e592262b267e2489596d867dc68cfc769",
+      "kernel_replay": "pass",
+      "declarations": {
+        "DenseTensorPaths.shared_middle_energy": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.cell_codegree_identity": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.path_cell_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.cell_pair_sum": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.fixed_scale_exclusion": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.vanishing_error_exclusion": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.standard_quadratic_square": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.invariant_base_multiplicity": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.diagonal_witness_entry": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DenseTensorPaths.triangle_witness_determinant": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_dense_tensor_paths.py",
+    "sha256": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e",
+    "python": "Python 3 standard library",
+    "pinned_base": "d9d76ba96a8ebc18e2d9313408057317d40468e2",
+    "helpers": {},
+    "results": {
+      "marked_rectangle": {
+        "marks": 8,
+        "actual_triples": 4,
+        "cap": 3,
+        "common_marked_neighbors": 1,
+        "common_marked_neighbors_after_deletion": 0,
+        "agreement_sylvester_rank": 16,
+        "degree_four_sylvester_ranks": [
+          8,
+          8
+        ],
+        "prime": 1000003
+      },
+      "full_rows": {
+        "marks": 243,
+        "actual_triples": 781,
+        "cap": 3,
+        "min_triple_degree": 7,
+        "max_triple_degree": 31,
+        "all_full_row_ranks": 6,
+        "whole_tensor_constraint_rank": 10,
+        "prime": 1000003,
+        "finite_product": {
+          "marks": 1701,
+          "cap": 3,
+          "actual_triples": 6682,
+          "min_triple_degree": 9,
+          "max_triple_degree": 34,
+          "all_full_row_ranks": 6
+        }
+      },
+      "triangle_frame": {
+        "frame_determinant": -1,
+        "three_pair_witness_determinant": 39334680,
+        "marks": 9,
+        "four_lines": 3,
+        "distinct_witnesses": 18,
+        "independent_transversals": 216,
+        "max_carriers_per_subpencil": 2
+      }
+    }
+  }
+}
