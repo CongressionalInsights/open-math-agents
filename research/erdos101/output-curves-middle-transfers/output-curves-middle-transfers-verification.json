@@ -1,0 +1,122 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "OutputCurvesMiddleTransfers": {
+      "sha256": "f15c61cc0ff7dc8fa67591265364c7f1194f98a70bf4b820c678d4fb99a71b1e",
+      "kernel_replay": "pass",
+      "declarations": {
+        "OutputCurvesMiddleTransfers.section_edge_mass": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.four_pencil_directions": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.inverse_chord": {
+          "axioms": [
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.exponent_separation": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.transferred_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.four_chord_directions": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.reverse_site_swap": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.three_menus": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.partner_fiber": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OutputCurvesMiddleTransfers.simultaneous_distinct_columns": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_output_curves_middle_transfers.py",
+    "sha256": "356e9a8b68677006d2f677f5293d387581563cc37f5082ca2b374dfdd76ca337",
+    "helpers": {},
+    "results": {
+      "green": {
+        "marks": 146,
+        "specified_records": 157,
+        "dense_core": 144,
+        "whole_exceptional_row": 13,
+        "actual_cap": 3,
+        "nonsingular_subsets": {
+          "1": 220,
+          "2": 924,
+          "3": 66
+        }
+      },
+      "erdos": {
+        "partners": 3,
+        "original_columns": 4,
+        "rows_per_middle": 2,
+        "different_bases_sharing_one_root": 48,
+        "identical_reverse_sites": 48,
+        "different_connector_ratio_pairs": 12,
+        "fixed_chords": 8,
+        "different_forward_sites_per_fixed_chord": 3,
+        "marks": 188,
+        "four_lines": 87,
+        "ordinary_lines": 17056
+      }
+    }
+  }
+}
