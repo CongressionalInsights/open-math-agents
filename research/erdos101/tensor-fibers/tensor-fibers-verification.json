@@ -1,0 +1,148 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "TensorFibers": {
+      "sha256": "675d933a00b674712ef94c31aac83cea2d138822ccf1827f8cd8373b682eb70a",
+      "kernel_replay": "pass",
+      "declarations": {
+        "TensorFibers.pencil_minor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.bracket_on_powers": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.bracket_on_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.propagate_fiber": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.conic_selector": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.occupancy_gap": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.polar_on_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.cyclic_surface_obstruction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.hesse_determinant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TensorFibers.double_root_score": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_tensor_fibers.py",
+    "sha256": "bbc9a48dae3cf6518a01f35351705ef7193282cddc0be3cb5e946a28ee948db2",
+    "python": "Python 3 standard library",
+    "pinned_base": "ba8478ea49c135d086616cfd160c6ccb49e13e6b",
+    "helpers": {
+      "check_multibase_rank_five.py": "a084e089d7187597a6b310c3de05ba3de95693a44075f0274670cfd7d0ba49c9",
+      "check_second_base_rows.py": "63309d047889ce5a728808e455e17254b2c7a1d4a14ce0a3a2629df89f2b90ac",
+      "check_carrier_cycles.py": "e53302f2b9adf4665ee7ab4ba38e034459e6a5b0234d2d8ee1a0efadd538156f",
+      "check_digit_relocation.py": "954f5773b887babd985d4106a38a39988c6a1814d12ea4c82cea9cb462842d10",
+      "check_rail_cap_and_rebase.py": "b45ed578dd035f3a44813b00e9a9007128040116376748ff39120732610df494"
+    },
+    "results": {
+      "hesse": {
+        "mixed_block_size": 6,
+        "distinct_exact_evaluations": 7,
+        "normalized_determinant": "(t^3+27)^2/729",
+        "smooth_kernel_dimension": 2
+      },
+      "singular": {
+        "conic_line_minor_determinants": [
+          2304,
+          4608
+        ],
+        "binary_off_cubic_marks": 20,
+        "binary_true_triples": 40,
+        "binary_example_cap": 3
+      },
+      "erdos": {
+        "marks": 275,
+        "cap": 4,
+        "complete_carriers": 180,
+        "named_off_cubic_pair_fits": 1080,
+        "distinct_diagonal_net_members": 1080,
+        "max_carriers_on_one_net_member": 1,
+        "max_carriers_over_all_subpencils_of_this_net": 2,
+        "carriers_covered_by_net": 180
+      },
+      "green": {
+        "off_diagonal_marks": 24,
+        "all_true_triples": 60,
+        "cap": 3,
+        "triples_after_deleting_one_mark": 52,
+        "missing_mate_recovered": true,
+        "sextic_fixture_marks": 49,
+        "sextic_fixture_triples": 84,
+        "original_inputs_on_one_fiber": 24,
+        "distinct_actual_output_labels": 24,
+        "quintic_evaluation_rank": 21,
+        "quintic_rank_prime": 1000003,
+        "distinct_label_star_marks": 25,
+        "distinct_label_star_triples": 12
+      }
+    }
+  }
+}
