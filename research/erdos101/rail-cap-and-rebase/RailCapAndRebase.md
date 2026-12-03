@@ -6,6 +6,8 @@ Erdős #101 asks whether a real set of $n$ points with at most four on any line 
 
 **For any $\delta>0$ and sufficiently large $m$, even an arbitrary injective relocation of the named points cannot preserve $\delta m^2$ of this family's original four-point lines under a global cap of four.** A certificate uses at most 81 designated lines in a single pivot class. With the coordinates fixed, deleting points to impose the cap preserves at most 12 designated lines. A 15-point subset attains six. The upper bound of 12 need not be sharp for this family.
 
+A further construction preserves $m^2\exp(-O(\sqrt{\log m}))$ of the original named lines under the cap. Conversely the upper bound is also subquadratic in the number of retained marks, even when the original table is much larger. [Two-sided relocation bound](RelocationRate.md)
+
 The original table has $N=1000m$, $0\le q\le m/8$, and a pivot at $(1/(1-3\lambda),3\tau/(1-3\lambda))$ for each of the following parameters.
 
 | $\lambda$ | Offsets $\tau$ |

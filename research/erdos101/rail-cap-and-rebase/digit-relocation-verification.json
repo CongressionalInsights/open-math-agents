@@ -1,0 +1,56 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "DigitRelocation": {
+      "sha256": "b637c75fffcd0d02b2c7c2529fa1f9969b792f0c53e589f75a7f366c902ad536",
+      "kernel_replay": "pass",
+      "declarations": {
+        "DigitRelocation.gram_norm": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DigitRelocation.four_heights": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DigitRelocation.sphere_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "file": "check_digit_relocation.py",
+    "sha256": "954f5773b887babd985d4106a38a39988c6a1814d12ea4c82cea9cb462842d10",
+    "results": {
+      "dimension": 4,
+      "digit_alphabet": 3,
+      "base": 72,
+      "original_m": 26873856,
+      "gram": [
+        5,
+        5,
+        2
+      ],
+      "retained_marks": 96,
+      "named_four_point_lines": 48,
+      "original_candidate_pairs": 6561,
+      "cap": 4
+    }
+  }
+}
