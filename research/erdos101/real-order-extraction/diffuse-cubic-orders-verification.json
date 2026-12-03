@@ -1,0 +1,121 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "DiffuseCubicOrders": {
+      "sha256": "334c379d9eb07c13acadb4c31a291d99dbb40cf71f12baa59605de453831a5b7",
+      "kernel_replay": "pass",
+      "declarations": {
+        "DiffuseCubicOrders.secant_factorization": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DiffuseCubicOrders.secant_jacobian": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DiffuseCubicOrders.secant_jacobian_ne_zero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "DiffuseCubicOrders.rank_map_absolutelyContinuous": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_diffuse_cubic_orders.py",
+    "sha256": "133c06ae5594534ac50798fe051346a64acbd23bb966a2e27b195c7b10e07517",
+    "helpers": {
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": [
+      {
+        "marks": 33,
+        "true_triple_lines": 128,
+        "standard": {
+          "split_triples": 128,
+          "rank_tolerance": 15,
+          "best_increasing": 73,
+          "best_decreasing": 64
+        },
+        "tilted": {
+          "split_triples": 109,
+          "rank_tolerance": 15,
+          "best_increasing": 64,
+          "best_decreasing": 41
+        },
+        "collapsing": {
+          "split_triples": 16,
+          "rank_tolerance": 0,
+          "best_increasing": 16,
+          "best_decreasing": 1
+        }
+      },
+      {
+        "marks": 65,
+        "true_triple_lines": 512,
+        "standard": {
+          "split_triples": 512,
+          "rank_tolerance": 15,
+          "best_increasing": 163,
+          "best_decreasing": 157
+        },
+        "tilted": {
+          "split_triples": 437,
+          "rank_tolerance": 15,
+          "best_increasing": 125,
+          "best_decreasing": 72
+        },
+        "collapsing": {
+          "split_triples": 32,
+          "rank_tolerance": 0,
+          "best_increasing": 32,
+          "best_decreasing": 1
+        }
+      },
+      {
+        "marks": 93,
+        "true_triple_lines": 1058,
+        "standard": {
+          "split_triples": 1058,
+          "rank_tolerance": 15,
+          "best_increasing": 262,
+          "best_decreasing": 252
+        },
+        "tilted": {
+          "split_triples": 911,
+          "rank_tolerance": 15,
+          "best_increasing": 202,
+          "best_decreasing": 99
+        },
+        "collapsing": {
+          "split_triples": 46,
+          "rank_tolerance": 0,
+          "best_increasing": 46,
+          "best_decreasing": 1
+        }
+      }
+    ]
+  }
+}

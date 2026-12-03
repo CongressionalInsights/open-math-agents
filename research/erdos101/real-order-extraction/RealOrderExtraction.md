@@ -101,7 +101,9 @@ $$
  b=-2-3k/H-(k^2+2p)/H^2-kp/H^3 .
 $$
 Across different $k$ the linear terms dominate: the slope correction has magnitude at most $4r^2/H^2$, and the height correction at most $6r^2/H^2+2r^3/H^3$. Thus increasing $k$ increases every slope and decreases every height. At fixed $k$ both decrease with $p$, and $p$ determines the unordered pair. The permutation is a sequence of increasing blocks in reverse height order. Each block contains at most $\lfloor r/2\rfloor$ carriers. Consequently $\phi(i)=M+1-i$ predicts **every** height rank to within $\lfloor r/2\rfloor-1=O(\sqrt M)$, even though $M=\Theta(n^2)$. The nondecreasing bound above still applies. At $r=32$ the exact control has 93 marks and 496 triple lines. All 496 reverse predictions are within 15 ranks. Thus moving from one marked point to two on the second bank has a testable real-order consequence.
-\n## 6. Many dense families crossing in empty middle segments
+\nEvenly spaced marks on the same cubic give a different result. Every quadratic selection of split triples has an area-distributed limiting rank law in every balanced frame. [Proof for uniform cubic samples](DiffuseCubicOrders.md)
+
+## 6. Many dense families crossing in empty middle segments
 
 For each fixed $k\ge2$, a hypothetical $m\ge\delta n^2$ at cap four contains $k$ subfamilies of $\Omega_{k,\delta}(n^2)$ distinct complete four-point lines apiece with the following simultaneous properties.
 
