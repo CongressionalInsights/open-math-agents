@@ -1,0 +1,193 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "PinnedGridsCarrierSpectra": {
+      "sha256": "d5479ea9418a980ada3c2d9571c5b35acff3a5b09ef18e8ff0bfb4dce6ec99e6",
+      "kernel_replay": "pass",
+      "declarations": {
+        "PinnedGridsCarrierSpectra.linked_products": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.split_quadrics": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.first_secant_difference": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.second_secant_minor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.alternative_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.clique_size": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.pair_menu_absorption": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.mate_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.intercept_value": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.outer_slope": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.sphere_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PinnedGridsCarrierSpectra.radius_three_counts": {
+          "axioms": [],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_pinned_grids_carrier_spectra.py",
+    "sha256": "51c46e2649a5ed55a301b2e3930863db3d6c74d8b045a2d7b3b695b00b945cfd",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e",
+      "check_pencil_agreement_faces.py": "53a6e110d5b8652ae802b1cb8f559973fec19b688f4aee1015d6138d9895b491",
+      "check_ordered_grids_gains.py": "bb28db28b82904c2a7d0e4a7459f6244242496db60defc92e26f7e9bbcbc0151"
+    },
+    "results": {
+      "genuine_partners": {
+        "all_complete_lines": 183,
+        "common_labeled_cross_ratio": "3/2",
+        "distinct_intercepts_per_test": 14,
+        "marks": 396,
+        "outside_partner_lines": 14,
+        "partners_escaping_twelve_deliberately_distinct_singletons": 2,
+        "tested_intercepts": 168
+      },
+      "grids": {
+        "cuspidal_link": {
+          "common_cubic": true,
+          "grids": 8,
+          "marks": 37
+        },
+        "exceptional_link": {
+          "collinear_alternative_marks_in_each_part": 5,
+          "compatible_pairs": 25,
+          "grids": 10,
+          "skew_pairs": 20
+        },
+        "first_exceptional_link": {
+          "collinear_primary_mates_in_each_part": 5,
+          "compatible_pairs": 25,
+          "grids": 10
+        },
+        "generic_link": {
+          "cap": 3,
+          "grids": 10,
+          "incompatible_pairs": 45,
+          "marks": 66,
+          "shared_base_marks": 5,
+          "true_triple_lines": 63
+        }
+      },
+      "pair_menus": {
+        "covered_trials": 15,
+        "escaping_trials": 185,
+        "max_pair_list": 3,
+        "trials": 200,
+        "triangles_outside_their_pair_list": 74
+      },
+      "radius_three": {
+        "carriers_failing_two_outside_roles_before_any_coloring": 18,
+        "degree_histogram": {
+          "3": 9,
+          "4": 12,
+          "5": 9,
+          "6": 2
+        },
+        "disjoint_carrier_pairs": 309,
+        "line_sizes": {
+          "2": 163,
+          "3": 45,
+          "4": 33
+        },
+        "marks": 32,
+        "maximum_of_twelve_cross_connections_under_any_pairing": 8,
+        "min_outside_common_neighbors_per_carrier": {
+          "0": 7,
+          "1": 11,
+          "2": 6,
+          "3": 7,
+          "4": 2
+        },
+        "pair_lines_checked": 496,
+        "pairs_on_four_lines": 198
+      },
+      "slope_example": {
+        "degree_at_every_mark": 4,
+        "four_lines": 256,
+        "marks": 256,
+        "nonrecord_shadow_triangles": 0,
+        "per_carrier_tests_checked": 3072
+      }
+    }
+  }
+}
