@@ -1,0 +1,155 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "SampleSupportReuse": {
+      "sha256": "32e6cc4599715a1572b9c4480c7817c01618dcd07651a25113f27737d4e10443",
+      "kernel_replay": "pass",
+      "declarations": {
+        "SampleSupportReuse.sample_capacity": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.one_exceptional_edge": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.cubic_sample_threshold": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.conic_sample_threshold": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.distinct_fit_exponent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.reverse_stations": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.square_deletion_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.probe_rows_separate": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "SampleSupportReuse.coefficient_tensor_ne_zero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_sample_support_reuse.py",
+    "sha256": "3f93b7c2d7140437985bff0e5dbdb64130ee621a5c264723b4d521029d387daa",
+    "helpers": {
+      "check_overlap_cycles.py": "942d7dc17f21c014aebabf5a04788583ee6fc6785371d0957f3bf9854c89cf8c",
+      "check_neighboring_pivots.py": "0d06c313a0732909d95489f91196853eba1980d63db00f62e6f0f4afb7268742",
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "green_samples": {
+        "clean_samples": 972,
+        "distinct_cubics": 972,
+        "distinct_cubics_by_support": {
+          "9": 972
+        },
+        "maximum_collinear": 3,
+        "points": 81,
+        "samples_by_support": {
+          "9": 972
+        },
+        "triples": 81
+      },
+      "reused_product": {
+        "clean_rooted_pairs": 1296,
+        "commutator_inputs": 8957952,
+        "complete_lines": 81,
+        "degree_every_mark": 3,
+        "individual_word_inputs": 559872,
+        "marked_transfers": 0,
+        "marks": 108,
+        "maximum_collinear": 4,
+        "squares_per_bank_per_line": 4
+      },
+      "separation": {
+        "affine_columns": 8,
+        "coefficient_columns": 64,
+        "groups": {
+          "commutator": {
+            "last_probe_needed": 22,
+            "minimum_rank": 64,
+            "words": 64
+          },
+          "left": {
+            "last_probe_needed": 22,
+            "minimum_rank": 64,
+            "words": 8
+          },
+          "right": {
+            "last_probe_needed": 22,
+            "minimum_rank": 64,
+            "words": 8
+          }
+        },
+        "prime": 1000000007,
+        "seed": 589327
+      },
+      "shared_conic": {
+        "distinct_line_components": 4,
+        "exact_supports": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "global_cap": 4,
+        "marks": 33,
+        "shared_conic_marks": 21
+      }
+    }
+  }
+}
