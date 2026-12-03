@@ -1,0 +1,223 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "NeighboringPivots": {
+      "sha256": "844fd4af253debe28968322b57d54cc36251088d41764447b279a671de9df0c2",
+      "kernel_replay": "pass",
+      "declarations": {
+        "NeighboringPivots.axis_factor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.mixed_patch_kernel": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.lifted_validation": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.unique_lifted_line": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.list_growth": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.commutator_product": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.commutator_square": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.gap_product": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.fixed_gap_range": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.interior_images": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.affine_square": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "NeighboringPivots.affine_fixed": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_neighboring_pivots.py",
+    "sha256": "0d06c313a0732909d95489f91196853eba1980d63db00f62e6f0f4afb7268742",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "complete_corridor": {
+        "baseline_cross_ratio": "6/5",
+        "commutators": 64,
+        "complete_balanced_lines": 17,
+        "distinct_centers": 64,
+        "global_cap": 4,
+        "independent_auxiliary_choices": [
+          8,
+          8
+        ],
+        "interior_unmarked_images": [
+          "31/26",
+          "37/31"
+        ],
+        "marks": 52,
+        "off_baseline_marked_transfers": 0
+      },
+      "exceptional_fibers": {
+        "contracted_fibers": [
+          -5,
+          5
+        ],
+        "cubic_kernel_rank": 9,
+        "ordinary_fiber_with_two_preimages": 1,
+        "unique_cubic": "Z*(X^2+Y^2-25*Z^2)"
+      },
+      "fixed_gap": {
+        "common_line_action": "z -> -1/z",
+        "cross_ratios": [
+          "6/5",
+          "5/4",
+          "3/2",
+          "2",
+          "5/2",
+          "7"
+        ]
+      },
+      "joined_boxes": {
+        "cap": 3,
+        "certified_pivot_pairs": 3648,
+        "component_mark_counts": [
+          81,
+          81
+        ],
+        "fixed_frame_replacements": {
+          "has_agreement": {
+            "passed": 953,
+            "tested": 2073
+          },
+          "no_agreement": {
+            "passed": 0,
+            "tested": 2146
+          }
+        },
+        "forest_max_degrees": [
+          60,
+          62
+        ],
+        "genuine_triples": 1216,
+        "initial_local_slots": 161,
+        "list_bound_marks": 47,
+        "local_list_slots": 162,
+        "marks": 161,
+        "mixed_fits_tested": 7296,
+        "rejected_list_comparisons": 160,
+        "spanning_forest_edges": 160
+      },
+      "one_box": {
+        "cap": 3,
+        "certified_pivot_pairs": 1824,
+        "component_mark_counts": [
+          81
+        ],
+        "fixed_frame_replacements": {
+          "has_agreement": {
+            "passed": 681,
+            "tested": 681
+          }
+        },
+        "forest_max_degrees": [
+          48
+        ],
+        "genuine_triples": 608,
+        "initial_local_slots": 81,
+        "list_bound_marks": 47,
+        "local_list_slots": 81,
+        "marks": 81,
+        "mixed_fits_tested": 3648,
+        "rejected_list_comparisons": 0,
+        "spanning_forest_edges": 80
+      },
+      "sparse_frame": {
+        "agreeing_replacements": 0,
+        "cap": 3,
+        "clean_extensions_per_pivot": [
+          8,
+          8
+        ],
+        "cross_replacements": 64,
+        "largest_tested_fit": 9,
+        "marks": 39,
+        "triples": 19
+      }
+    }
+  }
+}
