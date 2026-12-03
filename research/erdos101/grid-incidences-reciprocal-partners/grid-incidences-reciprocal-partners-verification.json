@@ -1,0 +1,138 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "GridIncidencesReciprocalPartners": {
+      "sha256": "336b5bc7f899ec378a6fbc0de9e7ad4eedfef5d60857f29c943360b0edb2844b",
+      "kernel_replay": "pass",
+      "declarations": {
+        "GridIncidencesReciprocalPartners.alternative_coordinates": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.marked_incidence_factor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.successful_ray": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.finite_shared_ray": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.common_hit": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.ray_difference": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.cubic_nonzero": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.deficient_roots": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.reciprocal_extensions": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "GridIncidencesReciprocalPartners.reciprocal_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_grid_incidences_reciprocal_partners.py",
+    "sha256": "61f3e23eab4289f60f29b567b5c797d870c33728434c0991838906529e00c4ee",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e",
+      "check_pencil_agreement_faces.py": "53a6e110d5b8652ae802b1cb8f559973fec19b688f4aee1015d6138d9895b491",
+      "check_ordered_grids_gains.py": "bb28db28b82904c2a7d0e4a7459f6244242496db60defc92e26f7e9bbcbc0151",
+      "check_pinned_grids_carrier_spectra.py": "51c46e2649a5ed55a301b2e3930863db3d6c74d8b045a2d7b3b695b00b945cfd"
+    },
+    "results": {
+      "skew_link": {
+        "grids": 10,
+        "original_marks": 66,
+        "line_cap": 3,
+        "shared_target_hits": 16,
+        "incompatible_pairs": 45,
+        "original_points_tested_on_unique_comparison_cubic": 13,
+        "all_marked_rays": {
+          "marked_triples": 32,
+          "shared_regular_witnesses": 16
+        }
+      },
+      "common_link": {
+        "grids": 8,
+        "marks_on_common_cubic": 37,
+        "half_hits": 56,
+        "full_agreements": 28,
+        "comparison_cubics_recovering_curve": 28
+      },
+      "reciprocal_array": {
+        "marks": 100,
+        "actual_four_lines": 43,
+        "ordinary_secants": 4692,
+        "shared_partners": 4,
+        "left_bases": 3,
+        "reciprocal_pairs": 12,
+        "measured_distinct_per_left": 4,
+        "measured_distinct_per_right": 3,
+        "missing_sixth_cross_edges": 12,
+        "cap": 4
+      }
+    }
+  }
+}
