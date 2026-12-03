@@ -1,0 +1,171 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "OrderedGridsGains": {
+      "sha256": "4b3387974ab386a002d6d97e8010960a93f7ebbd5950140140824a87f0d8e27f",
+      "kernel_replay": "pass",
+      "declarations": {
+        "OrderedGridsGains.sum_box_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.pencil_through_extra": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.onCubic_of_pencil": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.grid_tenth": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.distinct_pencil_members": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.exceptional_marks": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.gauge_triangle": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.anchored_coefficients": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.endpoint_products": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.escape_charge": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "OrderedGridsGains.progression_side": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_ordered_grids_gains.py",
+    "sha256": "bb28db28b82904c2a7d0e4a7459f6244242496db60defc92e26f7e9bbcbc0151",
+    "helpers": {
+      "check_corridor_interpolation.py": "5bf4d335c2ab3bdb033e3eae2ae63c668f7667ee357128f860b65b9f5f82ad85",
+      "check_real_order_extraction.py": "beefd7b7e256eafe404f1d97e5e4db86d0fd4b93f559a32722a17083a91f4a84",
+      "check_dense_tensor_paths.py": "ead1a40c625b5be5daaeafcbbc52214c6002c6787126391c8c2d4e829b2a957e"
+    },
+    "results": {
+      "four_stations": {
+        "complete_lines": 81,
+        "designated_carriers": 81,
+        "marks": 96,
+        "maximum_collinear": 4,
+        "nonrecord_shadows_by_omitted_role": {
+          "0": 27,
+          "1": 27,
+          "2": 27,
+          "3": 27
+        },
+        "single_gain_on_every_projection": 1
+      },
+      "gain_comparisons": {
+        "actual_records": 144,
+        "all_scaled_vector_equations_verified": true,
+        "anchored_trials": 4840,
+        "anchored_trials_inside_endpoint_products": 1,
+        "anchored_trials_using_an_outside_gain": 4840,
+        "anchors_tested": 138,
+        "distinct_mixed_gains": 1013,
+        "endpoint_list_sizes": [
+          2,
+          4
+        ],
+        "invariant_under_vertex_rescaling": true,
+        "largest_bin": 144,
+        "outside_three_largest_bins": 1010,
+        "shadow_triangles": 1156,
+        "shadows_outside_endpoint_products": 1089
+      },
+      "matched_corners": {
+        "convex_classes_covering_all_marks": 2,
+        "corners": 36,
+        "distinct_nine_mark_grids": 110,
+        "greedy_disjoint_grids": 3,
+        "observed_triples": 144,
+        "oriented_pair_matchings": [
+          6,
+          6,
+          12
+        ],
+        "original_marks": 48,
+        "tagged_classes_mutually_avoiding": false,
+        "total_vertex_appearances_at_block_sizes": {
+          "2": 324,
+          "3": 240,
+          "4": 189
+        }
+      },
+      "pencil": {
+        "all_eleven_subsets_have_cubic_evaluation_rank_ten": true,
+        "distinct_extra_parameters": 3,
+        "marks": 12,
+        "maximum_collinear": 3,
+        "maximum_cubic_support": 10,
+        "mutually_avoiding": true,
+        "smooth_ten_point_members": 3,
+        "true_triple_lines": 9
+      }
+    }
+  }
+}
