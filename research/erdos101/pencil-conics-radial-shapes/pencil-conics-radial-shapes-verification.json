@@ -1,0 +1,160 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "PencilConicsRadialShapes": {
+      "sha256": "ce5fe72fd7e6bce34ef07f6377baa1c968848ed23088803038bb2fc9b6fa27ba",
+      "kernel_replay": "pass",
+      "declarations": {
+        "PencilConicsRadialShapes.slope_from_centers": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.common_slope_scale": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.distinct_scale": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.homogeneous_degrees": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.fixed_axis_transfer": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.removable_at_both": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.cubic_direction_coordinates": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.actual_center_cancellation": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.extra_step": {
+          "axioms": [
+            "propext"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.paraboloid_chord": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.two_levels": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.divisor_shape": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "PencilConicsRadialShapes.pinned_menu_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_pencil_conics_radial_shapes.py",
+    "sha256": "05c2b4dbde0ea9861a4dfdbf3050dad3e8c33a98ebf702fc1efaf8cb94e5e770",
+    "helpers": {
+      "check_trimmed_rows_shared_spectra.py": "6ed557f80b493f9a072d644566df785084b1edeac3127dea35b7deb55f4b3475"
+    },
+    "results": {
+      "green": {
+        "sphere_with_bits": {
+          "marks": 616,
+          "records": 1890,
+          "cap": 3,
+          "tested_pivots": 10,
+          "unordered_sixes_with_two_alternatives": 2100,
+          "six_and_alternative_pairs": 6300,
+          "two_conic_successes": 0,
+          "distinguished_sixth_probes": 12600,
+          "sixth_probe_successes": 0
+        },
+        "cubic": {
+          "marks": 70,
+          "records": 81,
+          "cap": 3,
+          "tested_pivots": 9,
+          "unordered_sixes_with_two_alternatives": 135,
+          "six_and_alternative_pairs": 183,
+          "two_conic_successes": 183,
+          "distinguished_sixth_probes": 810,
+          "sixth_probe_successes": 810
+        }
+      },
+      "erdos": {
+        "marks": 648,
+        "cap": 4,
+        "all_four_point_lines": 1516,
+        "common_pins": 25,
+        "selected_distinct_lines": 150,
+        "per_shape": {
+          "16/9": 50,
+          "9": 50,
+          "144": 50
+        }
+      }
+    }
+  }
+}
