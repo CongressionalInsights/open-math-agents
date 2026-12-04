@@ -1,0 +1,196 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "CommonOutputsSignedChanges": {
+      "sha256": "c646fa3f304a8c389dbe044483674a15f50acc4b801208abd96610ff89a2573a",
+      "kernel_replay": "pass",
+      "declarations": {
+        "CommonOutputsSignedChanges.common_sphere_step": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.prescribe_measurements": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.vandermonde_probe": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.three_anchor_heights": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.two_exceptional_anchors": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.common_alternative_card": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.horizontal_shape_reading": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.rotate_reading": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.cyclic_site": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.distinct_reference_repetition": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.double_reference_bound": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "CommonOutputsSignedChanges.counted_signed_repetitions": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_common_outputs_signed_changes.py",
+    "sha256": "57dc279ce7bacde6692e363544daa1f7b775c2ddd511ddc3c946c3b46b92c3ef",
+    "helpers": {
+      "check_trimmed_rows_shared_spectra.py": "6ed557f80b493f9a072d644566df785084b1edeac3127dea35b7deb55f4b3475"
+    },
+    "results": {
+      "green": {
+        "spheres": {
+          "marks": 280,
+          "cap": 3,
+          "records": 560,
+          "designated_pivots": 10,
+          "individual_joint_alternatives": 0,
+          "samples": 155040,
+          "anchored_passes": 0,
+          "two_separate_alternatives_each": 360,
+          "passing_with_two_separate_each": 0,
+          "joint_samples": 0,
+          "joint_sample_output_incidences": 0,
+          "joint_flags_with_sixth_anchor": 0
+        },
+        "cubic": {
+          "marks": 70,
+          "cap": 3,
+          "records": 81,
+          "designated_pivots": 9,
+          "individual_joint_alternatives": 408,
+          "samples": 1134,
+          "anchored_passes": 1134,
+          "two_separate_alternatives_each": 369,
+          "passing_with_two_separate_each": 369,
+          "joint_samples": 749,
+          "joint_sample_output_incidences": 1272,
+          "joint_flags_with_sixth_anchor": 3348
+        }
+      },
+      "erdos": [
+        {
+          "marks": 820,
+          "cap": 4,
+          "four_lines": 475,
+          "scaled_axes": [
+            1,
+            1,
+            1
+          ],
+          "verified_horizontal_and_rotated_readings": 96,
+          "columns": 32,
+          "partners": 3,
+          "mates_per_bank": 4,
+          "actual_bases_per_bank": [
+            128,
+            128
+          ],
+          "common_contexts_per_trial": 262144,
+          "pairwise_disjoint_partner_reading_sets": false,
+          "repetitions_at_different_references": 288,
+          "two_column_three_partner_trials": 5952,
+          "different_reference_values": 4464
+        },
+        {
+          "marks": 820,
+          "cap": 4,
+          "four_lines": 475,
+          "scaled_axes": [
+            1,
+            4,
+            16
+          ],
+          "verified_horizontal_and_rotated_readings": 96,
+          "columns": 32,
+          "partners": 3,
+          "mates_per_bank": 4,
+          "actual_bases_per_bank": [
+            128,
+            128
+          ],
+          "common_contexts_per_trial": 262144,
+          "pairwise_disjoint_partner_reading_sets": true,
+          "repetitions_at_different_references": 0,
+          "two_column_three_partner_trials": 5952,
+          "different_reference_values": 5952
+        }
+      ]
+    }
+  }
+}
