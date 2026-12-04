@@ -1,0 +1,174 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "FiveRayProbesPinnedSpectra": {
+      "sha256": "e0ddce58d2ed9f3980ceac4fe785748d841c2708bc4ef4c95cfe90c31c7925a8",
+      "kernel_replay": "pass",
+      "declarations": {
+        "FiveRayProbesPinnedSpectra.probe_second_difference": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.three_probes": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.fiber_factor": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.reconstruct_fiber": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.false_positive_probes": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.two_pole_obstruction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.change_base": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.calibrated_site_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.tail_frequency": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.prediction_budget": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.five_abscissas": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.incompatible_poles": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "FiveRayProbesPinnedSpectra.shared_comparison_count": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_five_ray_probes_pinned_spectra.py",
+    "sha256": "5f708f52c74d68e20236f069ac85c13017bf7f107b0931cd21cd58a4beedb447",
+    "helpers": {
+      "check_trimmed_rows_shared_spectra.py": "6ed557f80b493f9a072d644566df785084b1edeac3127dea35b7deb55f4b3475"
+    },
+    "results": {
+      "green": {
+        "linear_reuse": {
+          "marks": 110,
+          "cap": 3,
+          "records": 196,
+          "designated_row_outputs": 14,
+          "output_degree": 14,
+          "retained_rays": 14,
+          "minimum_retained_column_degree": 7,
+          "five_ray_sets": 2002,
+          "symbolically_singular_sets": 2002,
+          "cubic_nullity": 1,
+          "original_marks_on_reconstructed_cubic": 110
+        },
+        "two_probe_example": {
+          "rays": 9,
+          "marks": 38,
+          "cap": 3,
+          "five_ray_sets": 126,
+          "singular_sets_at_probe": {
+            "-1": 126,
+            "0": 0,
+            "1": 126,
+            "2": 0
+          }
+        }
+      },
+      "erdos": {
+        "marks": 1588,
+        "cap": 4,
+        "four_lines": 923,
+        "partners": 3,
+        "columns": 64,
+        "verified_change_of_base_identities": 192,
+        "surviving_switches_after_one_value": 84,
+        "untrimmed": {
+          "ordered_pairs_with_positive_weight": 6,
+          "weighted_comparisons": 402653184,
+          "same_transferred_reading": 100663296,
+          "predicted_by_two_signed_raw_directions": 402653184
+        },
+        "after_trimming": {
+          "ordered_pairs_with_positive_weight": 6,
+          "weighted_comparisons": 5947392,
+          "same_transferred_reading": 0,
+          "predicted_by_two_signed_raw_directions": 5947392
+        }
+      }
+    }
+  }
+}
