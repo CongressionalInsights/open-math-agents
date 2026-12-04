@@ -1,0 +1,213 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "TwoProbeClosurePencilAreas": {
+      "sha256": "7953e92e8c16a73884453b5d5907a98aaa43daf737f378ff5bfcb4c411fe1ce2",
+      "kernel_replay": "pass",
+      "declarations": {
+        "TwoProbeClosurePencilAreas.two_probe_eliminant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.two_cancellations": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.common_removable": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.reflected_product": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.nodal_rectangle": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.pencil_transfer": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.pencil_bracket_products": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.opposite_rescaling": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.larger_half": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.dyadic_separation": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.irrational_reference": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.extend_probe_fit": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.cubic_numerator": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.homogeneous_plucker": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.quotient_dyadic": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.one_in_half": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.two_splits": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TwoProbeClosurePencilAreas.six_dyadic_predictions": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_two_probe_closure_pencil_areas.py",
+    "sha256": "4f9065772ab3f713a2e56dfa5970a6ea1ca0e4bfe70e3a8560fd97e98d8f02c4",
+    "helpers": {
+      "check_trimmed_rows_shared_spectra.py": "6ed557f80b493f9a072d644566df785084b1edeac3127dea35b7deb55f4b3475"
+    },
+    "results": {
+      "green": {
+        "marks": 126,
+        "line_cap": 5,
+        "core_records": 181,
+        "all_genuine_records": 181,
+        "records_into_designated_outputs": 181,
+        "outputs_of_designated_row": 21,
+        "minimum_restricted_degrees": [
+          6,
+          6,
+          6
+        ],
+        "first_block_rays": 11,
+        "second_block_rays": 11,
+        "pure_five_ray_sets": 462,
+        "mixed_sets_passing_both_but_failing_third": 2100,
+        "tested_five_ray_sets": 11424,
+        "passing_two": 3024,
+        "passing_three": 924,
+        "passing_two_with_every_four_independent": 462,
+        "third_probe_failures_among_these": 0,
+        "probes": [
+          "-55/1008",
+          "-167/3230",
+          "-79511/1627920"
+        ]
+      },
+      "erdos": {
+        "marks": 1588,
+        "line_cap": 4,
+        "four_lines": 923,
+        "genuine_bases_in_each_shared_bank": [
+          256,
+          256
+        ],
+        "common_witnesses": 64,
+        "switches": 192,
+        "ordered_shared_witness_comparisons": 384,
+        "comparisons_with_dyadic_area_ratios": 120,
+        "dyadic_comparisons_with_changed_reading": 24,
+        "admissible_readings_at_reference_three": [
+          "-3",
+          "3/4",
+          "3/2",
+          "3"
+        ]
+      }
+    }
+  }
+}
