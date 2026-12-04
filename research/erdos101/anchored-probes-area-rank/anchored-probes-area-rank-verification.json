@@ -1,0 +1,176 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "AnchoredProbesAreaRank": {
+      "sha256": "b871c30536dd3d4a5b15cd7be3b014015859ead5a4579ad451402233397c9906",
+      "kernel_replay": "pass",
+      "declarations": {
+        "AnchoredProbesAreaRank.anchored_coordinate": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.common_target_lines": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.binary_quad_at_center": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.critical_of_contracted_tangent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.perturbed_probe": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.cusp_anchor_readings": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.change_reused_at_two_references": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.recover_reference": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.two_pencil_products": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.isolated_residue": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.private_valuations_independent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "AnchoredProbesAreaRank.distinct_completion_pairs": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_anchored_probes_area_rank.py",
+    "sha256": "ad78a3f688c52dd5aa5beb6430eff91858d3342da23b047833d294aa2d3d2f74",
+    "helpers": {
+      "check_trimmed_rows_shared_spectra.py": "6ed557f80b493f9a072d644566df785084b1edeac3127dea35b7deb55f4b3475"
+    },
+    "results": {
+      "green": {
+        "m": 5,
+        "rational_translation_steps": [
+          37,
+          17
+        ],
+        "reduction_prime": 1000000007,
+        "marks": 126,
+        "cap": 3,
+        "induced_records": 181,
+        "designated_outputs": 21,
+        "minimum_degrees": [
+          6,
+          6,
+          6
+        ],
+        "central_rays": 21,
+        "first_probe": 20349,
+        "both_probes": 7524,
+        "all_three": 924,
+        "two_probe_false_positives": 6600,
+        "with_two_other_outputs_in_each_role": 532,
+        "both_among_these": 532,
+        "all_three_among_these": 532,
+        "distinct_ordered_alternative_output_pairs_over_all_fives": 5172
+      },
+      "erdos": {
+        "partners": 3,
+        "marks": 820,
+        "cap": 4,
+        "four_lines": 475,
+        "columns": 32,
+        "row_mates_per_bank": 4,
+        "common_bases_per_bank": [
+          128,
+          128
+        ],
+        "single_integer_parameter": "5568373614430143697640",
+        "private_primes": {
+          "-32": 67,
+          "-16": 71,
+          "-8": 73,
+          "-4": 79,
+          "-2": 83,
+          "-1": 89,
+          "1": 97,
+          "2": 101,
+          "4": 103,
+          "8": 107,
+          "16": 109,
+          "32": 113
+        },
+        "full_shared_witnesses": 8388608,
+        "successful_ordered_comparisons": 50331648,
+        "verified_pencil_identities": 96,
+        "verified_reference_rank_matrices": 96,
+        "rank_at_every_reference": 2
+      }
+    }
+  }
+}
