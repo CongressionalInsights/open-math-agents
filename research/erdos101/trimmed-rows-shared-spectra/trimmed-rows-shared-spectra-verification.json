@@ -1,0 +1,181 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker": "57db9ac85b6fde6a862ebe2989c6d8664dd6571d",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": {
+    "TrimmedRowsSharedSpectra": {
+      "sha256": "22b87c195783abd6d490dba625a62a9981c5ac04b0d0fc3914d4bf3a3a47b6c1",
+      "kernel_replay": "pass",
+      "declarations": {
+        "TrimmedRowsSharedSpectra.slice_row_degree": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.slice_column_degree": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.bridge_secant": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.trimmed_output_mass": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.fixed_chord_ratio_injective": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.squared_direction": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.sign_product": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.binary_supports": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.payload_gain": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.binary_step_recovery": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.boolean_affine_occupancy": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        },
+        "TrimmedRowsSharedSpectra.joint_direction_card": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "registered_slot": null
+        }
+      }
+    }
+  },
+  "fixture_checker": {
+    "script": "check_trimmed_rows_shared_spectra.py",
+    "sha256": "6ed557f80b493f9a072d644566df785084b1edeac3127dea35b7deb55f4b3475",
+    "helpers": {},
+    "results": {
+      "green": {
+        "marks": 670,
+        "cap": 3,
+        "records": 4095,
+        "dense_core": 3675,
+        "exceptional_rows": 28,
+        "outputs_in_each_bad_row": 15,
+        "least_degree": 6,
+        "curve_fits": {
+          "2": {
+            "full_size_minors": 140140,
+            "maximum_in_any_exceptional_row": 5
+          },
+          "3": {
+            "full_size_minors": 84084,
+            "maximum_in_any_exceptional_row": 9
+          }
+        }
+      },
+      "erdos": [
+        {
+          "partners": 2,
+          "payload_half_dimension": 1,
+          "positive_magnitudes": 3,
+          "marks": 2952,
+          "cap": 4,
+          "full_columns": 96,
+          "rows_per_middle": 8,
+          "active_bases": 1536,
+          "all_four_point_lines": 2530,
+          "base_partner_incidences": 3072,
+          "ordinary_transfer_and_opposite_chords": 1632,
+          "most_spanned_lines_through_a_tested_direction": 257,
+          "single_partner_values": 6,
+          "joint_signed_profiles": 6,
+          "largest_two_partner_spectrum": 6,
+          "reciprocal_to_chord_factors": [
+            "-1/2",
+            "-2",
+            "1"
+          ]
+        },
+        {
+          "partners": 3,
+          "payload_half_dimension": 0,
+          "positive_magnitudes": 2,
+          "marks": 1588,
+          "cap": 4,
+          "full_columns": 64,
+          "rows_per_middle": 4,
+          "active_bases": 512,
+          "all_four_point_lines": 923,
+          "base_partner_incidences": 1536,
+          "ordinary_transfer_and_opposite_chords": 608,
+          "most_spanned_lines_through_a_tested_direction": 209,
+          "single_partner_values": 4,
+          "joint_signed_profiles": 8,
+          "largest_two_partner_spectrum": 8,
+          "reciprocal_to_chord_factors": [
+            "-1/2",
+            "-2",
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+}
