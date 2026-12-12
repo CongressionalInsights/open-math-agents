@@ -42,29 +42,44 @@ check_erdos() {
   check_module AllFour
   check_module SzTrotter
 }
-cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint,Products,Homothety,AffineGrowth,Overlap,RichMaps,MapIncidences,DualCuts,SecantBound,SecantTypes,ParallelCopies,TriangleLists,SharedDirections,DirectionBound,MarkedLifts,Spatial}.lean .
+cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint,Products,Homothety,AffineGrowth,Overlap,RichMaps,MapIncidences,DualCuts,SecantBound,SecantTypes,ParallelCopies,TriangleLists,SharedDirections,DirectionBound,MarkedLifts,Spatial,Infinitesimal,AvoidCurve,MovingJoins,JoinTests,SpanSelection,Prepared,Linearization,DegreeOne,RayQuadrics,FactorPattern,Margin,RowRatio,DenseRows,DenseRatio,TwoRatios,Separate,AlignedCapture,Physical,WeakJoins,EnergyCapture,R5Bridge}.lean .
 check_green &
 pid=$!
 check_erdos
 wait "$pid"
-check_module RootTransfer -DwarningAsError=true
-check_module Roots -DwarningAsError=true
-check_module Both -DwarningAsError=true
-check_module FourCells -DwarningAsError=true
-check_module FewSecants -DwarningAsError=true
-check_module TwoMarks -DwarningAsError=true
-check_module Positions -DwarningAsError=true
-check_module IntervalCount -DwarningAsError=true
-check_module Polar -DwarningAsError=true
-check_module ConvexReduction -DwarningAsError=true
-check_module Triples -DwarningAsError=true
-check_module Pattern -DwarningAsError=true
-check_module Frame -DwarningAsError=true
-check_module Moments3 -DwarningAsError=true
-check_module Ordered -DwarningAsError=true
-check_module CutBudget -DwarningAsError=true
-check_module AnchorBudget -DwarningAsError=true
-for mod in Green Cube Transfer Family High Joint Products Homothety AffineGrowth Overlap RichMaps MapIncidences DualCuts SecantBound SecantTypes ParallelCopies TriangleLists SharedDirections DirectionBound MarkedLifts Spatial; do
-  check_module "$mod" -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
-done
-printf 'Verified 10 upstream modules and 38 local modules. The original questions remain open in these files.\n'
+strict_modules() {
+  local mod
+  for mod in "$@"; do
+    check_module "$mod" -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+  done
+}
+check_earlier() {
+  check_module RootTransfer -DwarningAsError=true
+  check_module Roots -DwarningAsError=true
+  check_module Both -DwarningAsError=true
+  check_module FourCells -DwarningAsError=true
+  check_module FewSecants -DwarningAsError=true
+  check_module TwoMarks -DwarningAsError=true
+  check_module Positions -DwarningAsError=true
+  check_module IntervalCount -DwarningAsError=true
+  check_module Polar -DwarningAsError=true
+  check_module ConvexReduction -DwarningAsError=true
+  check_module Triples -DwarningAsError=true
+  check_module Pattern -DwarningAsError=true
+  check_module Frame -DwarningAsError=true
+  check_module Moments3 -DwarningAsError=true
+  check_module Ordered -DwarningAsError=true
+  check_module CutBudget -DwarningAsError=true
+  check_module AnchorBudget -DwarningAsError=true
+  strict_modules Green Cube Transfer Family High Joint
+}
+check_geometry() {
+  strict_modules Products Homothety AffineGrowth Overlap RichMaps MapIncidences DualCuts SecantBound SecantTypes ParallelCopies TriangleLists SharedDirections DirectionBound MarkedLifts Spatial
+  strict_modules Infinitesimal AvoidCurve MovingJoins JoinTests SpanSelection Prepared Linearization DegreeOne RayQuadrics FactorPattern Margin RowRatio DenseRows DenseRatio TwoRatios Separate AlignedCapture
+}
+check_earlier &
+pid=$!
+check_geometry
+wait "$pid"
+strict_modules Physical WeakJoins EnergyCapture R5Bridge
+printf 'Verified 10 upstream modules and 59 local modules. The original questions remain open in these files.\n'
