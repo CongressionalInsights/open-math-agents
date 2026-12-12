@@ -18,7 +18,7 @@ The applications use the exact conjecture statements and the reductions in this 
 * [EnergyCapture](EnergyCapture.lean) proves **high_energy_curve**. In a tripartite partial Latin table of collinear triples, Reidemeister energy $\ge\eta n^5$ for fixed $\eta>0$ forces bounded-degree capture. [The counting argument](Energy.md) provides the necessary joins. Only the low-energy branch remains for this approach to Erdős 101. Its conclusion can also allow any fixed degree depending on the density.
 * [R5Bridge](R5Bridge.lean) proves **erdos_of_r5_low**. The exact hypothesis H4 of [Green R5](../../reductions/Green69.green_69.R5.lean) would suffice by itself.
 
-The two sufficient hypotheses are still open here. In particular, the fixed degree $D$ need not be three. Green 69 asks for a cubic.
+The two sufficient hypotheses are still open here. In particular, the fixed degree $D$ need not be three. Green 69 asks for a cubic. [The subsequent proof](Web.md) achieves degree three in the high-energy case by following the same cube IDs through eight applications of an endpoint estimate.
 
 ## 1. Keeping a bounded list of actual neighbors
 

@@ -42,7 +42,7 @@ check_erdos() {
   check_module AllFour
   check_module SzTrotter
 }
-cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint,Products,Homothety,AffineGrowth,Overlap,RichMaps,MapIncidences,DualCuts,SecantBound,SecantTypes,ParallelCopies,TriangleLists,SharedDirections,DirectionBound,MarkedLifts,Spatial,Infinitesimal,AvoidCurve,MovingJoins,JoinTests,SpanSelection,Prepared,Linearization,DegreeOne,RayQuadrics,FactorPattern,Margin,RowRatio,DenseRows,DenseRatio,TwoRatios,Separate,AlignedCapture,Physical,WeakJoins,EnergyCapture,R5Bridge}.lean .
+cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint,Products,Homothety,AffineGrowth,Overlap,RichMaps,MapIncidences,DualCuts,SecantBound,SecantTypes,ParallelCopies,TriangleLists,SharedDirections,DirectionBound,MarkedLifts,Spatial,Infinitesimal,AvoidCurve,MovingJoins,JoinTests,SpanSelection,Prepared,Linearization,DegreeOne,RayQuadrics,FactorPattern,Margin,RowRatio,DenseRows,DenseRatio,TwoRatios,Separate,AlignedCapture,Physical,WeakJoins,EnergyCapture,R5Bridge,Velocities,TranslateCubic,Abel,JoinSpeed,LineChart,TangentWeb,Constants,CubicWitness,Guide,EscapePair,CornerCover,ScalarEscape,FaceMotion,SquareCover,CoverCount,Diagrams,CubicFaces,SparseDrawn,Oblique,RegularFace,Regularize,Rotations,CollectFace,LocalRatio,Payload,ConicTests,ChoosePivots,PivotResponse,FramedRows,Endpoint,AnchorTable,RichBases,HighCubic,Remaining}.lean .
 check_green &
 pid=$!
 check_erdos
@@ -82,4 +82,5 @@ pid=$!
 check_geometry
 wait "$pid"
 strict_modules Physical WeakJoins EnergyCapture R5Bridge
-printf 'Verified 10 upstream modules and 59 local modules. The original questions remain open in these files.\n'
+strict_modules Velocities TranslateCubic Abel JoinSpeed LineChart TangentWeb Constants CubicWitness Guide EscapePair CornerCover ScalarEscape FaceMotion SquareCover CoverCount Diagrams CubicFaces SparseDrawn Oblique RegularFace Regularize Rotations CollectFace LocalRatio Payload ConicTests ChoosePivots PivotResponse FramedRows Endpoint AnchorTable RichBases HighCubic Remaining
+printf 'Verified 10 upstream modules and 93 local modules. The original questions remain open in these files.\n'
