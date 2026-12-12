@@ -20,6 +20,12 @@ Record a single chosen coordinate of any one of the four marks at each point–l
 
 For all but $n^2/C$ of the four-point lines, at least three marks have a stronger property. Choose any fixed number of requests for their individual coordinates, allowing repetitions. Each requested scalar belongs to a list from the same coordinate of earlier marks around a pivot. The witnesses use disjoint input marks and disjoint physical lines across all requests. The same rule and angular window work as the number of requests increases, with a larger threshold on $n$. This uses the obstruction to dense aligned joins below.
 
+## What changes if one mark stays fixed
+
+[Argument](Fixed.md) · [Two curves](MobileCurves.lean) · [Cubic on the same triples](MobileCubic.lean) · [Four-point sparsity](MobileFour.lean)
+
+Fix a pivot in each collinear triple and impose the first derivative of collinearity, with the two endpoint roles assigned separate velocity fields. If the first endpoint of every record individually admits arbitrary velocity, two sextics capture the endpoint pairs of a positive fraction of the same records at fixed positive density. In a planar partial Latin table this yields a single cubic containing all three marks of many records. In a no-five configuration this motion condition can hold for only $o(n^2)$ actual four-point lines.
+
 ## One cubic contains all three marks of many of the prescribed triples
 
 [SameTriples](SameTriples.lean) strengthens the two-curve result. A single cubic contains **all three points together** on a positive density of the very triples that were counted. It also gives this conclusion for any family of base triples supporting a positive fraction of the possible cube count. The proof allows unrelated cubics anywhere in the sample.
@@ -78,6 +84,6 @@ The base repository is [open-math-agents at 2f52d55](https://github.com/lefttoso
 FC_ROOT=/path/to/formal-conjectures LEAN_BIN=/path/to/lean/bin ./verify.sh
 ```
 
-[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 185 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
+[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 198 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
 
 The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The rank grids, polynomial sign tests and irreducible factor cover used in the two-curve argument are from [@ubuwaits’ external secant proof](../../proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean). The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.
