@@ -29,6 +29,8 @@ check_module() {
   leanchecker -v "${name//\//.}"
 }
 check_green() {
+  check_module OMAReductions/R_Green69_green_69_R1
+  check_module CaseTwo
   check_module OMAReductions/R_Green69_green_69_R5
   check_module Tripartite
   check_module Moments
@@ -39,7 +41,7 @@ check_erdos() {
   check_module ExternalSecants
   check_module AllFour
 }
-cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget}.lean .
+cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint}.lean .
 check_green &
 pid=$!
 check_erdos
@@ -61,4 +63,7 @@ check_module Moments3 -DwarningAsError=true
 check_module Ordered -DwarningAsError=true
 check_module CutBudget -DwarningAsError=true
 check_module AnchorBudget -DwarningAsError=true
-printf 'Verified 7 upstream modules and 17 local modules. The original questions remain open in these files.\n'
+for mod in Green Cube Transfer Family High Joint; do
+  check_module "$mod" -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+done
+printf 'Verified 9 upstream modules and 23 local modules. The original questions remain open in these files.\n'

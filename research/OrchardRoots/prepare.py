@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib
 
 sources = {
+    "Green69.green_69.R1": ("a6efc2e4cd38c6178cdd937de53093357d74a206", "OMAReductions/R_Green69_green_69_R1"),
+    "Green69.green_69.R1.H1": ("b82df423ce03466530c43a9ce725630e486f5509", "CaseTwo"),
     "Green69.green_69.R5": ("ce1d814d115ce8a26b75ef843cfd77d5441bc089", "OMAReductions/R_Green69_green_69_R5"),
     "Green69.green_69.R5.H1": ("26169030d2077cea6b34e9e71a01283c03d22b32", "Tripartite"),
     "Green69.green_69.R5.H2": ("a2d805574b9e1ac922da84e269f400c9c9f36edf", "Moments"),
