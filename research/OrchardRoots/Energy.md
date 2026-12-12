@@ -1,5 +1,7 @@
 # From the R5 count to disjoint families of joins
 
+**Later result.** [Two curves suffice](Cross.md) proves the cubic conclusion for aligned joins and reduces both original questions to sparse pairing alone.
+
 The theorem `OrchardRoots.Energy.many_joins` in [Family.lean](Family.lean) uses the energy from [Green 69 reduction R5](../../reductions/Green69.green_69.R5.lean). Let $A$ be a set of $n$ points with at most $k$ points on a line. Take a table $T$ of collinear triples in disjoint roles $X,Y,Z\subseteq A$. Any two entries determine the third in the table. A physical line may support several records.
 
 Suppose $k,n>0$ and the R5 energy is at least $\eta n^5$, with $\eta>0$. For any integer $m\ge0$ satisfying $4mk\le\eta n$, the theorem produces a set of base triples of size at least

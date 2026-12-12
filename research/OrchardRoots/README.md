@@ -2,6 +2,16 @@
 
 This directory contains Lean lemmas for [Erdős 101](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/101.lean) and [Green 69](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/69.lean). Both original questions remain open in these files.
 
+## Two endpoint curves force a cubic
+
+**[Proof guide](Cross.md) · [Two curves](TwoCurves.lean) · [Aligned joins](AlignedSolution.lean) · [Remaining pairing question](OnlyPairing.lean)**
+
+Fix a line cap and a positive density. In a partial Latin table of collinear triples on three disjoint subsets of a real plane set, suppose a positive density of records have their first and third entries on two fixed bounded-degree curves. Then a single cubic captures a positive fraction of the ambient points for large enough sets. The middle points are unrestricted. [LinkEnergy.lean](LinkEnergy.lean) proves the more general cube lower bound when the links at every pivot pair satisfy a bounded-degree equation in their first coordinates.
+
+This proves the aligned-joins step H2 of [the reduction](Green.lean) in [PR 260977](https://github.com/lefttosolve2/open-math-agents/pull/260977). Its sparse-pairing step **H1 alone would settle both original problems**. See [the exact reduction theorem](OnlyPairing.lean). The [single-file assembly](assemble_pair.py) for H2 passed the local checker with the submitted reduction as prerequisite. This is Green R1.H2.R1.H2.
+
+The high-energy proof below is submitted as [PR 262804](https://github.com/lefttosolve2/open-math-agents/pull/262804).
+
 ## High Reidemeister energy forces a cubic
 
 **[Proof guide](Web.md) · [Exact R5.H3 theorem](HighCubic.lean) · [What remains](Remaining.lean)**
@@ -22,7 +32,7 @@ This gives **two separate ways to finish Erdős 101**. Either the sparse-pairing
 
 ## A sufficient pair of geometric claims
 
-[From the R5 count to disjoint families of joins](Energy.md) gives the quantitative argument, with links to the Lean statements. [Joint](Joint.lean) proves that the two original questions together are equivalent to the aligned-joins hypothesis of [PR 260977](https://github.com/lefttosolve2/open-math-agents/pull/260977) and the low-energy hypothesis R5.H4. The stronger result in [Remaining](Remaining.lean) shows that H4 already suffices.
+[From the R5 count to disjoint families of joins](Energy.md) gives the quantitative argument, with links to the Lean statements. [Joint](Joint.lean) proves that the two original questions together are equivalent to the aligned-joins hypothesis of [PR 260977](https://github.com/lefttosolve2/open-math-agents/pull/260977), now proved here, and the low-energy hypothesis R5.H4. The stronger result in [Remaining](Remaining.lean) shows that H4 already suffices.
 
 [Green](Green.lean) is a copy of the submitted reduction. [Cube](Cube.lean), [Transfer](Transfer.lean) and [Family](Family.lean) prove the disjointness and counting estimates. [High](High.lean) proves that the aligned-joins hypothesis alone would settle R5.H3.
 
@@ -42,6 +52,6 @@ The base repository is [open-math-agents at 2f52d55](https://github.com/lefttoso
 FC_ROOT=/path/to/formal-conjectures LEAN_BIN=/path/to/lean/bin ./verify.sh
 ```
 
-[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 93 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
+[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 110 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
 
-The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.
+The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The rank grids, polynomial sign tests and irreducible factor cover used in the two-curve argument are from [@ubuwaits’ external secant proof](../../proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean). The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.

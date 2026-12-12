@@ -1,5 +1,7 @@
 # Bounded-degree capture from aligned joins
 
+**Later result.** [Two curves suffice](Cross.md) proves the cubic conclusion for aligned joins and reduces both original questions to sparse pairing alone.
+
 ## What this settles
 
 Fix a positive integer $k$ and $\delta>0$. Take at most $n$ points in the real affine plane, with at most $k$ on a line. Suppose a table contains at least $\delta n^2$ records. Each record has a row $a$, a column $b$, and a pivot $y$. Each row supplies an ordered list of $m=k+3$ points $x_i(a)$, and each column an ordered list $z_i(b)$ of the same length. All these points and the pivots belong to the original set.
