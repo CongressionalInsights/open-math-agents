@@ -5,8 +5,8 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 project=${FC_ROOT:-"$src/../../.oma/formal-conjectures"}
-if [[ ! -f "$project/.lake/build/lib/lean/FormalConjectures/ErdosProblems/101.olean" || ! -f "$project/.lake/build/lib/lean/FormalConjectures/GreensOpenProblems/69.olean" ]]; then
-  printf '%s\n' "Set FC_ROOT to an absolute path to formal-conjectures with Erdős 101 and Green 69 built." >&2
+if [[ ! -f "$project/.lake/build/lib/lean/FormalConjectures/ErdosProblems/1069.olean" || ! -f "$project/.lake/build/lib/lean/FormalConjectures/ErdosProblems/101.olean" || ! -f "$project/.lake/build/lib/lean/FormalConjectures/GreensOpenProblems/69.olean" ]]; then
+  printf '%s\n' "Set FC_ROOT to an absolute path to formal-conjectures with Erdős 101, Erdős 1069 and Green 69 built." >&2
   exit 2
 fi
 bin=${LEAN_BIN:-$(cd "$project" && lean --print-prefix)/bin}
@@ -40,8 +40,9 @@ check_erdos() {
   check_module OMAReductions/R_Erdos101_erdos_101_R1_H1_R1
   check_module ExternalSecants
   check_module AllFour
+  check_module SzTrotter
 }
-cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint}.lean .
+cp "$src"/{Roots,RootTransfer,Both,FourCells,FewSecants,TwoMarks,Positions,IntervalCount,Polar,ConvexReduction,Triples,Pattern,Frame,Moments3,Ordered,CutBudget,AnchorBudget,Green,Cube,Transfer,Family,High,Joint,Products,Homothety,AffineGrowth,Overlap,RichMaps,MapIncidences,DualCuts,SecantBound,SecantTypes,ParallelCopies,TriangleLists,SharedDirections,DirectionBound,MarkedLifts,Spatial}.lean .
 check_green &
 pid=$!
 check_erdos
@@ -63,7 +64,7 @@ check_module Moments3 -DwarningAsError=true
 check_module Ordered -DwarningAsError=true
 check_module CutBudget -DwarningAsError=true
 check_module AnchorBudget -DwarningAsError=true
-for mod in Green Cube Transfer Family High Joint; do
+for mod in Green Cube Transfer Family High Joint Products Homothety AffineGrowth Overlap RichMaps MapIncidences DualCuts SecantBound SecantTypes ParallelCopies TriangleLists SharedDirections DirectionBound MarkedLifts Spatial; do
   check_module "$mod" -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
 done
-printf 'Verified 9 upstream modules and 23 local modules. The original questions remain open in these files.\n'
+printf 'Verified 10 upstream modules and 38 local modules. The original questions remain open in these files.\n'

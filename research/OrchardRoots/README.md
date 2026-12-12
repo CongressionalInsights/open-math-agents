@@ -2,6 +2,10 @@
 
 This directory contains Lean lemmas for [Erdős 101](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/101.lean) and [Green 69](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/69.lean). Both original questions remain open in these files.
 
+## Obstructions to a dense set of marked triples
+
+[Spatial directions and endpoint weights](Spatial.md) explains a uniform sparsity theorem. On a real plane set of at most $n$ points with at most $k$ on a line, choose arbitrary nonzero weights $s(x)$ and $t(z)$. Only $o_k(n^2)$ ordered pairs of distinct endpoints can satisfy $s(x)(x-y)=t(z)(z-y)$ for some point $y$ in the set. [Spatial](Spatial.lean) also bounds balanced rectangles of ratios. The proof uses the spatial direction estimate in the same file and a bound on rich homotheties in [RichMaps](RichMaps.lean). The ratios on general marked triples can still vary with both endpoints.
+
 ## A sufficient pair of geometric claims
 
 [From the R5 count to disjoint families of joins](Energy.md) gives the quantitative argument, with links to the Lean statements. [Joint](Joint.lean) proves that the two original questions together are equivalent to the aligned-joins hypothesis of [PR 260977](https://github.com/lefttosolve2/open-math-agents/pull/260977) and the low-energy hypothesis R5.H4. Both hypotheses still require proofs.
@@ -18,12 +22,12 @@ This directory contains Lean lemmas for [Erdős 101](https://github.com/google-d
 
 ## Reproduce the checks
 
-The base repository is [open-math-agents at 2f52d55](https://github.com/lefttosolve2/open-math-agents/tree/2f52d550c3075b4e38624fc69d743235682d3ccf). Use Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Build the two Formal Conjectures modules in that checkout first. Run the following here with absolute paths.
+The base repository is [open-math-agents at 2f52d55](https://github.com/lefttosolve2/open-math-agents/tree/2f52d550c3075b4e38624fc69d743235682d3ccf). Use Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Build the Formal Conjectures modules for Green 69, Erdős 101 and Erdős 1069 in that checkout first. Run the following here with absolute paths.
 
 ```bash
 FC_ROOT=/path/to/formal-conjectures LEAN_BIN=/path/to/lean/bin ./verify.sh
 ```
 
-[prepare.py](prepare.py) verifies the Git blob IDs of nine files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the nine staged modules and twenty-three local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
+[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and thirty-eight local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
 
-The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements.
+The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.

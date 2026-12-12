@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 
 sources = {
+    "Erdos1069.erdos_1069": ("606a2c0ed2a59094ed2bfb4352240faf650407e7", "SzTrotter"),
     "Green69.green_69.R1": ("a6efc2e4cd38c6178cdd937de53093357d74a206", "OMAReductions/R_Green69_green_69_R1"),
     "Green69.green_69.R1.H1": ("b82df423ce03466530c43a9ce725630e486f5509", "CaseTwo"),
     "Green69.green_69.R5": ("ce1d814d115ce8a26b75ef843cfd77d5441bc089", "OMAReductions/R_Green69_green_69_R5"),
@@ -15,7 +16,7 @@ sources = {
 }
 Path('OMAReductions').mkdir(exist_ok=True)
 for step, (sha, module) in sources.items():
-    node = step if step.startswith('Green') else f'Erdos101.erdos_101.{step}'
+    node = step if step.startswith(('Green', 'Erdos')) else f'Erdos101.erdos_101.{step}'
     directory = 'reductions' if '/' in module else 'proofs'
     path = Path(__file__).resolve().parents[2] / directory / f'{node}.lean'
     data = path.read_bytes()
