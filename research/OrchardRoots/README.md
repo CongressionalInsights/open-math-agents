@@ -2,6 +2,14 @@
 
 This directory contains Lean lemmas for [Erdős 101](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/101.lean) and [Green 69](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/GreensOpenProblems/69.lean). Both original questions remain open in these files.
 
+## One cubic contains all three marks of many of the prescribed triples
+
+[SameTriples](SameTriples.lean) strengthens the two-curve result. A single cubic contains **all three points together** on a positive density of the very triples that were counted. It also gives this conclusion for any family of base triples supporting a positive fraction of the possible cube count. The proof allows unrelated cubics anywhere in the sample.
+
+[Extension](Extension.lean) and [Completion](Completion.lean) apply this to Erdős 101. For a sample of $n$ points with no five collinear, take any auxiliary set with at most $dn$ points and at most $k$ on a line. The cube count in its partial Latin table is $o(n^5)$ when restricted to diagrams whose first two base labels come from an original four-point line. The other ten labels can be auxiliary. A system of $k+3$ aligned joins with this condition only at one prescribed slot likewise has $o(n^2)$ records. Both bounds are uniform for fixed $k,d$. The missing implication is to force enough such coincidences, or another contradiction, from positive density alone.
+
+[Proof of the localization and the counting bounds](Local.md)
+
 ## Two endpoint curves force a cubic
 
 **[Proof guide](Cross.md) · [Two curves](TwoCurves.lean) · [Aligned joins](AlignedSolution.lean) · [Remaining pairing question](OnlyPairing.lean)**
@@ -52,6 +60,6 @@ The base repository is [open-math-agents at 2f52d55](https://github.com/lefttoso
 FC_ROOT=/path/to/formal-conjectures LEAN_BIN=/path/to/lean/bin ./verify.sh
 ```
 
-[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 110 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
+[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 125 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
 
 The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The rank grids, polynomial sign tests and irreducible factor cover used in the two-curve argument are from [@ubuwaits’ external secant proof](../../proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean). The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.
