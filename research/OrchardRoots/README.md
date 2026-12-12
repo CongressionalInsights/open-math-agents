@@ -4,6 +4,10 @@ This directory contains Lean lemmas for [Erdős 101](https://github.com/google-d
 
 ## Consequences of the original four-point density
 
+[Ninety joins on sixteen marks](Frames.md) · [Selection](ManyDiagrams.lean) · [No other collinear triple](NoOtherTriples.lean) · [Transversal bound](SparseTransversals.lean)
+
+Give the four points of every chosen line arbitrary roles 0 through 3. At a typical center, many partners complete all four prescribed connectors to actual lines of the chosen family. With these six lines the sixteen marks span exactly ninety lines. The same choice works with a sparse list of forbidden pairs, lists of forbidden fourth vertices and two widths of the visibility test.
+
 [Removing the local size assumption](Regions.md) · [Original lines](OriginalVisibility.lean) · [All pairs on a dense subset](LiftedPairs.lean) · [Separated neighborhoods](SeparatedSites.lean)
 
 For each fixed error tolerance there is a uniform constant $L$. At any width $d\ge1$, except on the prescribed fraction of $n^2$ original lines, each pair of marks on a line passes the following test. Whenever both marks are visible within $d$ signs of the same code, the line itself is within $Ld$ of that code. The test covers every code simultaneously for that width, including codes visible from many points. The exceptional lines may vary with $d$.
@@ -136,6 +140,6 @@ The base repository is [open-math-agents at 2f52d55](https://github.com/lefttoso
 FC_ROOT=/path/to/formal-conjectures LEAN_BIN=/path/to/lean/bin ./verify.sh
 ```
 
-[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 513 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
+[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 565 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
 
 The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The rank grids, polynomial sign tests and irreducible factor cover used in the two-curve argument are from [@ubuwaits’ external secant proof](../../proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean). The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.
