@@ -34,6 +34,10 @@ Fix a pivot in each collinear triple and impose the first derivative of collinea
 
 Choose one pivot on each original four-point line under consideration. Allow any injective placement preserving these incidences and fixing each pivot, with no five collinear in its image. For sufficiently large $n$ one can give each point a list of at most six plane locations. Every placement then respects all four lists on all but fewer than $n^2/C$ of the selected lines, for any prescribed positive integer $C$. The exceptional lines may depend on the placement.
 
+[Global placement bound](Shift.md) · [Any pivot assignment](PinnedDensity.lean) · [Moving a finite tuple](ActualShift.lean) · [All points of a block](PivotOnly.lean)
+
+If there are at least $n^2/C$ four-point lines, keep a single subfamily with at least a $1-1/h$ fraction. For any pivot choices on it there are at most $6^{6hC}$ complete placements of the retained labels, for large $n$. In the dense blocks above we can also eliminate the extra scalar input. Pivot coordinates alone give a list covering every label of a block. Its size may depend on the maximum scale.
+
 ## One cubic contains all three marks of many of the prescribed triples
 
 [SameTriples](SameTriples.lean) strengthens the two-curve result. A single cubic contains **all three points together** on a positive density of the very triples that were counted. It also gives this conclusion for any family of base triples supporting a positive fraction of the possible cube count. The proof allows unrelated cubics anywhere in the sample.
@@ -92,6 +96,6 @@ The base repository is [open-math-agents at 2f52d55](https://github.com/lefttoso
 FC_ROOT=/path/to/formal-conjectures LEAN_BIN=/path/to/lean/bin ./verify.sh
 ```
 
-[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 251 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
+[prepare.py](prepare.py) verifies the Git blob IDs of ten files already in the repository. To import several solutions into the same environment it renames each shared `OMA.solution` declaration in a temporary copy. The script leaves the original sources untouched. [verify.sh](verify.sh) compiles the ten staged modules and 283 local modules in a fresh directory, runs `leanchecker` on each, and prints the axiom dependencies of selected theorems. Local modules compile with warnings treated as errors.
 
 The proofs use [Green R1](../../reductions/Green69.green_69.R1.lean) by @LordMike and [its case k ≤ 2](../../proofs/Green69.green_69.R1.H1.lean). They build on the Erdős reductions and external secant argument by @ubuwaits, the all-four estimate and Green R5 reduction by @julianibarz, and the first two R5 steps by @leandromusser. See [Erdős R1](../../reductions/Erdos101.erdos_101.R1.lean), [Erdős R1.H2](../../proofs/Erdos101.erdos_101.R1.H2.lean), and [Green R5](../../reductions/Green69.green_69.R5.lean) for the upstream statements. The rank grids, polynomial sign tests and irreducible factor cover used in the two-curve argument are from [@ubuwaits’ external secant proof](../../proofs/Erdos101.erdos_101.R1.H1.R1.H2.lean). The spatial estimate uses the [Erdős 1069 rich-line theorem](../../proofs/Erdos1069.erdos_1069.lean) proved by @JaviSoto.
